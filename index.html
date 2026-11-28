@@ -1,7 +1,7 @@
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.17</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.18</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -641,7 +641,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.17</h2>
+        <section><h2>Проверки и бой v2.18</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -1172,7 +1172,22 @@ nav.pn a.next{text-align:right}
 <li><p><strong>Тишь.</strong> Безголосые вышли из глубин и поставили условие: убрать Спиритов из Копей. Вольница отказала. Через неделю в двух шахтах Наложение упало к нулю, и Спириты в Сосудах оказались заперты наверху. Никто не считает, что это совпадение.</p></li>
 <li><p><strong>Разлом.</strong> Дрёма из каравана видела, что идёт по дороге, по которой никто не вернулся. Она не пошла и не сказала почему. Караван пошёл без неё и вернулся. Теперь стежники спорят, была ли Дрёма права.</p></li>
 </ol>
-</section><section class="view" id="v-geroi" data-view="geroi" hidden><header class="vhead"><p class="eyebrow">Часть II</p><h1>Герой</h1></header><h2 id="geroi-1">Глава 2. Создание героя</h2>
+</section><section class="view" id="v-geroi" data-view="geroi" hidden><header class="vhead"><p class="eyebrow">Часть II</p><h1>Герой</h1></header>
+<nav class="ghub wide" aria-label="Разделы героя">
+  <a href="#geroi-1"><span>Правила</span><b>Создание героя</b><small>Семь шагов от Истока до листа</small></a>
+  <a href="#geroi-ref"><span>Справка</span><b>Что за что отвечает</b><small>HP, Защита, карты, инициатива</small></a>
+  <a href="#geroi-7"><span>Чтение</span><b>Классы и подклассы</b><small>4 класса · 12 архетипов · 36 подклассов</small></a>
+</nav>
+<style>
+.ghub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px auto 6px}
+.ghub a{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--fg);transition:.15s}
+.ghub a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.ghub span{font:11px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ghub b{font:20px var(--font-display);color:var(--accent)}
+.ghub small{font:12px/1.4 var(--font-body);color:var(--muted)}
+@media(max-width:760px){.ghub{grid-template-columns:1fr}}
+</style>
+<h2 id="geroi-1">Глава 2. Создание героя</h2>
 <p>Герой создаётся за семь шагов.</p>
 <ol type="1">
 <li><strong>Исток.</strong> Гуманоид, Спирит или Критрим (ниже).</li>
@@ -1389,10 +1404,42 @@ nav.pn a.next{text-align:right}
 </tbody>
 </table></div>
 <hr />
+<h2 id="geroi-ref">Справка: что за что отвечает</h2>
+<p class="wide" style="max-width:78ch">Короткая шпаргалка: что считается от статов, а что задаётся классом. Полные правила — в Части III.</p>
+<div class="tw"><table>
+<thead><tr><th>Понятие</th><th>Что это</th><th>Формула или норма</th></tr></thead>
+<tbody>
+<tr><td><strong>Здоровье (HP)</strong></td><td>Запас жизни</td><td>16 + Стойкость + 4 × Возвышение</td></tr>
+<tr><td><strong>Мана</strong></td><td>Топливо Д-сторон</td><td>6 + Эфир</td></tr>
+<tr><td><strong>Энергия</strong></td><td>Топливо карт за ход</td><td>4 на ход, 5 при Целостности</td></tr>
+<tr><td><strong>Защита</strong></td><td>Сложность попадания по тебе</td><td>8 + Мод Воли + бонусы брони и реликвий</td></tr>
+<tr><td><strong>Срез</strong></td><td>Насколько ты гасишь урон</td><td>Защита ÷ 4 (вниз) + Срез брони</td></tr>
+<tr><td><strong>Инициатива</strong></td><td>Очерёдность в бою</td><td>d20 + Возвышение</td></tr>
+<tr><td><strong>Реакции</strong></td><td>Сколько действий вне хода</td><td>1 + Мод Чутья ÷ 2 (вниз)</td></tr>
+<tr><td><strong>Рука</strong></td><td>Сколько карт держишь</td><td>до 5, до 6 при Целостности 45</td></tr>
+<tr><td><strong>Добор</strong></td><td>Сколько карт берёшь в конце хода</td><td>d6: 1–3 → 2 карты, 4–6 → 3 карты</td></tr>
+<tr><td><strong>Проверка</strong></td><td>Как решается действие вне боя</td><td>d20 + стат против 10 / 14 / 18</td></tr>
+</tbody></table></div>
+
 <h2 id="geroi-7">Глава 3. Классы</h2>
 <p>Классов четыре: <strong>Воин</strong>, <strong>Рыцарь</strong>, <strong>Разбойник</strong>, <strong>Мастер</strong>. У каждого есть <strong>ядро</strong> (Возвышения 1–2), три <strong>архетипа</strong> (с 3-го) и по три <strong>подкласса</strong> у каждого архетипа (с 9-го). Всего 4 × 3 × 3 = 36 подклассов и 300 карт: ядро 6, архетипы 11 × 3, подклассы 4 × 9 на класс. Все карты перечислены в Части IV.</p>
 <p>Оружие не привязано к классам. Воин может взять любое оружие, а Рыцарь с ним может надеть что угодно, если хватает статов.</p>
 <p><strong>Число B.</strong> В текстах двигателей B = 1 на Возвышениях 1–8 и B = 2 на Возвышениях 9–15.</p>
+<style>
+.cls-filter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.cls-filter button{font:13px var(--font-ui);padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.cls-filter button:hover{border-color:var(--accent)}
+.cls-filter button.on{border-color:var(--accent);color:var(--accent);background:var(--surface2)}
+.cls-block[hidden]{display:none}
+</style>
+<div class="cls-filter" id="cls-filter" aria-label="Фильтр классов">
+  <button type="button" data-c="all" class="on">Все классы</button>
+  <button type="button" data-c="warrior">Воин</button>
+  <button type="button" data-c="knight">Рыцарь</button>
+  <button type="button" data-c="rogue">Разбойник</button>
+  <button type="button" data-c="master">Мастер</button>
+</div>
+<div class="cls-block" data-cls="warrior">
 <h3 id="geroi-8">Воин. Стойки</h3>
 <p>У Воина всегда включена одна <strong>Стойка</strong>, выбранная заранее. <strong>Смена стойки раз за ход бесплатна</strong>, дальнейшая стоит 1 Энергию.</p>
 <div class="tw"><table>
@@ -1491,6 +1538,8 @@ nav.pn a.next{text-align:right}
 </tr>
 </tbody>
 </table></div>
+</div>
+<div class="cls-block" data-cls="knight">
 <h3 id="geroi-9">Рыцарь. Бремя</h3>
 <p>Рыцарь берёт чужие удары на себя и возвращает их обидчику.</p>
 <ul>
@@ -1605,6 +1654,8 @@ nav.pn a.next{text-align:right}
 </tr>
 </tbody>
 </table></div>
+</div>
+<div class="cls-block" data-cls="rogue">
 <h3 id="geroi-10">Разбойник. Метка</h3>
 <ul>
 <li><strong>Метка.</strong> 2 Энергии, дальность 6 клеток. Меток одновременно не больше B: 1 до 9-го Возвышения, 2 с 9-го. Каждая держится до конца боя, убийство Меченой переносит Метку на другого врага бесплатно. Атаки по Меченой получают +B кубиков и крит на 19–20.</li>
@@ -1723,6 +1774,8 @@ nav.pn a.next{text-align:right}
 </tbody>
 </table></div>
 <p>С 9-го Возвышения Спутник получает <strong>Закалку</strong>: Срез +1, а HP растут на 6 за Возвышение вместо 4. Подкласс Связующий добавляет, что Спутник считается Связанным союзником во всех картах Связующего.</p>
+</div>
+<div class="cls-block" data-cls="master">
 <h3 id="geroi-12">Мастер. Заготовки</h3>
 <ul>
 <li><strong>Слоты.</strong> Два слота Заготовок (три с Возвышения 9).</li>
@@ -1801,6 +1854,7 @@ nav.pn a.next{text-align:right}
 </tbody>
 </table></div>
 <hr />
+</div>
 <h2 id="geroi-12b">Глава 3а. Петли архетипов</h2>
 <p><strong>Петля</strong> — повторяющееся решение, которое архетип заставляет принимать каждый раунд. Она не заменяет двигатель класса (Стойки, Бремя, Метку, Заготовки), а даёт вторую ось: копить ресурс и тратить его на выбор, а не просто бить сильнейшей картой.</p>
 <p>У каждой петли есть счётчик, условие роста, трата и цена. Счётчик не складывается с таким же из другого источника и обнуляется в конце боя, если не сказано иное.</p>
@@ -5670,7 +5724,15 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead"><p class="eyebrow">Версия 2.17</p><h1>Что изменилось</h1></header>
+<header class="vhead"><p class="eyebrow">Версия 2.18</p><h1>Что изменилось</h1></header>
+<h2>2.18 — «Герой» переработан</h2>
+<p class="wide" style="max-width:78ch">Раздел разложен на три входа и получил фильтр классов, чтобы не листать все 36 подклассов подряд.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Три карточки в начале:</b> «Создание героя», «Что за что отвечает», «Классы и подклассы».</li>
+<li><b>Справка</b> — таблица на 10 строк: HP, мана, энергия, Защита, Срез, инициатива, реакции, рука, добор, проверки. С формулами.</li>
+<li><b>Фильтр классов:</b> «Все / Воин / Рыцарь / Разбойник / Мастер» оставляет только выбранный класс с его архетипами и подклассами.</li>
+<li><b>Формулы без символов-сокращений:</b> «делить вниз» словами, чтобы читалось с первого раза.</li>
+</ul>
 <h2>2.17 — карта мира переработана</h2>
 <p class="wide" style="max-width:78ch">Карта стала рабочей панелью: слева контур мира, справа — выбранный регион и быстрые переходы.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7002,7 +7064,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.17"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.18"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka","changelog"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8266,5 +8328,18 @@ route();
   });
 
   render();
+})();
+</script><script>
+(function(){
+  var bar = document.getElementById('cls-filter');
+  if(!bar) return;
+  bar.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    bar.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    var c = b.dataset.c;
+    document.querySelectorAll('.cls-block').forEach(function(el){
+      el.hidden = (c !== 'all' && el.dataset.cls !== c);
+    });
+  });
 })();
 </script>
