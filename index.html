@@ -1,7 +1,7 @@
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.19</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.20</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -641,7 +641,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.19</h2>
+        <section><h2>Проверки и бой v2.20</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5818,7 +5818,14 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead"><p class="eyebrow">Версия 2.19</p><h1>Что изменилось</h1></header>
+<header class="vhead"><p class="eyebrow">Версия 2.20</p><h1>Что изменилось</h1></header>
+<h2>2.20 — фишки сразу на карте</h2>
+<p class="wide" style="max-width:78ch">Раньше герой или моб попадали в список инициативы, но на поле не появлялись: нужно было вручную переключить режим и кликнуть клетку. Теперь фишка ставится сама.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Авторасстановка:</b> новый герой или противник сразу встаёт на первую свободную клетку и включает режим «Токены».</li>
+<li><b>Кнопка «Расставить всех»</b> — добирает на поле тех, кто остался без клетки.</li>
+<li><b>Счётчик:</b> «На карте: 6 из 6» рядом с кнопками, чтобы видеть, все ли фишки на поле.</li>
+</ul>
 <h2>2.19 — правила стали доступнее</h2>
 <p class="wide" style="max-width:78ch">В начале правил появился быстрый вход: поиск по всем главам, восемь карточек «за две минуты» и карта из семи глав.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7166,7 +7173,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.19"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.20"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka","changelog"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8330,16 +8337,32 @@ route();
     +'<label class="bm-mini"><input type="radio" name="bm-mode" value="token"> Токены</label>'
     +'<button type="button" class="btn" id="bm-roll">Бросить инициативу</button>'
     +'<button type="button" class="btn" id="bm-clear-tokens">Убрать токены</button>'
+    +'<button type="button" class="btn" id="bm-place-all">Расставить всех</button>'
+    +'<span id="bm-count" style="color:var(--muted);font:12px var(--font-ui)"></span>'
     +'<span style="color:var(--muted);font:12px var(--font-ui)">В режиме токенов клик по клетке ставит выбранного; правый клик по токену убирает.</span></div>'
     +'<div id="bm-init" class="bm-init"></div>';
 
   var dl=document.getElementById('bm-beasts');
   if(typeof BEAST!=='undefined'){ BEAST.forEach(function(b){ var o=document.createElement('option'); o.value=b.nm; dl.appendChild(o); }); }
 
+  function freeCell(){
+    for(var i=0;i<100;i++){
+      var busy=false;
+      for(var k=0;k<tokens.length;k++){ if(tokens[k].cell===i){ busy=true; break; } }
+      if(!busy) return i;
+    }
+    return null;
+  }
+  function toTokenMode(){
+    var r=document.querySelector('input[name="bm-mode"][value="token"]');
+    if(r) r.checked=true;
+    mode='token'; window.__bmNoPaint=true;
+  }
   function add(name, side, tier){
     var id=uid();
-    tokens.push({id:id, name:name, side:side, tier:tier||1, init:null, cell:null});
+    tokens.push({id:id, name:name, side:side, tier:tier||1, init:null, cell:freeCell()});
     selId=id;
+    toTokenMode();
     save(); render();
   }
   function remove(id){ tokens=tokens.filter(function(x){return x.id!==id;}); if(selId===id) selId=null; save(); render(); }
@@ -8359,6 +8382,11 @@ route();
       if(t.init!=null){ var s=document.createElement('small'); s.textContent=t.init; el.appendChild(s); }
       layer.appendChild(el);
     });
+    var cnt=document.getElementById('bm-count');
+    if(cnt){
+      var placed=tokens.filter(function(x){return x.cell!=null;}).length;
+      cnt.textContent='На карте: '+placed+' из '+tokens.length;
+    }
     renderInit();
   }
 
@@ -8407,6 +8435,10 @@ route();
   });
   document.getElementById('bm-clear-tokens').addEventListener('click',function(){
     tokens=[]; selId=null; save(); render();
+  });
+  document.getElementById('bm-place-all').addEventListener('click',function(){
+    tokens.forEach(function(t){ if(t.cell==null) t.cell=freeCell(); });
+    save(); render();
   });
   document.querySelectorAll('input[name="bm-mode"]').forEach(function(r){
     r.addEventListener('change',function(){ mode=r.value; window.__bmNoPaint=(mode==='token'); });
