@@ -1,7 +1,7 @@
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.23</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.24</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -652,7 +652,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.23</h2>
+        <section><h2>Проверки и бой v2.24</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5829,7 +5829,14 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead"><p class="eyebrow">Версия 2.23</p><h1>Что изменилось</h1></header>
+<header class="vhead"><p class="eyebrow">Версия 2.24</p><h1>Что изменилось</h1></header>
+<h2>2.24 — меню: главы и эпизоды без дублей</h2>
+<p class="wide" style="max-width:78ch">Исправлено: эпизоды выводились дважды — строкой и вложенным списком. Теперь у главы один список подтем, который раскрывается по клику.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Сверху только главы:</b> Пролог, Глава 1, Хроника мира, Карта мира.</li>
+<li><b>Клик по «Хронике мира»</b> раскрывает 14 эпизодов с отступом и вертикальной линией; повторный клик сворачивает.</li>
+<li>Остальные разделы не задеты.</li>
+</ul>
 <h2>2.23 — меню как оглавление, карта как рисунок</h2>
 <p class="wide" style="max-width:78ch">Меню «Мира» стало двухуровневым: главы сверху, эпизоды — вложенным списком справа, и раскрываются только по клику. Карта перерисована слоями.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7253,7 +7260,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.23"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.24"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka","changelog"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -7278,7 +7285,6 @@ function buildSide(active){
       v.chapters.forEach(c=>{
         if(c.parent) return;
         list.push(c);
-        if(kids[c.id]) list.push.apply(list,kids[c.id]);
       });
       const sub = document.createElement('div'); sub.className='sub';
       list.forEach(c=>{
