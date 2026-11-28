@@ -1,7 +1,7 @@
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.6</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.7</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -641,7 +641,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.6</h2>
+        <section><h2>Проверки и бой v2.7</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -2389,6 +2389,30 @@ nav.pn a.next{text-align:right}
 <p><strong>Конструктор героя на сайте</strong> собирает героя и ведёт всё это сам: колоду, добор броском, руку, сброс и Исход, Энергию и ману, Помрачение (в том числе за каждую третью тёмную карту и за Дары Тенемаров), Метки заслуг и Вехи.</p>
 <h2 id="pravila-14">Глава 6. Карты</h2>
 <p><a href="cards-text.html">Полный текст всех 300 карт одним файлом — для печати</a> (и <a href="beasts-text.html">бестиарий текстом</a>). Ниже — устройство колоды.</p>
+<h3 id="pravila-14b">Как читать способность</h3>
+<p>Карты, пассивные умения, Дары, свойства вещей и действия существ читаются в одном порядке. Если поле не указано — работает значение по умолчанию.</p>
+<div class="tw"><table>
+<thead><tr><th>Поле</th><th>Что значит</th><th>По умолчанию</th></tr></thead>
+<tbody>
+<tr><td><strong>Тип</strong></td><td>Пассивная, реакция, действие, триггер, усиление, приём.</td><td>пассивная</td></tr>
+<tr><td><strong>Момент</strong></td><td>Когда проверяется условие: в начале хода, при попадании, когда враг входит в зону.</td><td>в момент события</td></tr>
+<tr><td><strong>Цель</strong></td><td>Кто выбирается: ты, союзник, враг, все в N клетках, объект.</td><td>ты</td></tr>
+<tr><td><strong>Дальность</strong></td><td>В клетках; «упор» — соседняя клетка, «линия» — прямая видимость.</td><td>упор</td></tr>
+<tr><td><strong>Цена</strong></td><td>Энергия, мана, карта, HP, Помрачение, Реакция.</td><td>бесплатно</td></tr>
+<tr><td><strong>Эффект</strong></td><td>Что именно происходит: урон, статус, перемещение, карта.</td><td>—</td></tr>
+<tr><td><strong>Ограничение</strong></td><td>Раз за ход, раунд, бой, сцену, Привал; «не больше N раз».</td><td>без ограничения</td></tr>
+<tr><td><strong>Длительность</strong></td><td>До конца хода, раунда, боя, сцены; «пока» — условие.</td><td>мгновенно</td></tr>
+<tr><td><strong>Стэкинг</strong></td><td>Складывается ли с таким же эффектом и чем вытесняется.</td><td>не складывается</td></tr>
+</tbody></table></div>
+<p><strong>Что считается атакой.</strong> Атака — сторона или действие с броском попадания (d20 + Мод против Защиты) либо строка С с уроном. Перемещение, статус без урона и помощь атакой не считаются.</p>
+<p><strong>Что считается картой.</strong> Картой считается сыгранная сторона. Сброс, Исход и возврат в колоду — отдельные события: «сбрось карту» не равно «сыграй карту».</p>
+<p><strong>Когда срабатывает пассивка.</strong> В момент события, а не в начале хода. Если условие выполнилось дважды за событие, пассивка срабатывает один раз, если не сказано иное.</p>
+<p><strong>Приоритет.</strong> Если эффекты спорят, работает порядок из главы 5: запрет → цель → цена → бесплатное действие → бросок → кубики → удвоение → Мод → Срез → итог.</p>
+<h4>Пример: как уточнить пассивку</h4>
+<p><em>Было:</em> «Каждая пара карт, сброшенных за ход, даёт твоей следующей атаке +1 куб.»</p>
+<p><em>Стало:</em> «Каждый раз, когда ты сам сбрасываешь две или больше карт за один ход, получи жетон Кровавой памяти (максимум 2). Следующая атака получает +1 кубик за жетон. Жетоны сбрасываются после атаки или в конце боя. Карты, сброшенные врагом, не считаются».</p>
+<p>Такой формат отвечает на все вопросы за столом: когда, сколько, до какого момента и что не считается.</p>
+
 <h3 id="pravila-15">Устройство карты</h3>
 <p>Все карты <strong>двусторонние</strong>. На каждой две стороны из набора <strong>Ф</strong> (физическая), <strong>Д</strong> (духовная), <strong>Г</strong> (гибридная). Допустимые пары: Ф/Г, Д/Г, Ф/Д. При розыгрыше ты выбираешь <strong>одну сторону</strong>.</p>
 <p>У каждой стороны: стоимость, носитель, привязка к стату для порогов <strong>+кубика</strong>, текст.</p>
@@ -5452,7 +5476,17 @@ nav.pn a.next{text-align:right}
 <li><p><strong>Разлом.</strong> Дрёма из каравана видела, что идёт по дороге, по которой никто не вернулся. Она не пошла и не сказала почему. Караван пошёл без неё и вернулся. Теперь стежники спорят, была ли Дрёма права.</p></li>
 </ol>
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead"><p class="eyebrow">Версия 2.6</p><h1>Что изменилось</h1></header>
+<header class="vhead"><p class="eyebrow">Версия 2.7</p><h1>Что изменилось</h1></header>
+<h2>2.7 — как читать способность и теги карт</h2>
+<p class="wide" style="max-width:78ch">2.6 дала врагам поведение. 2.7 берётся за ясность: единый шаблон описания способности, метаданные пассивок и теги карт, чтобы за столом не спорить, «когда срабатывает» и «что считается атакой».</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Раздел «Как читать способность»</b> в главе 6: девять полей (тип, момент, цель, дальность, цена, эффект, ограничение, длительность, стэкинг) и значения по умолчанию.</li>
+<li><b>Определения:</b> что считается атакой, что считается картой, когда срабатывает пассивка, как работает приоритет эффектов.</li>
+<li><b>Пример уточнения пассивки</b> «Кровавая память»: было и стало, с ответами на все спорные вопросы.</li>
+<li><b>Книга Умений</b> показывает у каждой пассивки её ограничение: раз за бой, раз за ход, в начале боя, постоянно.</li>
+<li><b>Теги карт</b>: Атака, Защита, Манёвр, Усиление, Приём, Магия, Дар, Реакция, Контроль, Лечение, Командная, Зона, Триггер, Исход, Плата, Риск. Видны в каталоге, участвуют в поиске, показываются в паках.</li>
+<li><b>Роль карты</b>: Урон, Защита, Контроль, Лечение, Подготовка, Ресурс, Позиция — вычисляется из тегов и показывается первой меткой.</li>
+</ul>
 <h2>2.6 — враги: фазы, профили, реакции</h2>
 <p class="wide" style="max-width:78ch">2.5 дала герою универсальные действия и местность. 2.6 даёт то же врагам: фазы боя, профили поведения, нормы особых действий по тирам и стандартные реакции на действия игроков.</p>
 <ul class="wide" style="max-width:78ch">
@@ -6600,7 +6634,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.6"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.7"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka","changelog"]],["Книга правил",["mir","geroi","pravila","masterskaya","hroniki"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator"]],["Приложения",["prilozheniya"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -6696,12 +6730,41 @@ function fmt(t){
   s = s.replace(/(С\([^)]*\))/g,'<span class="sv">$1</span>');
   return s;
 }
+const CARD_TAGS=['Атака','Защита','Манёвр','Усиление','Приём','Магия','Дар','Реакция','Контроль','Лечение','Поддержка','Командная','Зона','Триггер','Исход','Плата','Риск'];
+function cardTags(c){
+  const T=[]; if(c.tp) c.tp.split(' · ').forEach(x=>{ if(x) T.push(x); });
+  const txt=c.sides.map(s=>s.txt).join(' ')+' '+c.oob.txt;
+  if(c.sides.some(s=>s.mana>0)) T.push('Магия');
+  if(c.sides.some(s=>s.k==='Д')) T.push('Дар');
+  if(/Реакция/.test(txt)) T.push('Реакция');
+  if(/Опрокинут|Оглушен|Страх|Сон|Кровотечени|Горени|Яд/.test(txt)) T.push('Контроль');
+  if(/леч|исцел|востанов|восстанов/i.test(txt)) T.push('Лечение');
+  if(/союзник/i.test(txt)) T.push('Командная');
+  if(/зон[аеу]|област/i.test(txt)) T.push('Зона');
+  if(/Заготовк|Триггер/i.test(txt)) T.push('Триггер');
+  if(/Исход/.test(txt)) T.push('Исход');
+  if(/Плата/.test(txt)) T.push('Плата');
+  if(/Помрачени/.test(txt)) T.push('Риск');
+  return [...new Set(T)].filter(x=>CARD_TAGS.includes(x));
+}
+function cardRole(c){
+  const T=cardTags(c);
+  if(T.includes('Контроль')) return 'Контроль';
+  if(T.includes('Лечение')) return 'Лечение';
+  if(T.includes('Защита')) return 'Защита';
+  if(T.includes('Атака')) return 'Урон';
+  if(T.includes('Усиление')) return 'Подготовка';
+  if(T.includes('Приём')) return 'Ресурс';
+  if(T.includes('Манёвр')) return 'Позиция';
+  return 'Поддержка';
+}
 function cardEl(c){
   const el = document.createElement('article'); el.className='card'; el.dataset.name=c.nm;
   const cv = `var(${CLSVAR[c.cls]})`;
   el.innerHTML =
     '<div class="ch"><h4>'+esc(c.nm)+(c.star?'<span class="star" title="Социальная замена">★</span>':'')+'</h4>'+
     '<div class="cm"><span class="cdot" style="background:'+cv+'" title="'+esc(c.cls)+'"></span><span>'+esc(c.cls)+'</span><span class="tp">'+esc(c.tp)+'</span><span class="en" title="Энергия">'+c.en+'</span></div></div>'+
+    '<div class="ctags"><span class="role">'+esc(cardRole(c))+'</span>'+cardTags(c).filter(x=>x!==cardRole(c)).slice(0,4).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+
     '<div class="sides">'+c.sides.map(s=>
       '<div class="sd k-'+s.k+'"><div class="sh"><span class="kind">'+s.k+'</span><span class="st">'+esc(s.stat)+'</span>'+(s.mana?'<span class="mn">'+mana(s.mana)+'</span>':'')+'</div><p>'+fmt(s.txt)+'</p></div>').join('')+'</div>'+
     '<div class="oob"><b>Вне боя · '+esc(c.oob.t)+'</b> <span class="ob">('+esc(c.oob.stat)+', +'+c.oob.b+')</span> '+esc(c.oob.txt)+'</div>'+
@@ -6717,7 +6780,7 @@ function matches(c){
   if(F.kinds.size && !c.sides.some(s=>F.kinds.has(s.k))) return false;
   if(F.q){
     const q=F.q.toLowerCase();
-    const hay=(c.nm+' '+c.br+' '+c.ic+' '+c.sides.map(s=>s.txt).join(' ')+' '+c.oob.t+' '+c.oob.txt).toLowerCase();
+    const hay=(c.nm+' '+c.br+' '+c.ic+' '+c.sides.map(s=>s.txt).join(' ')+' '+c.oob.t+' '+c.oob.txt+' '+cardTags(c).join(' ')).toLowerCase();
     if(!hay.includes(q)) return false;
   }
   return true;
@@ -7105,7 +7168,7 @@ function doSearch(){
   cr.forEach(c=>out.push({kind:'card',c}));
   let n=0;
   for(const b of blocks){ if(b.low.includes(q)){ out.push({kind:'text',b}); if(++n>=30) break; } }
-  const cr2=CARDS.filter(c=>!c.nm.toLowerCase().includes(q) && (c.sides.map(s=>s.txt).join(' ')+' '+c.oob.txt).toLowerCase().includes(q)).slice(0,5);
+  const cr2=CARDS.filter(c=>!c.nm.toLowerCase().includes(q) && (c.sides.map(s=>s.txt).join(' ')+' '+c.oob.txt+' '+cardTags(c).join(' ')).toLowerCase().includes(q)).slice(0,5);
   cr2.forEach(c=>out.push({kind:'card',c}));
   const GK=[['W','Оружие'],['A','Броня'],['S','Щиты'],['AC','Аксессуары'],['C','Расходники'],['M','Модули'],['R','Ремесло']];
   let gn=0; GK.forEach(([k,tab])=>{ (GEAR[k]||[]).forEach(x=>{ if(gn<8 && x.nm.toLowerCase().includes(q)){ gn++; out.push({kind:'gear',x,tab}); } }); });
@@ -7695,17 +7758,30 @@ fixArmor(); fixWeapon(); derive(); fixBr(); fixDeck(); loadHero(); fixDeck(); re
 if(!location.hash){ const v=LS.get('gg-view'); if(v && VIEW_IDS.includes(v) && v!=='start'){ try{ history.replaceState(null,'','#'+v) }catch(e){} } }
 route();
 </script>
+<style>.ctags{display:flex;flex-wrap:wrap;gap:4px;padding:2px 12px 10px}.ctags span{font:500 10.5px var(--font-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 7px}.ctags span.role{color:var(--accent);border-color:var(--accent)}</style>
 <script>
 /* Приложения: Книга Умений и паки карт */
 (function(){
   var CN={warrior:'Воин',knight:'Рыцарь',rogue:'Разбойник',master:'Мастер'};
-  var R=document.getElementById('units-root');
+  function pmeta(txt){
+      if(/Раз за бой/i.test(txt)) return 'раз за бой';
+      if(/Раз за ход/i.test(txt)) return 'раз за ход';
+      if(/Раз за раунд/i.test(txt)) return 'раз за раунд';
+      if(/В начале боя/i.test(txt)) return 'в начале боя';
+      if(/Раз за Привал/i.test(txt)) return 'раз за Привал';
+      if(/Реакция/i.test(txt)) return 'реакция';
+      return 'постоянно';
+    }
+    var R=document.getElementById('units-root');
   if(R && typeof PASSIVES!=='undefined'){
     var h='';
     Object.keys(PASSIVES).forEach(function(k){
       h+='<h3>'+CN[k]+'</h3><div class="tw"><table><thead><tr><th>Возв.</th><th>А</th><th>Б</th><th>В</th></tr></thead><tbody>';
       PASSIVES[k].forEach(function(row,l){
-        h+='<tr><td>'+ (l+1) +'</td>'+ row.map(function(p){return '<td><b>'+esc(p[0])+'</b>. '+esc(p[1])+'</td>';}).join('') +'</tr>';
+        h+='<tr><td>'+ (l+1) +'</td>'+ row.map(function(p){
+          var m=pmeta(p[1]);
+          return '<td><b>'+esc(p[0])+'</b>. '+esc(p[1])+'<br><small style="color:var(--muted)">'+esc(m)+'</small></td>';
+        }).join('') +'</tr>';
       });
       h+='</tbody></table></div>';
     });
@@ -7726,7 +7802,7 @@ route();
       var used={}, picked=[], guard=0;
       while(picked.length<n && Object.keys(used).length<pool.length && guard++<300){ var c=pool[Math.floor(Math.random()*pool.length)]; if(used[c.nm]) continue; used[c.nm]=1; picked.push(c); }
       document.getElementById('pk-out').innerHTML=picked.map(function(c){
-        return '<div style="border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px 14px;margin:10px 0"><h4 style="margin:0 0 6px;font:400 20px var(--font-display)">'+esc(c.nm)+'</h4><p style="margin:0 0 8px;color:var(--muted)">'+esc(c.br)+(c.ar&&c.ar!==c.br?' · '+esc(c.ar):'')+' · '+esc(c.tp)+' · '+c.en+' Эн.</p>'
+        return '<div style="border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px 14px;margin:10px 0"><h4 style="margin:0 0 6px;font:400 20px var(--font-display)">'+esc(c.nm)+'</h4><p style="margin:0 0 8px;color:var(--muted)">'+esc(c.br)+(c.ar&&c.ar!==c.br?' · '+esc(c.ar):'')+' · '+esc(c.tp)+' · '+c.en+' Эн. · роль: '+esc(cardRole(c))+'</p>'
           + c.sides.map(function(s){return '<p style="margin:6px 0"><span class="kind k-'+s.k+'">'+s.k+'</span> <b>'+esc(s.stat)+'</b>'+(s.mana?' · '+s.mana+' маны':'')+': '+esc(s.txt)+'</p>';}).join('')
           + '<p style="margin:6px 0;color:var(--muted)"><b>Вне боя ('+esc(c.oob.t)+').</b> '+esc(c.oob.txt)+'</p></div>';
       }).join('');
