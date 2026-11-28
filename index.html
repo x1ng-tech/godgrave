@@ -1,7 +1,7 @@
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.21</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.22</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -641,7 +641,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.21</h2>
+        <section><h2>Проверки и бой v2.22</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5818,7 +5818,15 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead"><p class="eyebrow">Версия 2.21</p><h1>Что изменилось</h1></header>
+<header class="vhead"><p class="eyebrow">Версия 2.22</p><h1>Что изменилось</h1></header>
+<h2>2.22 — один режим вместо двух</h2>
+<p class="wide" style="max-width:78ch">Переключатель «Кисть / Токены» убран: он только мешал. Рисование и фишки работают одновременно.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Рисование всегда включено:</b> ведите мышью или пальцем по клеткам — красите местность.</li>
+<li><b>Фишки:</b> перетащите на клетку или выберите и кликните клетку — она перенесётся. Правый клик убирает.</li>
+<li><b>Пока фишка выбрана</b>, клик по клетке переносит её, а не красит; <b>Esc</b> снимает выбор.</li>
+<li>Новые герои и противники по-прежнему сразу встают на поле; кнопка «Расставить всех» и счётчик остались.</li>
+</ul>
 <h2>2.21 — фишки двигаются, главы только в «Мире»</h2>
 <p class="wide" style="max-width:78ch">Поле боя: фишку можно перетащить мышью или пальцем, а клик по клетке переносит выбранную. Навигация: «главы» остались только в «Мире», а подразделы стали эпизодами.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7181,7 +7189,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.21"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.22"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka","changelog"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8324,7 +8332,7 @@ route();
   wrap.appendChild(layer);
 
   var LS='gg-battle-tokens';
-  var tokens=[], selId=null, mode='terrain';
+  var tokens=[], selId=null;
   try{ var saved=JSON.parse(localStorage.getItem(LS)||'[]'); if(Array.isArray(saved)) tokens=saved; }catch(e){}
   function save(){ try{ localStorage.setItem(LS,JSON.stringify(tokens)); }catch(e){} }
   function uid(){ return 't'+Math.random().toString(36).slice(2,8); }
@@ -8340,14 +8348,12 @@ route();
     +'<label class="bm-mini">Тир <select id="bm-mtier"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>'
     +'<button type="button" class="btn" id="bm-add-mob">+ моб</button>'
     +'<button type="button" class="btn" id="bm-from-gen">Взять из генератора</button></div>'
-    +'<div class="bm-row"><b>Режим</b>'
-    +'<label class="bm-mini"><input type="radio" name="bm-mode" value="terrain" checked> Кисть</label>'
-    +'<label class="bm-mini"><input type="radio" name="bm-mode" value="token"> Токены</label>'
+    +'<div class="bm-row">'
     +'<button type="button" class="btn" id="bm-roll">Бросить инициативу</button>'
     +'<button type="button" class="btn" id="bm-clear-tokens">Убрать токены</button>'
     +'<button type="button" class="btn" id="bm-place-all">Расставить всех</button>'
     +'<span id="bm-count" style="color:var(--muted);font:12px var(--font-ui)"></span>'
-    +'<span style="color:var(--muted);font:12px var(--font-ui)">Перетащите фишку на клетку или выберите её и кликните клетку. Правый клик по фишке убирает.</span></div>'
+    +'<span style="color:var(--muted);font:12px var(--font-ui)">Ведите мышью по клеткам — рисуете. Фишку перетащите или выберите и кликните клетку. Правый клик по фишке убирает, Esc снимает выбор.</span></div>'
     +'<div id="bm-init" class="bm-init"></div>';
 
   var dl=document.getElementById('bm-beasts');
@@ -8361,16 +8367,9 @@ route();
     }
     return null;
   }
-  function toTokenMode(){
-    var r=document.querySelector('input[name="bm-mode"][value="token"]');
-    if(r) r.checked=true;
-    mode='token'; window.__bmNoPaint=true;
-  }
   function add(name, side, tier){
     var id=uid();
     tokens.push({id:id, name:name, side:side, tier:tier||1, init:null, cell:freeCell()});
-    selId=id;
-    toTokenMode();
     save(); render();
   }
   function remove(id){ tokens=tokens.filter(function(x){return x.id!==id;}); if(selId===id) selId=null; save(); render(); }
@@ -8404,8 +8403,8 @@ route();
           el.removeEventListener('pointermove',mv);
           el.removeEventListener('pointerup',up);
           try{ el.releasePointerCapture(e.pointerId); }catch(err){}
-          window.__bmNoPaint=(mode==='token');
-          if(!moved){ selId=t.id; render(); return; }
+          window.__bmNoPaint=false;
+          if(!moved){ selId=(selId===t.id?null:t.id); render(); return; }
           var col=Math.floor((ev.clientX-rect.left)/48), row=Math.floor((ev.clientY-rect.top)/48);
           if(col<0||col>9||row<0||row>9){ render(); return; }
           var i=row*10+col;
@@ -8478,12 +8477,12 @@ route();
     tokens.forEach(function(t){ if(t.cell==null) t.cell=freeCell(); });
     save(); render();
   });
-  document.querySelectorAll('input[name="bm-mode"]').forEach(function(r){
-    r.addEventListener('change',function(){ mode=r.value; window.__bmNoPaint=(mode==='token'); });
-  });
+
+  grid.addEventListener('pointerdown',function(e){
+    if(selId && e.target.closest('.bm-cell')){ e.stopPropagation(); e.preventDefault(); }
+  },true);
 
   grid.addEventListener('click',function(e){
-    if(mode!=='token') return;
     var c=e.target.closest('.bm-cell'); if(!c) return;
     var i=+c.dataset.i;
     var here=tokens.find(function(t){return t.cell===i;});
@@ -8499,6 +8498,9 @@ route();
     t.cell=i; save(); render();
   });
 
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && selId){ selId=null; render(); }
+  });
   render();
 })();
 </script><script>
