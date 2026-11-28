@@ -1,7 +1,7 @@
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.14</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.15</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -641,7 +641,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.14</h2>
+        <section><h2>Проверки и бой v2.15</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5670,7 +5670,15 @@ nav.pn a.next{text-align:right}
 <li><p><strong>Разлом.</strong> Дрёма из каравана видела, что идёт по дороге, по которой никто не вернулся. Она не пошла и не сказала почему. Караван пошёл без неё и вернулся. Теперь стежники спорят, была ли Дрёма права.</p></li>
 </ol>
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead"><p class="eyebrow">Версия 2.14</p><h1>Что изменилось</h1></header>
+<header class="vhead"><p class="eyebrow">Версия 2.15</p><h1>Что изменилось</h1></header>
+<h2>2.15 — калькулятор переработан</h2>
+<p class="wide" style="max-width:78ch">Калькулятор больше не требует кнопки: три панели, живой пересчёт, быстрые чипы кубиков и разбор формулы человеческим языком.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Три панели:</b> атакующий, цель, результат — вместо россыпи полей.</li>
+<li><b>Живой пересчёт:</b> шанс, средний урон, крит и мин/макс обновляются на каждый ввод.</li>
+<li><b>Понятности:</b> «нужно d20 ≥ N», чипы d4–3d10, кнопки «Пример: герой В1» и «Сброс», строка разбора урона.</li>
+<li><b>Ширина и мобильный вид:</b> три колонки на десктопе, одна на телефоне.</li>
+</ul>
 <h2>2.14 — приложения убраны, поле боя ожило</h2>
 <p class="wide" style="max-width:78ch">Раздел «Приложения» вырезан: его дублировала навигация, а Книга Умений и паки карт остались в конструкторе и каталоге. Поле боя получило героев, противников и инициативу.</p>
 <ul class="wide" style="max-width:78ch">
@@ -5827,98 +5835,146 @@ nav.pn a.next{text-align:right}
 <tr><td>Метка</td><td>меток не больше B (1 → 2 с 9-го); карты «Две Метки одновременно» дают +1 сверх лимита</td></tr>
 </tbody></table></div>
 </section><section class="view" id="v-kalkulyator" data-view="kalkulyator" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.45) 0%,rgba(11,10,13,.92) 100%),url(images/calc.jpg) center center/cover;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:24px"><p class="eyebrow">Инструмент</p><h1>Боевой калькулятор</h1></header>
-<div class="calc-wrap">
-  <div class="calc-side">
-    <h3>Атакующий</h3>
-    <label>Мод Проворства <input type="number" id="c-atk-mod" value="2"></label>
-    <label>Точность оружия <input type="number" id="c-atk-acc" value="0"></label>
-    <label>Кубик оружия <input type="text" id="c-atk-dice" value="d8" placeholder="d6, d8, 2d6..."></label>
-    <label>Множитель вещи <select id="c-atk-mult"><option value="1">×1</option><option value="0.5">×0,5</option><option value="1.5">×1,5</option></select></label>
-    <label>Мод управляющего стата <input type="number" id="c-atk-stat" value="2"></label>
-    <label>Пороговые кубики <input type="number" id="c-atk-thr" value="0"></label>
-    <label>Бонус карт (+B) <input type="number" id="c-atk-b" value="0"></label>
-    <label>Количество кубиков карт <input type="number" id="c-atk-card" value="0"></label>
-  </div>
-  <div class="calc-side">
-    <h3>Цель</h3>
-    <label>Защита <input type="number" id="c-def" value="10"></label>
-    <label>Срез брони <input type="number" id="c-cut-armor" value="0"></label>
-    <label>Уклонение (необязательно) <input type="number" id="c-dodge" value="0"></label>
-  </div>
-  <div class="calc-res">
-    <h3>Результат</h3>
-    <div class="cr-box">Шанс попадания <b id="c-hit">60%</b></div>
-    <div class="cr-box">Средний урон <b id="c-avg">12</b></div>
-    <div class="cr-box">Урон крита <b id="c-crit">24</b></div>
-    <div class="cr-box">Мин / Макс <b id="c-range">3–21</b></div>
-    <button class="btn" style="width:100%;margin-top:8px" onclick="CALC.run()">Пересчитать</button>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.45) 0%,rgba(11,10,13,.92) 100%),url(images/calc.jpg) center center/cover;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:24px">
+  <p class="eyebrow">Инструмент</p>
+  <h1>Боевой калькулятор</h1>
+  <p style="max-width:680px;color:var(--fg);font:15px var(--font-body);margin:0">Соберите бросок слева и увидите шанс, урон и цену каждого кубика. Всё пересчитывается сразу, кнопка не нужна.</p>
+</header>
+<div class="calc2 wide">
+  <div class="calc2-grid">
+    <div class="calc2-panel">
+      <h3>1. Атакующий</h3>
+      <label class="f"><span>Кубики оружия</span><input id="c-dice" type="text" value="d8" placeholder="d8, 2d8, 3d10" autocomplete="off"></label>
+      <div class="cchips" id="c-dice-chips"></div>
+      <label class="f"><span>Мод Проворства</span><input id="c-mod" type="number" value="2"></label>
+      <label class="f"><span>Точность оружия</span><input id="c-acc" type="number" value="0"></label>
+      <label class="f"><span>Множитель вещи</span><select id="c-mult"><option value="1">×1</option><option value="0.5">×0,5</option><option value="1.5">×1,5</option></select></label>
+      <label class="f"><span>Мод управляющего стата</span><input id="c-stat" type="number" value="2"></label>
+      <label class="f"><span>Кубики порога <small>10/20/30 → 1/2/3</small></span><input id="c-thr" type="number" value="0"></label>
+      <label class="f"><span>Кубики карты</span><input id="c-card" type="number" value="0"></label>
+      <label class="f"><span>B класса</span><input id="c-b" type="number" value="0"></label>
+    </div>
+    <div class="calc2-panel">
+      <h3>2. Цель</h3>
+      <label class="f"><span>Защита</span><input id="c-def" type="number" value="11"></label>
+      <label class="f"><span>Срез брони</span><input id="c-cut" type="number" value="0"></label>
+      <label class="f"><span>Уклонение <small>необязательно</small></span><input id="c-eva" type="number" value="0"></label>
+      <p class="hint">Срез = ⌊Защита ÷ 4⌋ + Срез брони. Минимум урона 1.</p>
+      <div class="calc2-actions">
+        <button type="button" class="btn" id="c-example">Пример: герой В1</button>
+        <button type="button" class="btn" id="c-reset">Сброс</button>
+      </div>
+    </div>
+    <div class="calc2-panel calc2-res">
+      <h3>3. Результат</h3>
+      <div class="big"><span>Шанс попадания</span><b id="r-hit">—</b><small id="r-need"></small></div>
+      <div class="big"><span>Средний урон</span><b id="r-avg">—</b></div>
+      <div class="big"><span>Крит</span><b id="r-crit">—</b><small id="r-critrange"></small></div>
+      <div class="big"><span>Мин / Макс</span><b id="r-range">—</b></div>
+      <p class="hint" id="r-formula"></p>
+    </div>
   </div>
 </div>
 <style>
-.calc-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.calc-side,.calc-res{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
-.calc-side label{display:block;margin:6px 0;font:12px var(--font-ui)}
-.calc-side input,.calc-side select{width:100%;height:28px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);padding:0 6px;font:13px var(--font-ui)}
-.cr-box{background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;font:12px var(--font-ui);margin-bottom:6px}
-.cr-box b{display:block;font:18px var(--font-display);color:var(--accent)}
+.calc2{max-width:1180px;margin:18px auto 40px;padding:0 18px}
+.calc2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.calc2-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.calc2-panel h3{margin:0 0 12px;font:600 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.calc2-panel .f{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.calc2-panel .f>span{font:12px var(--font-ui);color:var(--muted)}
+.calc2-panel .f>span small{color:var(--muted);opacity:.75;font-size:11px}
+.calc2-panel input,.calc2-panel select{height:38px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:0 10px;font:14px var(--font-ui)}
+.calc2-panel input:focus,.calc2-panel select:focus{outline:none;border-color:var(--accent)}
+.cchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.cchips button{font:12px var(--font-ui);padding:4px 9px;border-radius:20px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer}
+.cchips button:hover{border-color:var(--accent);color:var(--accent)}
+.calc2-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.calc2-res .big{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+.calc2-res .big:last-of-type{border-bottom:0}
+.calc2-res .big span{font:12px var(--font-ui);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.calc2-res .big b{font:400 30px/1.1 var(--font-display);color:var(--accent)}
+.calc2-res .big small{font:12px var(--font-ui);color:var(--muted)}
+.calc2 .hint{font:12px/1.45 var(--font-ui);color:var(--muted);margin:10px 0 0}
+@media(max-width:640px){.calc2{padding:0 10px}.calc2-res .big b{font-size:26px}}
 </style>
 <script>
-const CALC = {
-  parseDice(s){
-    const m = s.match(/(\d*)d(\d+)(?:\+?(\d+))?/i);
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function num(id, d){ var v = parseFloat(($(id)||{}).value); return isNaN(v) ? d : v; }
+  function parseDice(s){
+    var m = String(s||'').match(/(\d*)d(\d+)(?:\s*\+\s*(\d+))?/i);
     if(!m) return {n:0,d:0,bonus:0};
-    return {n: parseInt(m[1]||1), d: parseInt(m[2]), bonus: parseInt(m[3]||0)};
-  },
-  avgDice(n,d,bonus){ return n*(d+1)/2 + bonus; },
-  minDice(n,d,bonus){ return n*1 + bonus; },
-  maxDice(n,d,bonus){ return n*d + bonus; },
-  run(){
-    const mod = +document.getElementById('c-atk-mod').value||0;
-    const acc = +document.getElementById('c-atk-acc').value||0;
-    const def = +document.getElementById('c-def').value||0;
-    const cutArmor = +document.getElementById('c-cut-armor').value||0;
-    const statMod = +document.getElementById('c-atk-stat').value||0;
-    const thr = +document.getElementById('c-atk-thr').value||0;
-    const b = +document.getElementById('c-atk-b').value||0;
-    const cardCub = +document.getElementById('c-atk-card').value||0;
-    const diceStr = document.getElementById('c-atk-dice').value||'d6';
-    const dg = this.parseDice(diceStr);
-    const wm = parseFloat(document.getElementById('c-atk-mult').value)||1;
-
-    const hitChance = Math.max(5, Math.min(95, (21 - (def - mod - acc)) * 5));
-    const cut = Math.floor(def/4) + cutArmor;
-
-    // кубики оружия + порог + карты + B (всё, что «кубики»), затем +Мод, затем −Срез
-    // множитель вещи идёт на кубики оружия (вниз), карты и пороги не множатся
-    const wAvg = Math.floor(this.avgDice(dg.n, dg.d, 0) * wm) + dg.bonus;
-    const wMin = Math.floor(this.minDice(dg.n, dg.d, 0) * wm) + dg.bonus;
-    const wMax = Math.floor(this.maxDice(dg.n, dg.d, 0) * wm) + dg.bonus;
-    const baseAvg = wAvg + this.avgDice(thr, dg.d, 0) + this.avgDice(cardCub, dg.d, 0) + this.avgDice(b, dg.d, 0);
-    const baseMin = wMin + this.minDice(thr, dg.d, 0) + this.minDice(cardCub, dg.d, 0) + this.minDice(b, dg.d, 0);
-    const baseMax = wMax + this.maxDice(thr, dg.d, 0) + this.maxDice(cardCub, dg.d, 0) + this.maxDice(b, dg.d, 0);
-    // крит: кубики ×2, Мод не удваивается, Срез вычитается один раз
-    let avgDmg = baseAvg + statMod - cut;
-    let critAvg = baseAvg * 2 + statMod - cut;
-    let minDmg = baseMin + statMod - cut;
-    let maxDmg = baseMax + statMod - cut;
-    let critMin = baseMin * 2 + statMod - cut;
-    let critMax = baseMax * 2 + statMod - cut;
-
-    avgDmg = Math.max(1, Math.round(avgDmg));
-    critAvg = Math.max(1, Math.round(critAvg));
-    minDmg = Math.max(1, minDmg);
-    maxDmg = Math.max(1, maxDmg);
-    critMin = Math.max(1, critMin);
-    critMax = Math.max(1, critMax);
-
-    document.getElementById('c-hit').textContent = hitChance + '%';
-    document.getElementById('c-avg').textContent = avgDmg;
-    document.getElementById('c-crit').textContent = critAvg + ' (' + critMin + '–' + critMax + ')';
-    document.getElementById('c-range').textContent = minDmg + '–' + maxDmg;
+    return {n: parseInt(m[1]||1,10), d: parseInt(m[2],10), bonus: parseInt(m[3]||0,10)};
   }
-};
-CALC.run();
+  var avg = function(n,d,b){ return n*(d+1)/2 + (b||0); };
+  var min = function(n,d,b){ return n + (b||0); };
+  var max = function(n,d,b){ return n*d + (b||0); };
+  function run(){
+    var dg = parseDice($('c-dice').value);
+    var mod = num('c-mod',0), acc = num('c-acc',0), stat = num('c-stat',0);
+    var thr = Math.max(0, num('c-thr',0)), card = Math.max(0, num('c-card',0)), b = Math.max(0, num('c-b',0));
+    var def = num('c-def',10), cutArmor = num('c-cut',0), eva = num('c-eva',0);
+    var mult = parseFloat($('c-mult').value) || 1;
+
+    var need = def + eva - mod - acc;
+    var chance = Math.max(5, Math.min(95, (21 - need) * 5));
+    $('r-hit').textContent = chance + '%';
+    $('r-need').textContent = need <= 1 ? 'попадание на любом броске' : (need >= 21 ? 'нужен только нат. 20' : 'нужно d20 ≥ ' + need);
+
+    var diceSum = dg.n * (dg.d + 1) / 2;
+    var diceMin = dg.n, diceMax = dg.n * dg.d;
+    var wAvg = Math.floor(diceSum * mult) + dg.bonus;
+    var wMin = Math.floor(diceMin * mult) + dg.bonus;
+    var wMax = Math.floor(diceMax * mult) + dg.bonus;
+    var extra = thr + card + b;
+    var cut = Math.floor(def / 4) + cutArmor;
+
+    var avgDmg = Math.max(1, Math.round(wAvg + avg(extra, dg.d, 0) + stat - cut));
+    var minDmg = Math.max(1, Math.round(wMin + min(extra, dg.d, 0) + stat - cut));
+    var maxDmg = Math.max(1, Math.round(wMax + max(extra, dg.d, 0) + stat - cut));
+    var critAvg = Math.max(1, Math.round((wAvg + avg(extra, dg.d, 0)) * 2 + stat - cut));
+    var critMin = Math.max(1, Math.round((wMin + min(extra, dg.d, 0)) * 2 + stat - cut));
+    var critMax = Math.max(1, Math.round((wMax + max(extra, dg.d, 0)) * 2 + stat - cut));
+
+    $('r-avg').textContent = avgDmg;
+    $('r-crit').textContent = critAvg;
+    $('r-critrange').textContent = critMin + '–' + critMax;
+    $('r-range').textContent = minDmg + '–' + maxDmg;
+
+    var parts = [];
+    parts.push(dg.n + 'd' + dg.d + (mult !== 1 ? '×' + String(mult).replace('.', ',') : '') + ' = ' + wAvg);
+    if(thr) parts.push(thr + ' порог');
+    if(card) parts.push(card + ' карта');
+    if(b) parts.push(b + ' B');
+    if(stat) parts.push(stat + ' Мод');
+    if(cut) parts.push('−' + cut + ' Срез');
+    $('r-formula').textContent = 'Урон: ' + parts.join(' + ').replace('+ −', '−') + ' = ' + avgDmg + ' в среднем.';
+  }
+  ['c-dice','c-mod','c-acc','c-stat','c-thr','c-card','c-b','c-def','c-cut','c-eva'].forEach(function(id){
+    var el = $(id); if(el){ el.addEventListener('input', run); el.addEventListener('change', run); }
+  });
+  $('c-mult').addEventListener('change', run);
+  var chips = ['d4','d6','d8','d10','d12','2d6','2d8','3d8','3d10'];
+  var box = $('c-dice-chips');
+  chips.forEach(function(d){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = d;
+    b.addEventListener('click', function(){ $('c-dice').value = d; run(); });
+    box.appendChild(b);
+  });
+  $('c-example').addEventListener('click', function(){
+    $('c-dice').value='d6'; $('c-mod').value=2; $('c-acc').value=0; $('c-mult').value='1';
+    $('c-stat').value=2; $('c-thr').value=1; $('c-card').value=0; $('c-b').value=0;
+    $('c-def').value=11; $('c-cut').value=0; $('c-eva').value=0;
+    run();
+  });
+  $('c-reset').addEventListener('click', function(){
+    $('c-dice').value='d8'; $('c-mod').value=2; $('c-acc').value=0; $('c-mult').value='1';
+    $('c-stat').value=2; $('c-thr').value=0; $('c-card').value=0; $('c-b').value=0;
+    $('c-def').value=11; $('c-cut').value=0; $('c-eva').value=0;
+    run();
+  });
+  run();
+})();
 </script>
 </section>
 <section class="view" id="v-generator" data-view="generator" hidden>
@@ -6885,7 +6941,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.14"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.15"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka","changelog"]],["Книга правил",["mir","geroi","pravila","masterskaya","hroniki"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
