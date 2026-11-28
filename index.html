@@ -1,7 +1,7 @@
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.16</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.17</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -641,7 +641,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.16</h2>
+        <section><h2>Проверки и бой v2.17</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -741,7 +741,7 @@ nav.pn a.next{text-align:right}
         </section>
       </div>
     </section>
-<section class="view" id="v-mir" data-view="mir" hidden><header class="vhead"><p class="eyebrow">Часть I</p><h1>Мир</h1></header><style>.mir-toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px auto 4px;padding:0 18px;max-width:1180px}.mir-toc a{font:13px var(--font-ui);color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:5px 12px;text-decoration:none;background:var(--surface)}.mir-toc a:hover{border-color:var(--accent);color:var(--accent)}</style><nav class="mir-toc" aria-label="Разделы мира"><a href="#mir-1">Пролог</a><a href="#mir-2">Эпохи</a><a href="#hroniki-top">Хроника мира</a><a href="#karta">Карта</a><a href="#timeline">Таймлайн</a></nav><hr />
+<section class="view" id="v-mir" data-view="mir" hidden><header class="vhead"><p class="eyebrow">Часть I</p><h1>Мир</h1></header><style>.mir-toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px auto 4px;padding:0 18px;max-width:1180px}.mir-toc a{font:13px var(--font-ui);color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:5px 12px;text-decoration:none;background:var(--surface)}.mir-toc a:hover{border-color:var(--accent);color:var(--accent)}</style><nav class="mir-toc wide" aria-label="Разделы мира"><a href="#mir-1">Пролог</a><a href="#mir-2">Эпохи</a><a href="#hroniki-top">Хроника мира</a><a href="#karta">Карта</a><a href="#timeline">Таймлайн</a></nav><hr />
 <h2 id="mir-1">ПРОЛОГ. СМЕРТЬ БОГА</h2>
 <p>В Начале был Бог. Не добрый и не злой, просто Сущий. Он не создавал вселенную отдельно от себя. Он был вселенной. Материя была его Телом. Дух был его Душой. Время текло его дыханием, а пространство разворачивалось его мыслью.</p>
 <p>А потом он умер.</p>
@@ -5670,7 +5670,15 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead"><p class="eyebrow">Версия 2.16</p><h1>Что изменилось</h1></header>
+<header class="vhead"><p class="eyebrow">Версия 2.17</p><h1>Что изменилось</h1></header>
+<h2>2.17 — карта мира переработана</h2>
+<p class="wide" style="max-width:78ch">Карта стала рабочей панелью: слева контур мира, справа — выбранный регион и быстрые переходы.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Две колонки:</b> карта и боковая панель; на телефоне складывается в одну.</li>
+<li><b>Список регионов</b> с цветными метками: наведение подсвечивает область, клик показывает данные, выбранный регион обведён.</li>
+<li><b>Панель региона:</b> наложение, кланы, чудовища, добыча и кнопка «Открыть в атласе».</li>
+<li><b>Хлебные крошки</b> «Мир › Тело Бога › Атлас» на карте и в атласе, быстрые ссылки на атлас, хронику и таймлайн.</li>
+</ul>
 <h2>2.16 — «Мир» и «Хроники мира» вместе</h2>
 <p class="wide" style="max-width:78ch">Два раздела говорили об одном и лежали далеко друг от друга. Теперь это один текст с содержанием в начале: пролог, эпохи, хроника, карта и таймлайн.</p>
 <ul class="wide" style="max-width:78ch">
@@ -6268,29 +6276,43 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
 <header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.55) 0%,rgba(11,10,13,.95) 100%),url(images/map_bg.jpg) center center/cover;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:28px">
   <p class="eyebrow">Мир</p>
   <h1 style="font-size:clamp(36px,6vw,56px);margin:0 0 8px">Тело Бога: карта мира</h1>
-  <p style="max-width:640px;color:var(--fg);font:15px var(--font-body);margin:0">Наведите на область карты, чтобы узнать подробности. Кликните по региону, чтобы открыть полный атлас.</p>
+  <p style="max-width:640px;color:var(--fg);font:15px var(--font-body);margin:0">Выберите регион на карте или в списке — справа появится всё, что о нём известно. Повторный клик открывает атлас.</p>
 </header>
-
 <style>
-.map-wrap{max-width:1000px;margin:18px auto;padding:0 18px}
-.map-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
-.map-card h3{margin:0 0 8px;font:22px var(--font-display);color:var(--accent)}
-.map-card p{font:14px var(--font-body);color:var(--fg);line-height:1.6;margin:6px 0}
-.map-card .tag{display:inline-block;background:var(--bg);border:1px solid var(--line);color:var(--muted);padding:3px 10px;border-radius:4px;font:12px var(--font-ui);margin:4px 4px 0 0}
-.map-nav{display:flex;gap:12px;justify-content:space-between;margin:20px 0;flex-wrap:wrap}
-.map-nav a{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--fg);flex:1;min-width:140px;transition:.15s}
-.map-nav a:hover{border-color:var(--accent);transform:translateY(-2px)}
-.map-nav a span{font:11px var(--font-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
-.map-nav a strong{font:16px var(--font-display);color:var(--accent)}
-.world-svg-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:16px 0}
+.map-wrap{max-width:1180px;margin:16px auto 40px;padding:0 18px}
+.crumbs{display:flex;gap:8px;align-items:center;font:12px var(--font-ui);color:var(--muted);margin:0 0 12px}
+.crumbs a{color:var(--accent);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.map-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+.world-svg-wrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.45)}
 .world-svg{width:100%;height:auto;display:block}
-.map-region{cursor:pointer;transition:all .25s}
-.map-region:hover{filter:url(#glow);stroke-width:2.5}
+.map-region{cursor:pointer;transition:filter .2s,stroke-width .2s,opacity .2s}
+.map-region:hover,.map-region.hov{filter:url(#glow);stroke-width:2.6}
+.map-region.sel{stroke-width:3;filter:url(#glow)}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.map-legend button{display:flex;align-items:center;gap:7px;font:12px var(--font-ui);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:5px 12px;cursor:pointer}
+.map-legend button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.map-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.map-side{position:sticky;top:78px}
+.map-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.map-card h3{margin:0 0 4px;font:26px var(--font-display);color:var(--accent)}
+.map-card .sub{font:12px var(--font-ui);color:var(--muted);margin:0 0 10px}
+.map-card .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0;font:13px/1.4 var(--font-body)}
+.map-card .row span{color:var(--muted);flex:none}
+.map-card .row b{text-align:right;font-weight:400}
+.map-card .open{margin-top:14px;width:100%}
+.map-links{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.map-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;text-decoration:none;color:var(--fg);font:14px var(--font-body)}
+.map-links a:hover{border-color:var(--accent);color:var(--accent)}
+.map-links a small{color:var(--muted);font:11px var(--font-ui);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:880px){.map-grid{grid-template-columns:1fr}.map-side{position:static}}
 </style>
 
-<div class="map-wrap">
-  <div class="world-svg-wrap">
-    <svg viewBox="0 0 800 500" class="world-svg" id="world-svg">
+<div class="map-wrap wide">
+  <nav class="crumbs" aria-label="Путь"><a href="#mir">Мир</a><span>›</span><b>Тело Бога</b><span>›</span><a href="#chelo">Атлас</a></nav>
+  <div class="map-grid">
+    <div>
+      <div class="world-svg-wrap"><svg viewBox="0 0 800 500" class="world-svg" id="world-svg">
       <defs>
         <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a1f2d"/><stop offset="100%" stop-color="#1a1218"/></linearGradient>
@@ -6324,56 +6346,87 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
       <circle cx="350" cy="220" r="4" fill="#7a90b8" filter="url(#glow)"/><text x="330" y="215" fill="#978a94" font-size="10" style="pointer-events:none">Край</text>
       <circle cx="450" cy="220" r="4" fill="#7a90b8" filter="url(#glow)"/><text x="460" y="215" fill="#978a94" font-size="10" style="pointer-events:none">Лирас</text>
       <circle cx="400" cy="380" r="4" fill="#d07860" filter="url(#glow)"/><text x="410" y="384" fill="#978a94" font-size="10" style="pointer-events:none">Таль</text>
-    </svg>
-  </div>
-
-  <div id="map-info" class="map-card">
-    <h3>Наведите на область</h3>
-    <p style="color:var(--muted)">Кликните по региону, чтобы открыть полный атлас с деталями: народы, города, климат, опасности.</p>
-  </div>
-
-  <div class="map-nav">
-    <a href="#start" onclick="showView('start');return false">
-      <span>Назад</span>
-      <strong>Главная</strong>
-    </a>
-    <a href="#chelo" onclick="showView('chelo');return false" style="border-color:rgba(212,175,106,.4)">
-      <span>Подробнее</span>
-      <strong>Атлас мира</strong>
-    </a>
-    <a href="#timeline" onclick="showView('timeline');return false">
-      <span>Дальше</span>
-      <strong>Таймлайн</strong>
-    </a>
+    </svg></div>
+      <div class="map-legend" id="map-legend" aria-label="Регионы"></div>
+    </div>
+    <aside class="map-side">
+      <div id="map-info" class="map-card">
+        <h3>Тело Бога</h3>
+        <p class="sub">Выберите регион на карте или в списке</p>
+        <p style="color:var(--muted);font:13px/1.5 var(--font-body);margin:0">Слева — контур мира, справа появится всё, что известно о земле: наложение, кланы, чудовища и добыча. Выбранный регион открывается в атласе.</p>
+      </div>
+      <div class="map-links">
+        <a href="#chelo" onclick="showView('chelo');return false"><small>Подробно</small>Атлас мира →</a>
+        <a href="#mir" onclick="jump('mir','hroniki-top');return false"><small>Читать</small>Хроника мира →</a>
+        <a href="#timeline" onclick="showView('timeline');return false"><small>Эпохи</small>Таймлайн →</a>
+      </div>
+    </aside>
   </div>
 </div>
 
 <script>
-const MAPDATA = {
-  cranium:{name:'Черепная чаша',nal:'30–60%',clans:'Культ Второго Погребения, Отцы Праха',mobs:'Эхо из Бельма, Забытый страж',loot:'Реликвии, тома Познания',atlas:'lik'},
-  torso:{name:'Туловище',nal:'50–80%',clans:'Пепельные купцы, Безмолвные',mobs:'Прахопад, Скиталец',loot:'Прах, модули, оружие',atlas:'spine'},
-  arms:{name:'Руки',nal:'20–40%',clans:'Изолированные общины',mobs:'Дикие эхо, Костопряды',loot:'Ресурсы, редкие минералы',atlas:'mines'},
-  legs:{name:'Ноги',nal:'10–30%',clans:'Кочевники Таль, Отступники',mobs:'Глубинные твари, Разломные порождения',loot:'Артефакты эпохи Вторжения',atlas:'veins'},
-  heart:{name:'Сердце мира',nal:'90–100%',clans:'Жрецы Молчания',mobs:'???',loot:'Божественные осколки',atlas:'rift'}
-};
-document.querySelectorAll('.map-region').forEach(r=>{
-  r.addEventListener('mouseenter',()=>{
-    const d=MAPDATA[r.dataset.region];
-    if(!d) return;
-    document.getElementById('map-info').innerHTML = '<h3>'+d.name+'</h3>'+
-      '<p><b>Наложение:</b> '+d.nal+'</p>'+
-      '<p><b>Кланы:</b> '+d.clans+'</p>'+
-      '<p><b>Монстры:</b> '+d.mobs+'</p>'+
-      '<p><b>Добыча:</b> '+d.loot+'</p>'+
-      '<p style="color:var(--accent);margin-top:10px;font:13px var(--font-ui)">Кликните, чтобы открыть полный атлас →</p>';
-  });
-  r.addEventListener('click',()=>{
-    const d=MAPDATA[r.dataset.region];
-    if(!d) return;
+(function(){
+  const MAPDATA = {
+    cranium:{name:'Черепная чаша',sub:'Лоб Бога — северные земли',nal:'30–60%',clans:'Культ Второго Погребения, Отцы Праха',mobs:'Эхо из Бельма, Забытый страж',loot:'Реликвии, тома Познания',atlas:'lik',color:'#d4af6a'},
+    torso:{name:'Туловище',sub:'Грудная клетка — сердце торговли',nal:'50–80%',clans:'Пепельные купцы, Безмолвные',mobs:'Прахопад, Скиталец',loot:'Прах, модули, оружие',atlas:'spine',color:'#7a90b8'},
+    arms:{name:'Руки',sub:'Предплечья — рудные хребты',nal:'20–40%',clans:'Изолированные общины',mobs:'Дикие эхо, Костопряды',loot:'Ресурсы, редкие минералы',atlas:'mines',color:'#8aa060'},
+    legs:{name:'Ноги',sub:'Бёдра и стопы — дороги и разломы',nal:'10–30%',clans:'Кочевники Таль, Отступники',mobs:'Глубинные твари, Разломные порождения',loot:'Артефакты эпохи Вторжения',atlas:'veins',color:'#d07860'},
+    heart:{name:'Сердце мира',sub:'Средоточие Бога — разрыв',nal:'90–100%',clans:'Жрецы Молчания',mobs:'неизвестно',loot:'Божественные осколки',atlas:'rift',color:'#e8d4a0'}
+  };
+  const info = document.getElementById('map-info');
+  const legend = document.getElementById('map-legend');
+  const svg = document.getElementById('world-svg');
+  const paths = {};
+  if(svg){ svg.querySelectorAll('.map-region').forEach(p=>{ paths[p.dataset.region]=p; }); }
+  let sel = null;
+
+  function paint(){
+    Object.keys(paths).forEach(k=>{
+      paths[k].classList.toggle('sel', k===sel);
+    });
+    legend.querySelectorAll('button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.k===sel)));
+  }
+  function show(key){
+    const d = MAPDATA[key]; if(!d) return;
+    sel = key;
+    info.innerHTML = '<h3>'+d.name+'</h3><p class="sub">'+d.sub+'</p>'
+      + '<div class="row"><span>Наложение</span><b>'+d.nal+'</b></div>'
+      + '<div class="row"><span>Кланы</span><b>'+d.clans+'</b></div>'
+      + '<div class="row"><span>Чудовища</span><b>'+d.mobs+'</b></div>'
+      + '<div class="row"><span>Добыча</span><b>'+d.loot+'</b></div>'
+      + '<button type="button" class="btn pri open" data-open="'+key+'">Открыть в атласе</button>';
+    paint();
+  }
+  function open(key){
+    const d = MAPDATA[key]; if(!d) return;
     window._atlasRegion = d.atlas;
     showView('chelo');
+  }
+  info.addEventListener('click', function(e){
+    const b = e.target.closest('[data-open]'); if(b) open(b.dataset.open);
   });
-});
+
+  Object.keys(MAPDATA).forEach(function(k){
+    const d = MAPDATA[k];
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.k = k;
+    b.innerHTML = '<i style="background:'+d.color+'"></i>'+d.name;
+    b.addEventListener('mouseenter', function(){ if(paths[k]) paths[k].classList.add('hov'); });
+    b.addEventListener('mouseleave', function(){ if(paths[k]) paths[k].classList.remove('hov'); });
+    b.addEventListener('click', function(){ show(k); });
+    legend.appendChild(b);
+  });
+
+  Object.keys(paths).forEach(function(k){
+    const p = paths[k];
+    p.addEventListener('mouseenter', function(){ p.classList.add('hov'); });
+    p.addEventListener('mouseleave', function(){ p.classList.remove('hov'); });
+    p.addEventListener('click', function(){ if(sel===k) open(k); else show(k); });
+  });
+
+  const initial = (window._atlasRegion && Object.keys(MAPDATA).find(k=>MAPDATA[k].atlas===window._atlasRegion)) || null;
+  if(initial) show(initial);
+})();
 </script>
 </section>
 <section class="view" id="v-timeline" data-view="timeline" hidden>
@@ -6635,6 +6688,7 @@ document.querySelectorAll('.map-region').forEach(r=>{
     </div>
   </div>
 </header>
+<nav class="crumbs" style="max-width:1100px;margin:14px auto 0;padding:0 18px" aria-label="Путь"><a href="#mir">Мир</a><span>›</span><a href="#karta">Тело Бога</a><span>›</span><b>Атлас</b></nav>
 
 <style>
 .atlas-wrap{max-width:1100px;margin:auto;padding:18px}
@@ -6948,7 +7002,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.16"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.17"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"karta":{title:"Карта мира",eyebrow:"Мир"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka","changelog"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
