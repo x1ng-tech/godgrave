@@ -1,7 +1,7 @@
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.40</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.41</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -668,7 +668,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.40</h2>
+        <section><h2>Проверки и бой v2.41</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5852,7 +5852,14 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.40</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.41</p><h1>Что изменилось</h1></header>
+<h2>2.41 — картинки по виду существа</h2>
+<p class="wide" style="max-width:78ch">Раньше картинка выбиралась только по тиру, и светляку доставался ворон. Теперь пул зависит от вида: насекомые и мелкие твари, птицы, звери, рукотворные, люди и духи.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Шесть пулов по виду</b> — 3–4 изображения в каждом, плюс отдельные боссы.</li>
+<li><b>Светляк</b> получает насекомое, <b>гончая</b> — зверя, <b>стеклодув</b> — человека, <b>грызун</b> — рукотворного.</li>
+<li><b>Без повторов</b> внутри одной генерации, пока хватает пула.</li>
+</ul>
 <h2>2.40 — аккаунты и листы героев</h2>
 <p class="wide" style="max-width:78ch">В конструкторе появилась кнопка «Аккаунт»: регистрация, вход и хранение листов героя на сервере с базой SQLite. Бэкенд — один файл на Python без зависимостей, его можно поднять на Raspberry Pi.</p>
 <ul class="wide" style="max-width:78ch">
@@ -6491,6 +6498,28 @@ const ENC = {
     'Т4':['images/enc_t4.jpg','images/enc_t4b.jpg','images/enc_t4c.jpg','images/enc_t4d.jpg','images/enc_t4e.jpg','images/enc_t4f.jpg','images/enc_t4g.jpg','images/enc_t4h.jpg'],
     'Т5':['images/enc_t5.jpg','images/enc_t5b.jpg','images/enc_t5c.jpg','images/enc_t5d.jpg','images/enc_t5e.jpg','images/enc_t5f.jpg','images/enc_t5g.jpg','images/enc_t5h.jpg']
   },
+  catArt:{
+    vermin:['images/cat_vermin_a.jpg','images/cat_vermin_b.jpg','images/cat_vermin_c.jpg'],
+    bird:['images/cat_bird_a.jpg','images/cat_bird_b.jpg','images/cat_bird_c.jpg'],
+    beast:['images/cat_beast_a.jpg','images/cat_beast_b.jpg','images/cat_beast_c.jpg'],
+    construct:['images/cat_construct_a.jpg','images/cat_construct_b.jpg','images/cat_construct_c.jpg'],
+    human:['images/cat_human_a.jpg','images/cat_human_b.jpg','images/cat_human_c.jpg','images/cat_human_d.jpg'],
+    spirit:['images/cat_spirit_a.jpg','images/cat_spirit_b.jpg','images/cat_spirit_c.jpg','images/cat_spirit_d.jpg']
+  },
+  catOf(m){
+    const k=(m.kind||'').toLowerCase(), n=(m.nm||'').toLowerCase();
+    if(k.indexOf('химер')>=0) return 'beast';
+    if(k.indexOf('культ')>=0) return 'human';
+    if(k.indexOf('рукотворн')>=0) return 'construct';
+    if(k.indexOf('спирит')>=0||k.indexOf('дух')>=0||k.indexOf('призрак')>=0) return 'spirit';
+    if(k.indexOf('человек')>=0) return 'human';
+    if(k.indexOf('зверь')>=0){
+      if(/светляк|паук|черв|жук|мух|оса|мотыл|клещ|скорпион|моль|стрекоз|червь|светляч/.test(n)) return 'vermin';
+      if(/ворон|скворец|птиц|крыл|сова|гриф|сокол|вороб|сорок|грач|орёл|орел|коршун/.test(n)) return 'bird';
+      return 'beast';
+    }
+    return 'beast';
+  },
   bossArt:['images/boss_a.jpg','images/boss_b.jpg','images/boss_c.jpg','images/boss_d.jpg','images/boss_e.jpg','images/boss_f.jpg'],
   diffName:{easy:'Разминка',normal:'Стандарт',hard:'Тяжёлая',deadly:'Смертельная',boss:'Босс'},
   generate(){
@@ -6547,11 +6576,11 @@ const ENC = {
       + '</div>';
     h += '<div class="enc-cards">';
     const usedArts=[];
-    const pickArt = (tier,role)=>{ const arr=(role==='босс'?this.bossArt:(this.art[tier]||this.art['Т1'])); const free=arr.filter(a=>!usedArts.includes(a)); const pool=free.length?free:arr; const a=pool[Math.floor(Math.random()*pool.length)]; usedArts.push(a); return a; };
+    const pickArt = (tier,role,m)=>{ let arr; if(role==='босс'){ arr=this.bossArt; } else { const cat=this.catOf(m); arr=(this.catArt[cat]&&this.catArt[cat].length)?this.catArt[cat]:(this.art[tier]||this.art['Т1']); } const free=arr.filter(a=>!usedArts.includes(a)); const pool=free.length?free:arr; const a=pool[Math.floor(Math.random()*pool.length)]; usedArts.push(a); return a; };
     picked.forEach((m,mi)=>{
       const st = this.state[mi];
       const roleColor = m.role==='босс'?'#d07860':m.role==='элита'?'#7a90b8':'#978a94';
-      const art = pickArt(m.tier, m.role);
+      const art = pickArt(m.tier, m.role, m);
       h += '<div class="enc-card'+(st.hp<=0?' enc-hpdead':'')+'">'
         + '<div class="enc-art"><img src="'+art+'" alt="" loading="lazy">'
         + '<span class="enc-role" style="color:'+roleColor+'">'+m.tier+' · '+m.role+'</span>'
@@ -7203,7 +7232,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.40"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.41"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
