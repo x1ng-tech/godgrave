@@ -635,6 +635,7 @@ nav.pn a.next{text-align:right}
     <input id="q" type="search" placeholder="Поиск по всему сайту" autocomplete="off" aria-label="Поиск по книге">
     <div class="results" id="results" hidden></div>
   </div>
+  <button class="laychip" id="lay" type="button" title="Наложение мира" aria-live="polite">30%</button>
   <button class="iconbtn" id="mothBtn" aria-label="Живой огонёк" aria-pressed="true" title="Живой огонёк">✦</button>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><path d="M9 2.8v12.4" /><path d="M9 2.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
 </header>
@@ -682,7 +683,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.51</h2>
+        <section><h2>Проверки и бой v2.52</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5906,7 +5907,16 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.51</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.52</p><h1>Что изменилось</h1></header>
+<h2>2.52 — пыль, швы, живые карточки</h2>
+<p class="wide" style="max-width:78ch">Пять тихих эффектов: пыль в шапках, золотые швы по рамкам, дыхание карточек, кольцо от клика и часы Наложения в шапке. На 100% по странице бьют молнии.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Пыль</b> — 12 тёплых пылинок в каждой шапке, дрейфуют и слегка смещаются при скролле.</li>
+<li><b>Швы</b> — раз в 8–12 секунд по рамке случайной карточки пробегает золотая искра.</li>
+<li><b>Живые карточки</b> — портрет в карточке энкаунтера дышит при наведении, карточки бестиария подсвечиваются.</li>
+<li><b>След клика</b> — расходится тонкое кольцо пепла и гаснет за 0,6 с.</li>
+<li><b>Часы Наложения</b> — индикатор в шапке показывает уровень раздела; клик поднимает на 10%. На 100% — молнии и вспышки, повторный клик сбрасывает.</li>
+</ul>
 <h2>2.51 — мотылёк держится в странице</h2>
 <p class="wide" style="max-width:78ch">Огонёк больше не залетает в шапку и в самые края: он летает по всему содержимому страницы, но с отступами, чтобы не мешать читать.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7369,7 +7379,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.51"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.52"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8870,7 +8880,7 @@ route();
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.51</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.52</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -9063,5 +9073,165 @@ route();
     requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+})();
+</script>
+
+<canvas id="ambient" aria-hidden="true"></canvas>
+<style>
+#ambient{position:fixed;inset:0;z-index:65;pointer-events:none;width:100vw;height:100vh}
+.crumbs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:12px var(--font-ui);color:var(--muted);margin:12px auto 0;max-width:1100px;padding:0 18px}
+.crumbs a{color:var(--accent);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs b{font-weight:500;color:var(--fg)}
+.laychip{font:600 12px var(--font-ui);letter-spacing:.06em;border:1px solid rgba(212,175,106,.35);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 10px;cursor:pointer;min-width:54px;text-align:center;transition:color .3s,border-color .3s,box-shadow .3s}
+.laychip:hover{color:var(--accent);border-color:var(--accent)}
+.laychip[data-full="1"]{color:#efe6ff;border-color:#9a7cc9;box-shadow:0 0 16px rgba(154,124,201,.55),inset 0 0 10px rgba(154,124,201,.25)}
+.enc-art img{transition:transform .45s ease,filter .45s ease}
+.enc-card:hover .enc-art img{transform:scale(1.03);filter:brightness(1.07)}
+.cx{transition:border-color .3s ease,box-shadow .3s ease}
+.cx:hover{border-color:rgba(212,175,106,.45);box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 18px rgba(212,175,106,.12)}
+@media(prefers-reduced-motion:reduce){#ambient{display:none}}
+</style>
+
+<script>
+(function(){
+  var NAL={start:15,konstruktor:10,snaryazhenie:20,bestiariy:40,dary:60,spravka:25,mir:30,geroi:20,pravila:50,karty:45,masterskaya:35,changelog:5,kalkulyator:10,generator:55,chelo:90};
+  var chip=document.getElementById('lay'), cv=document.getElementById('ambient');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function view(){ var h=(location.hash||'#start').slice(1); return h.split('/')[0]||'start'; }
+  var base=NAL[view()]||20, val=base;
+  function paint(){
+    if(!chip) return;
+    chip.textContent=val+'%';
+    chip.setAttribute('data-full', val>=100?'1':'0');
+    var t=Math.max(0,Math.min(1,(val-10)/90));
+    var c1=[168,160,170], c2=[138,107,184];
+    var r=Math.round(c1[0]+(c2[0]-c1[0])*t), g=Math.round(c1[1]+(c2[1]-c1[1])*t), b=Math.round(c1[2]+(c2[2]-c1[2])*t);
+    chip.style.color='rgb('+r+','+g+','+b+')';
+  }
+  if(chip){
+    chip.addEventListener('click',function(){
+      if(val>=100){ val=base; }
+      else { val=Math.min(100,val+10); }
+      paint();
+    });
+  }
+  setInterval(function(){
+    var b=NAL[view()]||20;
+    if(b!==base){ base=b; if(val<100) val=base; paint(); }
+  },500);
+  paint();
+
+  if(!cv||reduce) return;
+  var ctx=cv.getContext('2d'), W=0,H=0,dpr=1;
+  function resize(){ dpr=Math.min(2,devicePixelRatio||1); W=innerWidth;H=innerHeight; cv.width=Math.floor(W*dpr); cv.height=Math.floor(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
+  resize(); addEventListener('resize',resize);
+
+  var rings=[], streaks=[], bolts=[], flash=0, lastSeam=0, nextSeam=6000, lastBolt=0;
+  var heads=[], lastCache=0;
+
+  function cache(){
+    var now=performance.now();
+    if(now-lastCache<400) return;
+    lastCache=now;
+    heads=[].slice.call(document.querySelectorAll('.vhead')).filter(function(h){
+      var r=h.getBoundingClientRect();
+      return r.bottom>0 && r.top<H && r.height>40;
+    });
+  }
+  function hash(s){ var n=0; for(var i=0;i<s.length;i++) n=(n*31+s.charCodeAt(i))%9973; return n; }
+
+  addEventListener('pointerdown',function(e){
+    rings.push({x:e.clientX,y:e.clientY,t:performance.now()});
+    if(rings.length>8) rings.shift();
+  },{passive:true});
+
+  function drawDust(now){
+    cache();
+    for(var h=0;h<heads.length;h++){
+      var el=heads[h], r=el.getBoundingClientRect();
+      var seed=hash(el.id||el.dataset.view||('h'+h));
+      for(var i=0;i<12;i++){
+        var s=seed+i*17;
+        var fx=((s*37)%1000)/1000, fy=((s*53)%1000)/1000;
+        var t=now*0.00012;
+        var x=r.left+18+fx*(r.width-36)+Math.sin(t*(1+ (s%5)/5)+s)*10;
+        var y=r.top+10+fy*(r.height-20)+Math.cos(t*1.3+s*1.7)*7;
+        var a=0.10+0.10*Math.abs(Math.sin(now*0.001+s));
+        var rad=0.8+((s%3)*0.4);
+        ctx.beginPath(); ctx.fillStyle='rgba(236,211,154,'+a.toFixed(3)+')';
+        ctx.arc(x,y,rad,0,7); ctx.fill();
+      }
+    }
+  }
+  function drawRings(now){
+    for(var i=rings.length-1;i>=0;i--){
+      var r=rings[i], age=(now-r.t)/600;
+      if(age>=1){ rings.splice(i,1); continue; }
+      var rad=6+age*46, a=(1-age)*0.35;
+      ctx.beginPath(); ctx.strokeStyle='rgba(212,175,106,'+a.toFixed(3)+')';
+      ctx.lineWidth=1.2; ctx.arc(r.x,r.y,rad,0,7); ctx.stroke();
+    }
+  }
+  function drawSeams(now){
+    if(now-lastSeam>nextSeam && !reduce){
+      lastSeam=now; nextSeam=8000+Math.random()*4000;
+      var cand=[].slice.call(document.querySelectorAll('.cx,.tile,.enc-card,.vhead')).filter(function(el){
+        var r=el.getBoundingClientRect(); return r.top<H && r.bottom>0 && r.width>80;
+      });
+      if(cand.length){
+        var el=cand[Math.floor(Math.random()*cand.length)];
+        var r=el.getBoundingClientRect();
+        streaks.push({x:r.left,y:r.top+0.5,w:r.width,t:now});
+      }
+    }
+    for(var i=streaks.length-1;i>=0;i--){
+      var s=streaks[i], age=(now-s.t)/1200;
+      if(age>=1){ streaks.splice(i,1); continue; }
+      var x=s.x-80+ (s.w+160)*age, w=90;
+      var g=ctx.createLinearGradient(x,0,x+w,0);
+      g.addColorStop(0,'rgba(212,175,106,0)');
+      g.addColorStop(.5,'rgba(240,220,170,.55)');
+      g.addColorStop(1,'rgba(212,175,106,0)');
+      ctx.fillStyle=g; ctx.fillRect(x,s.y,w,1.4);
+    }
+  }
+  function drawBolts(now){
+    if(val>=100){
+      if(now-lastBolt>700){
+        lastBolt=now;
+        var x0=60+Math.random()*(W-120), x1=x0+(Math.random()-0.5)*180;
+        var pts=[{x:x0,y:0}], steps=8;
+        for(var i=1;i<=steps;i++){
+          pts.push({x:x0+(x1-x0)*(i/steps)+(Math.random()-0.5)*40, y:(H*0.7)*(i/steps)});
+        }
+        bolts.push({pts:pts,t:now});
+        flash=1;
+      }
+    }
+    for(var b=bolts.length-1;b>=0;b--){
+      var bo=bolts[b], age=(now-bo.t)/420;
+      if(age>=1){ bolts.splice(b,1); continue; }
+      var a=(1-age)*0.85;
+      ctx.save(); ctx.strokeStyle='rgba(214,198,255,'+a.toFixed(3)+')';
+      ctx.lineWidth=1.6; ctx.shadowColor='rgba(180,150,255,.9)'; ctx.shadowBlur=14;
+      ctx.beginPath(); ctx.moveTo(bo.pts[0].x,bo.pts[0].y);
+      for(var p=1;p<bo.pts.length;p++) ctx.lineTo(bo.pts[p].x,bo.pts[p].y);
+      ctx.stroke(); ctx.restore();
+    }
+    if(flash>0){
+      ctx.fillStyle='rgba(210,198,255,'+(flash*0.10).toFixed(3)+')';
+      ctx.fillRect(0,0,W,H); flash-=0.06;
+    }
+  }
+
+  function frame(now){
+    if(!document.hidden){
+      ctx.clearRect(0,0,W,H);
+      drawDust(now); drawSeams(now); drawRings(now); drawBolts(now);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
