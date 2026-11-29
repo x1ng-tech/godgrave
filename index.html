@@ -682,7 +682,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.55</h2>
+        <section><h2>Проверки и бой v2.56</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5906,7 +5906,12 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.55</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.56</p><h1>Что изменилось</h1></header>
+<h2>2.56 — портреты без рам</h2>
+<p class="wide" style="max-width:78ch">Портреты классов подрезаны: убраны белые поля и рамки холста, фигуры стали крупнее.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Воин, Рыцарь, Разбойник, Мастер</b> — кадрирование 15% по краям.</li>
+</ul>
 <h2>2.55 — пыль, огненные руны, портреты классов</h2>
 <p class="wide" style="max-width:78ch">Клик снова рассыпает золотую пыль, руны на 100% горят огнём, генератор защищён от огромных чисел, а портреты классов переписаны в живописной манере.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7403,7 +7408,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.55"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.56"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8904,7 +8909,7 @@ route();
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.55</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.56</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
