@@ -1,7 +1,7 @@
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.28</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.29</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -652,7 +652,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.28</h2>
+        <section><h2>Проверки и бой v2.29</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -1437,6 +1437,9 @@ nav.pn a.next{text-align:right}
 <p>Оружие не привязано к классам. Воин может взять любое оружие, а Рыцарь с ним может надеть что угодно, если хватает статов.</p>
 <p><strong>Число B.</strong> В текстах двигателей B = 1 на Возвышениях 1–8 и B = 2 на Возвышениях 9–15.</p>
 <style>
+.cls-art{margin:14px 0 18px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cls-art img{display:block;width:100%;height:220px;object-fit:cover}
+@media(max-width:700px){.cls-art img{height:150px}}
 .cls-filter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
 .cls-filter button{font:13px var(--font-ui);padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .cls-filter button:hover{border-color:var(--accent)}
@@ -1452,6 +1455,7 @@ nav.pn a.next{text-align:right}
 </div>
 <div class="cls-block" data-cls="warrior">
 <h3 id="geroi-8">Воин. Стойки</h3>
+<figure class="cls-art"><img src="images/cls_warrior.jpg" alt="Воин" loading="lazy"></figure>
 <p>У Воина всегда включена одна <strong>Стойка</strong>, выбранная заранее. <strong>Смена стойки раз за ход бесплатна</strong>, дальнейшая стоит 1 Энергию.</p>
 <div class="tw"><table>
 <colgroup>
@@ -1552,6 +1556,7 @@ nav.pn a.next{text-align:right}
 </div>
 <div class="cls-block" data-cls="knight">
 <h3 id="geroi-9">Рыцарь. Бремя</h3>
+<figure class="cls-art"><img src="images/cls_knight.jpg" alt="Рыцарь" loading="lazy"></figure>
 <p>Рыцарь берёт чужие удары на себя и возвращает их обидчику.</p>
 <ul>
 <li><strong>Бремя</strong> растёт на 1 за попадание по тебе и за каждую перехваченную атаку (даже при промахе). Максимум <strong>4 + Мод Воли</strong>. В конце раунда Бремя падает на 1.</li>
@@ -1668,6 +1673,7 @@ nav.pn a.next{text-align:right}
 </div>
 <div class="cls-block" data-cls="rogue">
 <h3 id="geroi-10">Разбойник. Метка</h3>
+<figure class="cls-art"><img src="images/cls_rogue.jpg" alt="Разбойник" loading="lazy"></figure>
 <ul>
 <li><strong>Метка.</strong> 2 Энергии, дальность 6 клеток. Меток одновременно не больше B: 1 до 9-го Возвышения, 2 с 9-го. Каждая держится до конца боя, убийство Меченой переносит Метку на другого врага бесплатно. Атаки по Меченой получают +B кубиков и крит на 19–20.</li>
 <li><strong>Сверх лимита.</strong> Карты и архетипы с пометкой «Две Метки одновременно» позволяют держать на одну Метку больше, чем B.</li>
@@ -1788,6 +1794,7 @@ nav.pn a.next{text-align:right}
 </div>
 <div class="cls-block" data-cls="master">
 <h3 id="geroi-12">Мастер. Заготовки</h3>
+<figure class="cls-art"><img src="images/cls_master.jpg" alt="Мастер" loading="lazy"></figure>
 <ul>
 <li><strong>Слоты.</strong> Два слота Заготовок (три с Возвышения 9).</li>
 <li><strong>Заготовка.</strong> Карта с <strong>Триггером</strong> кладётся в слот за обычную Энергию и срабатывает вне очереди, когда условие выполнено, с +B кубиками. Не сработавшая за 2 раунда срабатывает сама без бонуса. Одна Заготовка срабатывает не больше 3 раз за раунд.</li>
@@ -5829,7 +5836,16 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead"><p class="eyebrow">Версия 2.28</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.29</p><h1>Что изменилось</h1></header>
+<h2>2.29 — портреты классов</h2>
+<p class="wide" style="max-width:78ch">Ещё шесть иллюстраций: четыре портрета классов и шапки для «Что изменилось» и «Таймлайна».</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Воин</b> — латник с фиолетовым клинком в пепле.</li>
+<li><b>Рыцарь</b> — тяжёлая броня, свечи, собор.</li>
+<li><b>Разбойник</b> — капюшон и клинки в ночном тумане.</li>
+<li><b>Мастер</b> — ремесленник с инструментами и парящими картами.</li>
+<li><b>Шапки</b> «Что изменилось» (архив) и «Таймлайн» (часы и астролябия).</li>
+</ul>
 <h2>2.28 — недостающие иллюстрации</h2>
 <p class="wide" style="max-width:78ch">Дорисовал шапки, которые ещё держались на старом арте: Шпаргалка, Правила, Мастерская, Конструктор, Снаряжение, Бестиарий, Атлас и Дары. Стиль тот же — тёмное фэнтези, фиолетово-пепельная палитра, золотой свет.</p>
 <ul class="wide" style="max-width:78ch">
@@ -6519,7 +6535,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
 </script>
 </section>
 <section class="view" id="v-timeline" data-view="timeline" hidden>
-<header class="vhead"><p class="eyebrow">Хроники мира</p><h1>Таймлайн восьми эпох</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_timeline.jpg) center 62%/cover;min-height:240px"><p class="eyebrow">Хроники мира</p><h1>Таймлайн восьми эпох</h1></header>
 <div class="tl-wrap">
   <div class="tl-line"></div>
   <div class="tl-items">
@@ -7090,7 +7106,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.28"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.29"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka","changelog"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
