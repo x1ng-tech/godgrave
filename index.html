@@ -1,16 +1,5 @@
-
-<noscript>
-<div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.41</h1>
-<p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
-<ul>
-<li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
-<li><a href="beasts-text.html">Бестиарий — все 275 существ (текст)</a></li>
-</ul>
-<p>Включите JavaScript, чтобы читать книгу правил целиком и пользоваться конструктором героя.</p>
-</div>
-</noscript>
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>God Grave: Chronicles of Mist and Ash</title>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>God Grave: Chronicles of Mist and Ash</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:,">
 
@@ -207,6 +196,11 @@ blockquote.note p{margin:.3em 0}
 .bld button{font-family:var(--font-ui)}
 .bld .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 16px}
 .bld .grp{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:8px 14px;font:500 14px/1 var(--font-ui);min-height:38px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.btn:disabled{opacity:.5;cursor:default}
 .bld .btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:4px;padding:8px 14px;font:500 14px/1 var(--font-ui);min-height:38px;letter-spacing:.02em}
 .bld .btn:hover{border-color:var(--accent);color:var(--accent)}
 .bld .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -393,6 +387,8 @@ body{background:radial-gradient(120% 70% at 50% -8%,var(--glow) 0,transparent 62
 .cover-sub::before,.cover-sub::after{content:"";width:min(110px,12vw);height:1px;background:linear-gradient(90deg,transparent,rgba(226,199,138,.75))}
 .cover-sub::after{transform:scaleX(-1)}
 @media(max-width:520px){.cover-sub{letter-spacing:.16em;gap:10px}}
+.cover-cta{display:flex;gap:10px;justify-content:center;margin:18px 0 0;flex-wrap:wrap}
+.cover-cta .btn{min-height:42px;padding:10px 18px}
 .cover-credit{position:absolute;left:0;right:0;bottom:16px;z-index:3;text-align:center;font:600 11px var(--font-ui);letter-spacing:.34em;text-transform:uppercase;color:rgba(226,199,138,.82);text-shadow:0 2px 10px rgba(0,0,0,.85)}
 .cover .home-brand{margin-bottom:0}
 .cover{position:relative;min-height:clamp(420px,70vh,660px);border-radius:10px;overflow:hidden;display:flex;align-items:flex-end;border:1px solid var(--line);isolation:isolate;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 60px rgba(210,170,110,.18)}
@@ -617,7 +613,7 @@ nav.pn a.next{text-align:right}
 <header class="top">
   <button class="iconbtn" id="menuBtn" aria-label="Открыть оглавление" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
   <a class="brand" href="#start">God Grave<b class="lg">: </b><span class="lg">Chronicles of Mist and Ash</span></a>
-  <nav class="topnav" aria-label="Быстрые разделы"><a href="#konstruktor">Герой</a><a href="#mir">Книга</a><a href="#karty">Карты</a><a href="#snaryazhenie">Снаряжение</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
+  <nav class="topnav" aria-label="Быстрые разделы"><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>
     <input id="q" type="search" placeholder="Поиск по всему сайту" autocomplete="off" aria-label="Поиск по книге">
@@ -640,6 +636,7 @@ nav.pn a.next{text-align:right}
     </figure>
     <h1 class="sr-only">God Grave: Chronicles of Mist and Ash</h1>
     <p class="cover-sub">Chronicles of Mist and Ash</p>
+    <div class="cover-cta"><a class="btn pri" href="#konstruktor">Создать героя</a><a class="btn" href="#mir">Читать мир</a></div>
   </div>
   <div class="cover-credit">Lumar Games</div>
 </div>
@@ -668,7 +665,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.41</h2>
+        <section><h2>Проверки и бой v2.42</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -1386,7 +1383,7 @@ nav.pn a.next{text-align:right}
 <p><strong>Целостность.</strong> Бонус Энергии за равномерное развитие:</p><ul><li>Сумма по ветви ≥ 35 — <strong>+1 Энергия</strong> (с 5-го Возвышения)</li><li>Сумма по ветви ≥ 40 — <strong>+1 Энергия</strong> (с 10-го Возвышения)</li><li>Сумма по ветви ≥ 45 — <strong>+1 Энергия</strong> и <strong>+1 карта в руке</strong> (с 15-го Возвышения)</li></ul><p>Для Критрима считаются две ветви (Дух и Разум); у Спирита все три, но Тело он не покупает: оно равно трети Духа. Награда универсалу: специалист сильнее в своём, универсал выдаёт больше действий.</p>
 <h3 id="geroi-5">Истоки</h3>
 <p><strong>Гуманоид.</strong> Универсал, не имеет врождённых штрафов. Дар: <strong>Изъян</strong> (то, что наступает при Помрачении 3) вступает в силу на 2 хода позже.</p>
-<p><strong>Спирит.</strong> Тела нет, его заменяет Дух. - <strong>Тело из духа.</strong> Мощь, Проворство и Стойкость Спирита не покупаются: они равны трети магических статов. <strong>Мощь = Дар ÷ 3, Проворство = Эфир ÷ 3, Стойкость = Воля ÷ 3</strong> (вниз). Вселяясь в сосуд, Спирит магией поддерживает и улучшает его физическое состояние: мышцы слушаются мысли, а не привычки. Так же устроен Критрим: его Дар и Эфир равны трети Постижения. Спирит может носить и обычные оружие и броню, но его Тело слабое, поэтому выгоднее вещи на Даре, Эфире и Воле (<a href="#pravila" onclick="jump('pravila','pravila-36');return false">Снаряжение</a>, «<a href="#pravila" onclick="jump('pravila','pravila-52');return false">Снаряжение на магических статах</a>»). - HP = 16 + Воля + 4 × Возвышение. Стойкость (Воля ÷ 3) на HP не влияет. - NPC-Спириты без листа: Мощь = Дар ÷ 3, Проворство = Эфир ÷ 3, Стойкость = Воля ÷ 3 (вниз), Присутствие = Мод Воли — считай так же, уменьшив их Возвышение на 2 от группы. - Защита = 8 + Мод Воли + бонусы брони и реликвий. Реликвия Спирита заменяет броню, но можно носить и обычную или магическую. - <strong>Касание.</strong> Безоружная атака: считается заклинанием, попадание d20 + Мод Эфира, урон от Дара. - <strong>Поглощение.</strong> Реакция — <strong>один раз за раунд на всю партию</strong>: потрать до 1 + Мод Воли маны, каждая единица снимает 1 урона по тебе или по союзнику в 3 клетках. Так Спирит играет танком. - Иммунитет к ядам и болезням. Естественно не лечится: только магия и Привал.</p>
+<p><strong>Спирит.</strong> Тела нет, его заменяет Дух. - <strong>Тело из духа.</strong> Мощь, Проворство и Стойкость Спирита не покупаются: они равны половине магических статов. <strong>Мощь = Дар ÷ 2, Проворство = Эфир ÷ 2, Стойкость = Воля ÷ 2</strong> (вниз). Вселяясь в сосуд, Спирит магией поддерживает и улучшает его физическое состояние: мышцы слушаются мысли, а не привычки. Так же устроен Критрим: его Дар и Эфир равны трети Постижения. Спирит может носить и обычные оружие и броню, но его Тело слабое, поэтому выгоднее вещи на Даре, Эфире и Воле (<a href="#pravila" onclick="jump('pravila','pravila-36');return false">Снаряжение</a>, «<a href="#pravila" onclick="jump('pravila','pravila-52');return false">Снаряжение на магических статах</a>»). - HP = 16 + Воля + 4 × Возвышение. Стойкость (Воля ÷ 3) на HP не влияет. - NPC-Спириты без листа: Мощь = Дар ÷ 2, Проворство = Эфир ÷ 2, Стойкость = Воля ÷ 2 (вниз), Присутствие = Мод Воли — считай так же, уменьшив их Возвышение на 2 от группы. - Защита = 8 + Мод Воли + бонусы брони и реликвий. Реликвия Спирита заменяет броню, но можно носить и обычную или магическую. - <strong>Касание.</strong> Безоружная атака: считается заклинанием, попадание d20 + Мод Эфира, урон от Дара. - <strong>Поглощение.</strong> Реакция — <strong>один раз за раунд на всю партию</strong>: потрать до 1 + Мод Воли маны, каждая единица снимает 1 урона по тебе или по союзнику в 3 клетках. Так Спирит играет танком. - Иммунитет к ядам и болезням. Естественно не лечится: только магия и Привал.</p>
 <p><strong>Критрим (Резонатор).</strong> Души нет, есть расчёт. - <strong>Дар и Эфир</strong> равны Постижению ÷ 3 (вниз). <strong>Воля</strong> равна 0. - Магическая защита 8 + бонусы вещей. Иммунитет к ментальному воздействию. - Лечится ремонтом, а не заклинаниями. - <strong>Модули</strong> дают +Дар и +Эфир: T1 +3, T2 +6, T3 +10, T4 +14, три слота, требуют Постижение. Потолок Дара и Эфира 30. - <strong>На старте Критрим-Мастер слаб в бою</strong>: заклинания ядра — триггерные Заготовки, а Дара почти нет. Играй через модули, ремесло и оружие; первые модули бери на +Дар.</p>
 <h3 id="geroi-6">Пример героя: Грета Вельк (Воин, 1-е Возвышение)</h3>
 <p>Костарь, Гуманоид. Из рода стражей Становой Гряды. Мощь 12, Проворство 8, Стойкость 10, остальные 0.</p>
@@ -5852,7 +5849,19 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.41</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.42</p><h1>Что изменилось</h1></header>
+<h2>2.42 — быстрые победы после слепого теста</h2>
+<p class="wide" style="max-width:78ch">Первая порция исправлений по отчётам критиков: документ больше не в quirks mode, кнопки снова выглядят кнопками, меню называет разделы своими именами, на обложке появилось действие.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>doctype</b> перенесён в первый байт — документ в стандартном режиме.</li>
+<li><b>Кнопки:</b> общие стили .btn и .btn.pri, «Сгенерировать», «Сброс», «Очистить карту» больше не серые.</li>
+<li><b>Меню:</b> Мир · Правила · Герой · Карты · Бестиарий · Атлас.</li>
+<li><b>Обложка:</b> кнопки «Создать героя» и «Читать мир».</li>
+<li><b>Свиток:</b> кнопка «Скачать», модалка закрывается при переходе.</li>
+<li><b>Аккаунт</b> скрыт на статическом хостинге — больше не обещает несуществующего.</li>
+<li><b>Спирит:</b> текст приведён к коду — Дар ÷ 2, а не ÷ 3.</li>
+<li><b>Бестиарий</b> открывается карточками; у кнопок урона в генераторе подпись «Урон:».</li>
+</ul>
 <h2>2.41 — картинки по виду существа</h2>
 <p class="wide" style="max-width:78ch">Раньше картинка выбиралась только по тиру, и светляку доставался ворон. Теперь пул зависит от вида: насекомые и мелкие твари, птицы, звери, рукотворные, люди и духи.</p>
 <ul class="wide" style="max-width:78ch">
@@ -6482,7 +6491,8 @@ nav.pn a.next{text-align:right}
 .enc-hpb{display:flex;flex-direction:column;gap:4px;align-items:center}
 .enc-hp{width:60px;background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:3px 6px;font:13px var(--font-ui);text-align:center}
 .enc-hp:focus{outline:none;border-color:var(--accent)}
-.enc-dmg{display:flex;gap:4px;justify-content:center}
+.enc-dmg{display:flex;gap:4px;justify-content:center;align-items:center}
+.enc-dmg-l{font:10px var(--font-ui);color:var(--muted);letter-spacing:.04em}
 .enc-dmg button{background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:2px 5px;font:11px var(--font-ui);cursor:pointer}
 .enc-dmg button:hover{border-color:#d07860;color:#d07860}
 .enc-hpdead{filter:grayscale(1) brightness(.6)}
@@ -6586,7 +6596,7 @@ const ENC = {
         + '<span class="enc-role" style="color:'+roleColor+'">'+m.tier+' · '+m.role+'</span>'
         + '<b class="enc-name">'+esc(m.nm)+'</b></div>'
         + '<div class="enc-stats">'
-        + '<div><span>HP</span><div class="enc-hpb"><input type="number" class="enc-hp" data-ei="'+mi+'" value="'+st.hp+'" min="0" max="'+st.max+'" title="Текущее HP — правьте под урон"><span class="enc-dmg"><button type="button" data-ed="'+mi+'|-1">−1</button><button type="button" data-ed="'+mi+'|-5">−5</button><button type="button" data-ed="'+mi+'|-10">−10</button><button type="button" data-er="'+mi+'|5">+5</button></span></div></div>'
+        + '<div><span>HP</span><div class="enc-hpb"><input type="number" class="enc-hp" data-ei="'+mi+'" value="'+st.hp+'" min="0" max="'+st.max+'" title="Текущее HP — правьте под урон"><span class="enc-dmg"><b class="enc-dmg-l">Урон:</b><button type="button" data-ed="'+mi+'|-1">−1</button><button type="button" data-ed="'+mi+'|-5">−5</button><button type="button" data-ed="'+mi+'|-10">−10</button><button type="button" data-er="'+mi+'|5">+5</button></span></div></div>'
         + '<div><span>Защита</span><b>'+m.stats.df+'</b></div>'
         + '<div><span>Срез</span><b>'+m.stats.cut+'</b></div>'
         + '<div><span>Урон</span><b>'+esc(m.stats.dmg)+'</b></div>'
@@ -7232,7 +7242,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.41"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.42"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -7699,7 +7709,7 @@ function renderGear(){
   draw();
 }
 /* ===== Бестиарий ===== */
-const BS={tier:'Все',role:'Все',land:'Все',q:'',view:(window.matchMedia('(max-width:700px)').matches?'cards':'table'),sort:'tier',dir:1};
+const BS={tier:'Все',role:'Все',land:'Все',q:'',view:'cards',sort:'tier',dir:1};
 try{ Object.assign(BS, JSON.parse(LS.get('gg-beast')||'{}')); }catch(e){}
 const bsave=()=>LS.set('gg-beast',JSON.stringify(BS));
 const LANDS=['Горн','Бельмо','Становая Гряда','Нижние Копи','Выдох','Жилы','Чело','Разлом'];
@@ -8291,8 +8301,9 @@ function report(){
 let modal;
 function showExport(title,text,fname,mime){
   if(!modal){ modal=document.createElement('div'); modal.className='bld-modal'; modal.hidden=true;
-    modal.innerHTML='<div class="box" role="dialog" aria-modal="true"><h3></h3><textarea readonly></textarea><div class="row"><button type="button" class="btn" data-m="copy">Скопировать</button><button type="button" class="btn pri" data-m="close">Закрыть</button></div></div>';
+    modal.innerHTML='<div class="box" role="dialog" aria-modal="true"><h3></h3><textarea readonly></textarea><div class="row"><button type="button" class="btn" data-m="copy">Скопировать</button><button type="button" class="btn" data-m="save">Скачать</button><button type="button" class="btn pri" data-m="close">Закрыть</button></div></div>';
     document.body.appendChild(modal);
+    window.addEventListener('hashchange',()=>{ if(modal) modal.hidden=true; });
     modal.addEventListener('click',e=>{
       const m=e.target.closest('[data-m]'), ta=$('textarea',modal);
       if(e.target===modal || (m&&m.dataset.m==='close')){ modal.hidden=true; return; }
@@ -8721,10 +8732,23 @@ route();
   });
 
   function syncFab(){
-    const on=location.hash.replace('#','')==='konstruktor' || !location.hash;
+    const staticHost=/(^|\.)github\.io$/.test(location.hostname)||location.protocol==='file:';
+    const on=!staticHost && (location.hash.replace('#','')==='konstruktor' || !location.hash);
     fab.hidden=!on;
   }
   window.addEventListener('hashchange',syncFab);
   setTimeout(syncFab,400);
 })();
 </script>
+
+<noscript>
+<div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.42</h1>
+<p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
+<ul>
+<li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
+<li><a href="beasts-text.html">Бестиарий — все 275 существ (текст)</a></li>
+</ul>
+<p>Включите JavaScript, чтобы читать книгу правил целиком и пользоваться конструктором героя.</p>
+</div>
+</noscript>
