@@ -399,7 +399,12 @@ body{background:radial-gradient(120% 70% at 50% -8%,var(--glow) 0,transparent 62
 .cover-sub::after{transform:scaleX(-1)}
 @media(max-width:520px){.cover-sub{letter-spacing:.16em;gap:10px}}
 .cover-cta{display:flex;gap:10px;justify-content:center;margin:18px 0 0;flex-wrap:wrap}
-.cover-cta .btn{min-height:42px;padding:10px 18px}
+.cover-cta .btn{min-height:46px;padding:12px 26px;border-radius:10px;font:600 15px var(--font-ui);letter-spacing:.05em;text-decoration:none;transition:transform .15s ease,box-shadow .2s ease,filter .2s ease}
+.cover-cta .btn.pri{background:linear-gradient(180deg,#ecd39a 0%,#d4af6a 55%,#b98f4e 100%);border:1px solid #f0dbb0;color:#1a1410;box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(0,0,0,.25)}
+.cover-cta .btn.pri:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(212,175,106,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.cover-cta .btn:not(.pri){background:rgba(18,14,22,.55);border:1px solid rgba(212,175,106,.45);color:#e8d3a3;backdrop-filter:blur(6px);box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.cover-cta .btn:not(.pri):hover{transform:translateY(-2px);border-color:var(--accent);color:#f2e0b8;box-shadow:0 12px 28px rgba(0,0,0,.45),0 0 20px rgba(212,175,106,.22)}
+a.btn{text-decoration:none}
 .cover-credit{position:absolute;left:0;right:0;bottom:16px;z-index:3;text-align:center;font:600 11px var(--font-ui);letter-spacing:.34em;text-transform:uppercase;color:rgba(226,199,138,.82);text-shadow:0 2px 10px rgba(0,0,0,.85)}
 .cover .home-brand{margin-bottom:0}
 .cover{position:relative;min-height:clamp(420px,70vh,660px);border-radius:10px;overflow:hidden;display:flex;align-items:flex-end;border:1px solid var(--line);isolation:isolate;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 60px rgba(210,170,110,.18)}
@@ -676,7 +681,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.46</h2>
+        <section><h2>Проверки и бой v2.47</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -3013,6 +3018,20 @@ nav.pn a.next{text-align:right}
 <li><strong>0 HP: без сознания.</strong> Союзник в 2 клетках (можно подбежать в рамках действия) тратит <strong>1 Энергию своего следующего хода</strong> и действие — павший поднимается с 1 HP, получает <strong>Шрам</strong> и <strong>+1 Помрачение</strong>. Без помощи: в начале каждого своего хода бросай <strong>П(Стойкость, 10)</strong> — успех стабилизирует на 1 HP: герой встаёт с 1 HP в начале своего следующего хода (Шрам и +1 Помрачение получает сразу), провал означает смерть.</li>
 <li><strong>Лечение.</strong> Бинты восстанавливают 10% макс. HP раз за Привал. За бой герой восстанавливает не больше половины максимума HP от магии, зелий и Даров; Бинт и Привал в этот лимит не входят.</li>
 </ul>
+<h3 id="pravila-11b">Возвращение павшего</h3>
+<p>Смерть не обнуляет лист. Если тело павшего цело (или остался его <strong>якорь</strong> — личная вещь), после боя союзники могут провести <strong>Ритуал возвращения</strong>. Это единственный способ вернуть героя без Наследия.</p>
+<p><strong>Что нужно.</strong> Безопасное место и час времени. Минимум двое живых участников. 1 Эссенция и 1 Провиант на павшего. Ритуал нельзя провести в бою.</p>
+<p><strong>Три шага.</strong> Каждый шаг — проверка; провал не останавливает ритуал, а добавляет <strong>Отзвук</strong> (см. ниже):</p>
+<ol type="1">
+<li><strong>Назвать имя.</strong> П(Присутствие, 12).</li>
+<li><strong>Вернуть искру.</strong> П(Воля, 14) или потратить ещё 1 Эссенцию сверх требуемой.</li>
+<li><strong>Закрыть шов.</strong> П(Понимание, 16).</li>
+</ol>
+<p><strong>Результат.</strong> Павший возвращается с <strong>1 HP</strong> и без маны. Он сохраняет Возвышение, карты, снаряжение и Заслуги — прогресс не теряется. Он получает <strong>1 Шрам</strong> и <strong>Отзвук смерти</strong>. Каждый участник получает <strong>+1 Помрачение</strong>.</p>
+<p><strong>Отзвук смерти.</strong> Выбери один: «Видел шов» (−1 к проверкам Воли против Страха), «Холодная кровь» (−1 к лечению на себе), «Забыл голос» (−1 к Присутствию в переговорах). Отзвук снимается только на Привале после трёх сцен, где герой действовал вопреки ему.</p>
+<p><strong>Цена и пределы.</strong> Ритуал можно провести <strong>один раз за арку</strong>; после боя с боссом — бесплатно по времени. Повторное возвращение в той же арке поднимает DC каждого шага на 2 и добавляет ещё 1 Шрам. Если якоря нет и тело утрачено, DC +4: вернуть можно только память, а не тело — Мастер решает, что от героя осталось.</p>
+<p>Если ритуал не проводят или он не удался, работает <a href="#geroi" onclick="jump('geroi','geroi-19');return false">Наследие</a>: новый герой с Возвышением погибшего минус 1.</p>
+
 <h3 id="pravila-12">Пример хода</h3>
 <p>Грета в Натиске, 4 Энергии, перед ней гончая (Защита 10, HP 16). Она играет <strong>Рубящий удар</strong> (2 Энергии). Бросок d20 = 14, +1 = 15, попадание. Урон: кубик меча d6 выпал 4, ×1,5 = 6; +1 кубик порога Мощи (3) и +1 кубик Натиска (5), итого 14; +2 Мод = 16; минус срез гончей (10 ÷ 4 = 2) = 14. У гончей остаётся 2. Базовая атака стоит 2 Энергии, и у Греты остаётся ровно столько: d6 = 3, ×1,5 = 4, +2 − 2 = 4, гончая падает. Энергии не остаётся — чтобы приберечь 1 на Блок, ей пришлось бы отказаться от второй атаки. Добор: три карты.</p>
 <hr />
@@ -5885,7 +5904,15 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.46</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.47</p><h1>Что изменилось</h1></header>
+<h2>2.47 — возвращение павшего и кнопки</h2>
+<p class="wide" style="max-width:78ch">Добавлен Ритуал возвращения: союзники могут вернуть павшего после боя, не теряя прогресс. Кнопки на обложке перерисованы — золотая и стеклянная.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Ритуал:</b> три проверки (Присутствие 12, Воля 14, Понимание 16), 1 Эссенция и 1 Провиант, час времени.</li>
+<li><b>Результат:</b> 1 HP, 1 Шрам, Отзвук смерти, +1 Помрачение каждому; Возвышение, карты и Заслуги сохраняются.</li>
+<li><b>Пределы:</b> раз за арку; повтор — DC +2 и ещё Шрам; без тела/якоря — DC +4.</li>
+<li><b>Кнопки:</b> градиент, внутренний свет, подъём и свечение при наведении.</li>
+</ul>
 <h2>2.46 — Заслуги вместо Меток</h2>
 <p class="wide" style="max-width:78ch">Валюта Возвышения переименована в «Заслуги», чтобы не путаться с Меткой Разбойника. Заголовок, параграф, таблица и глоссарий обновлены.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7311,7 +7338,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.46"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.47"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8812,7 +8839,7 @@ route();
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.46</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.47</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
