@@ -293,6 +293,17 @@ blockquote.note p{margin:.3em 0}
 .bld-modal h3{margin:0;font:400 24px var(--font-display)}
 .bld-modal textarea{flex:1;min-height:40vh;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:10px;font:400 13px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:none}
 .bld-modal .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){
+  #v-konstruktor .vhead{min-height:110px !important;padding:10px 14px 12px}
+  #v-konstruktor .vhead h1{font-size:clamp(24px,7vw,30px);margin:0}
+  #v-konstruktor .vhead .eyebrow{font-size:10px;margin:0 0 2px}
+  #v-konstruktor .vhead{background-position:center 38%}
+  .bld .bar{gap:6px;margin:0 0 10px}
+  .bld .bar .btn{min-height:34px;padding:6px 10px;font-size:13px}
+  .stepper{position:sticky;top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 4px);z-index:26;background:var(--bg);padding:8px 0 8px;margin:0 0 10px;scroll-snap-type:x proximity}
+  .stepper .stp{scroll-snap-align:center}
+  .bld .panel{padding:14px 12px}
+}
 @media(max-width:560px){.bld .panel{padding:16px 12px}.bld .nav .btn{flex:1}}
 .bld .chips{display:flex;flex-wrap:wrap;gap:6px}
 .bld .shbtn{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
@@ -665,7 +676,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.42</h2>
+        <section><h2>Проверки и бой v2.43</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5849,7 +5860,15 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.42</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.43</p><h1>Что изменилось</h1></header>
+<h2>2.43 — мобильный конструктор</h2>
+<p class="wide" style="max-width:78ch">На телефоне конструктор стал пригодным: шапка сжалась со 260 до 110 px, панель шага поднялась с 670 до 447 px, степпер липнет к верху и сам подкручивается к активному шагу.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Компактная шапка</b> на экранах ≤700 px.</li>
+<li><b>Липкий степпер</b> с горизонтальной прокруткой и автоподкруткой к текущему шагу.</li>
+<li><b>Меньше отступов</b> в тулбаре и панелях.</li>
+<li><b>Спирит:</b> третья копия формулы в конструкторе тоже исправлена на ÷ 2.</li>
+</ul>
 <h2>2.42 — быстрые победы после слепого теста</h2>
 <p class="wide" style="max-width:78ch">Первая порция исправлений по отчётам критиков: документ больше не в quirks mode, кнопки снова выглядят кнопками, меню называет разделы своими именами, на обложке появилось действие.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7242,7 +7261,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.42"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.43"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -7874,7 +7893,7 @@ const ORIGINS = {
       zolyan:['Золяне (Дети Выдоха)','Серые, босые, кочевники. Слушают дыхание бури.','Слух Бури','+1 клетка свободного движения в раунд; +2 к инициативе во время бурь.'],
       stezhnik:['Стежники (Дети Швов)','В сумерках полупрозрачные, видят Спиритов без Наложения.','Нить Разлома','Видите Спиритов без проверок; первый переход через Шов за сцену не увеличивает Часы Опасности.']}},
   spirit:{name:'Спирит',color:'--spirit',blurb:'Недодуманные мысли Бога в Сосудах из мёртвой божественной плоти.',
-    feats:['HP: 16 + Воля + 4 за Возвышение (Стойкость не влияет)','Защита: 8 + Мод Воли + броня; лучше всего работают вещи на Даре, Эфире и Воле','Тело из духа: Мощь = Дар ÷ 3, Проворство = Эфир ÷ 3, Стойкость = Воля ÷ 3 (не покупаются). Вселяясь, Спирит магией поддерживает и усиливает сосуд','Поглощение: урон за ману, 1 раз за раунд на партию','Иммунитет к ядам и болезням'],
+    feats:['HP: 16 + Воля + 4 за Возвышение (Стойкость не влияет)','Защита: 8 + Мод Воли + броня; лучше всего работают вещи на Даре, Эфире и Воле','Тело из духа: Мощь = Дар ÷ 2, Проворство = Эфир ÷ 2, Стойкость = Воля ÷ 2 (не покупаются). Вселяясь, Спирит магией поддерживает и усиливает сосуд','Поглощение: урон за ману, 1 раз за раунд на партию','Иммунитет к ядам и болезням'],
     subs:{
       obmolvka:['Обмолвки','Недоговорённые слова Бога. Толмачи и писцы.','Недосказанность','Ваши социальные карты игнорируют 1 единицу защиты Воли собеседника.'],
       nabrosok:['Наброски','Замыслы и чертежи, которые Бог не успел доделать.','Чистовик','+1 кубик к ремесленным проверкам и анализу механизмов Артели.'],
@@ -8743,7 +8762,7 @@ route();
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.42</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.43</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -8752,3 +8771,22 @@ route();
 <p>Включите JavaScript, чтобы читать книгу правил целиком и пользоваться конструктором героя.</p>
 </div>
 </noscript>
+
+<script>
+(function(){
+  function centerStep(){
+    var s=document.querySelector('#v-konstruktor .stepper .stp[aria-current="step"]');
+    if(!s||!s.scrollIntoView) return;
+    try{ s.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#v-konstruktor .stp, #v-konstruktor [data-act="next"], #v-konstruktor [data-act="prev"]')){
+      setTimeout(centerStep,60);
+    }
+  });
+  window.addEventListener('hashchange',function(){
+    if(location.hash.replace('#','')==='konstruktor') setTimeout(centerStep,150);
+  });
+  setTimeout(centerStep,700);
+})();
+</script>
