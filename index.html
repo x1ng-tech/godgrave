@@ -636,7 +636,6 @@ nav.pn a.next{text-align:right}
     <div class="results" id="results" hidden></div>
   </div>
   <button class="laychip" id="lay" type="button" title="Наложение мира" aria-live="polite">30%</button>
-  <button class="iconbtn" id="mothBtn" aria-label="Живой огонёк" aria-pressed="true" title="Живой огонёк">✦</button>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><path d="M9 2.8v12.4" /><path d="M9 2.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
 </header>
 <div class="scrim" id="scrim"></div>
@@ -683,7 +682,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.52</h2>
+        <section><h2>Проверки и бой v2.54</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5907,7 +5906,22 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.52</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.54</p><h1>Что изменилось</h1></header>
+<h2>2.54 — живописный стиль</h2>
+<p class="wide" style="max-width:78ch">Шесть ключевых картинок переписаны в живописной манере: масляные мазки, матовая поверхность, ограниченная палитра — как на эталонных «Герое», «Мире» и «Снаряжении». Фотореализм убран.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Шпаргалка, Правила, Мастерская</b> — живописные сцены вместо фото.</li>
+<li><b>Конструктор</b> — портрет с видимым лицом в той же манере.</li>
+<li><b>Атлас и Дары</b> — собор в тумане и алтарь со свечами.</li>
+<li><b>Мотылёк убран</b>, вместо молний на 100% Наложения — красные пульсирующие руны.</li>
+</ul>
+<h2>2.53 — руны вместо молний</h2>
+<p class="wide" style="max-width:78ch">Мотылёк убран — он больше не летает и не подсвечивает поля. На 100% Наложения теперь не молнии, а красные руны: они проступают на фоне страницы и пульсируют.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Без мотылька:</b> ни полёта, ни подсветки карты боя и полей ввода.</li>
+<li><b>Руны:</b> 10–18 знаков по всей странице, красное свечение, сильная пульсация.</li>
+<li><b>Сброс:</b> повторный клик по индикатору возвращает базовый уровень раздела.</li>
+</ul>
 <h2>2.52 — пыль, швы, живые карточки</h2>
 <p class="wide" style="max-width:78ch">Пять тихих эффектов: пыль в шапках, золотые швы по рамкам, дыхание карточек, кольцо от клика и часы Наложения в шапке. На 100% по странице бьют молнии.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7379,7 +7393,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.52"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.54"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8880,7 +8894,7 @@ route();
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.52</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.54</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -8909,172 +8923,9 @@ route();
 })();
 </script>
 
-<canvas id="moth" aria-hidden="true"></canvas>
-<style>
-#moth{position:fixed;inset:0;z-index:70;pointer-events:none;width:100vw;height:100vh;opacity:.95}
-#moth.off{display:none}
-.gg-lit{box-shadow:0 0 0 1px rgba(212,175,106,.55),0 0 20px rgba(212,175,106,.28)!important;transition:box-shadow .25s ease}
-</style>
 
-<script>
-(function(){
-  var btn=document.getElementById('mothBtn'), cv=document.getElementById('moth');
-  if(!cv) return;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var enabled=localStorage.getItem('gg-moth')!=='off' && !reduce;
-  if(!enabled){ cv.classList.add('off'); if(btn) btn.setAttribute('aria-pressed','false'); }
-  if(btn){
-    btn.addEventListener('click',function(){
-      enabled=!enabled;
-      localStorage.setItem('gg-moth', enabled?'on':'off');
-      cv.classList.toggle('off',!enabled);
-      btn.setAttribute('aria-pressed', enabled?'true':'false');
-    });
-  }
-  if(!enabled || !cv.getContext) return;
 
-  var ctx=cv.getContext('2d'), W=0, H=0, dpr=1;
-  function resize(){
-    dpr=Math.min(2, window.devicePixelRatio||1);
-    W=innerWidth; H=innerHeight;
-    cv.width=Math.floor(W*dpr); cv.height=Math.floor(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  resize(); addEventListener('resize',resize);
 
-  var x=W*0.5, y=H*0.35, vx=0, vy=0, ang=0;
-  var tx=x, ty=y, rest=0, click=null;
-  var sparks=[], lit=null, lastHover=0;
-  var last=performance.now();
-
-  function newTarget(){
-    tx = 80 + Math.random()*(W-160);
-    ty = 130 + Math.random()*(H-230);
-  }
-  newTarget();
-
-  addEventListener('pointerdown', function(e){
-    click={x:e.clientX,y:e.clientY,t:performance.now()};
-    tx=e.clientX; ty=e.clientY;
-    for(var i=0;i<7;i++) sparks.push(spark(e.clientX,e.clientY));
-  },{passive:true});
-  document.addEventListener('visibilitychange', function(){ last=performance.now(); });
-
-  function spark(px,py){
-    var a=Math.random()*Math.PI*2, s=0.6+Math.random()*1.8;
-    return {x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,size:1+Math.random()*1.4};
-  }
-  function hoverCheck(now){
-    if(now-lastHover<180) return;
-    lastHover=now;
-    var el=document.elementFromPoint(x,y);
-    var hit=el&&el.closest?el.closest('a,button,.btn,.tile,.chip,.cx,.enc-card,.card,input,select,textarea,[role="button"]'):null;
-    if(hit!==lit){
-      if(lit) lit.classList.remove('gg-lit');
-      lit=hit;
-      if(lit) lit.classList.add('gg-lit');
-    }
-  }
-
-  function drawMoth(now){
-    var flap=Math.sin(now*0.014);
-    var spread=0.55+0.45*Math.abs(flap);
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.rotate(ang+Math.PI/2);
-    ctx.scale(1.28,1.28);
-    ctx.shadowColor='rgba(238,205,140,.85)';
-    ctx.shadowBlur=16;
-
-    var gUp=ctx.createLinearGradient(-16,-10,0,6);
-    gUp.addColorStop(0,'rgba(232,196,120,.10)');
-    gUp.addColorStop(.55,'rgba(236,211,154,.82)');
-    gUp.addColorStop(1,'rgba(169,111,128,.75)');
-
-    // upper wings
-    ctx.fillStyle=gUp;
-    ctx.beginPath();
-    ctx.moveTo(-1.6,-4);
-    ctx.bezierCurveTo(-16*spread,-16, -22*spread,-2, -7,7);
-    ctx.closePath(); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(1.6,-4);
-    ctx.bezierCurveTo(16*spread,-16, 22*spread,-2, 7,7);
-    ctx.closePath(); ctx.fill();
-
-    // lower wings
-    ctx.fillStyle='rgba(190,150,110,.65)';
-    ctx.beginPath();
-    ctx.moveTo(-2,3);
-    ctx.bezierCurveTo(-12*spread,6, -11*spread,16, -3,12);
-    ctx.closePath(); ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(2,3);
-    ctx.bezierCurveTo(12*spread,6, 11*spread,16, 3,12);
-    ctx.closePath(); ctx.fill();
-
-    // body
-    ctx.shadowBlur=8;
-    ctx.fillStyle='rgba(38,28,36,.95)';
-    ctx.beginPath(); ctx.ellipse(0,0,2.2,6.4,0,0,7); ctx.fill();
-    ctx.fillStyle='rgba(236,211,154,.9)';
-    ctx.beginPath(); ctx.arc(0,-5.6,1.5,0,7); ctx.fill();
-
-    // antennae
-    ctx.strokeStyle='rgba(236,211,154,.75)';
-    ctx.lineWidth=0.8;
-    ctx.beginPath(); ctx.moveTo(-0.8,-6.2); ctx.quadraticCurveTo(-5,-11,-7.5,-9.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0.8,-6.2); ctx.quadraticCurveTo(5,-11,7.5,-9.5); ctx.stroke();
-
-    ctx.restore();
-  }
-
-  function step(now){
-    var dt=Math.min(50, now-last)/16.67; last=now;
-    if(document.hidden){ requestAnimationFrame(step); return; }
-
-    if(click && now-click.t>1600) click=null;
-
-    var d=Math.hypot(tx-x, ty-y);
-    if(!click && d<26 && rest<=0){ rest=45+Math.random()*95; }
-    if(rest>0){
-      rest-=dt;
-      if(rest<=0) newTarget();
-    }
-
-    var k = click ? 0.016 : 0.006;
-    vx += (tx-x)*k*dt;
-    vy += (ty-y)*k*dt;
-    vx *= Math.pow(0.945,dt);
-    vy *= Math.pow(0.945,dt);
-    var sp=Math.hypot(vx,vy), max=click?7:3.2;
-    if(sp>max){ vx=vx/sp*max; vy=vy/sp*max; }
-    x+=vx*dt; y+=vy*dt;
-    if(sp>0.05) ang=Math.atan2(vy,vx);
-
-    if(x<40) tx=Math.max(tx,90);
-    if(x>W-40) tx=Math.min(tx,W-90);
-    if(y<110) ty=Math.max(ty,140);
-    if(y>H-40) ty=Math.min(ty,H-90);
-
-    ctx.clearRect(0,0,W,H);
-    hoverCheck(now);
-    drawMoth(now);
-
-    for(var i=sparks.length-1;i>=0;i--){
-      var s=sparks[i];
-      s.x+=s.vx*dt; s.y+=s.vy*dt; s.vx*=0.96; s.vy*=0.96; s.life-=0.02*dt;
-      if(s.life<=0){ sparks.splice(i,1); continue; }
-      ctx.globalAlpha=Math.max(0,s.life);
-      ctx.fillStyle='rgba(238,211,154,1)';
-      ctx.beginPath(); ctx.arc(s.x,s.y,s.size*s.life,0,7); ctx.fill();
-    }
-    ctx.globalAlpha=1;
-    requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-})();
-</script>
 
 <canvas id="ambient" aria-hidden="true"></canvas>
 <style>
@@ -9105,7 +8956,7 @@ route();
     chip.textContent=val+'%';
     chip.setAttribute('data-full', val>=100?'1':'0');
     var t=Math.max(0,Math.min(1,(val-10)/90));
-    var c1=[168,160,170], c2=[138,107,184];
+    var c1=[168,160,170], c2=[190,60,64];
     var r=Math.round(c1[0]+(c2[0]-c1[0])*t), g=Math.round(c1[1]+(c2[1]-c1[1])*t), b=Math.round(c1[2]+(c2[2]-c1[2])*t);
     chip.style.color='rgb('+r+','+g+','+b+')';
   }
@@ -9127,8 +8978,10 @@ route();
   function resize(){ dpr=Math.min(2,devicePixelRatio||1); W=innerWidth;H=innerHeight; cv.width=Math.floor(W*dpr); cv.height=Math.floor(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
   resize(); addEventListener('resize',resize);
 
-  var rings=[], streaks=[], bolts=[], flash=0, lastSeam=0, nextSeam=6000, lastBolt=0;
+  var rings=[], streaks=[], lastSeam=0, nextSeam=6000;
   var heads=[], lastCache=0;
+  var runes=[], runStart=0;
+  var GLYPHS='ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
 
   function cache(){
     var now=performance.now();
@@ -9155,7 +9008,7 @@ route();
         var s=seed+i*17;
         var fx=((s*37)%1000)/1000, fy=((s*53)%1000)/1000;
         var t=now*0.00012;
-        var x=r.left+18+fx*(r.width-36)+Math.sin(t*(1+ (s%5)/5)+s)*10;
+        var x=r.left+18+fx*(r.width-36)+Math.sin(t*(1+(s%5)/5)+s)*10;
         var y=r.top+10+fy*(r.height-20)+Math.cos(t*1.3+s*1.7)*7;
         var a=0.10+0.10*Math.abs(Math.sin(now*0.001+s));
         var rad=0.8+((s%3)*0.4);
@@ -9174,7 +9027,7 @@ route();
     }
   }
   function drawSeams(now){
-    if(now-lastSeam>nextSeam && !reduce){
+    if(now-lastSeam>nextSeam){
       lastSeam=now; nextSeam=8000+Math.random()*4000;
       var cand=[].slice.call(document.querySelectorAll('.cx,.tile,.enc-card,.vhead')).filter(function(el){
         var r=el.getBoundingClientRect(); return r.top<H && r.bottom>0 && r.width>80;
@@ -9188,7 +9041,7 @@ route();
     for(var i=streaks.length-1;i>=0;i--){
       var s=streaks[i], age=(now-s.t)/1200;
       if(age>=1){ streaks.splice(i,1); continue; }
-      var x=s.x-80+ (s.w+160)*age, w=90;
+      var x=s.x-80+(s.w+160)*age, w=90;
       var g=ctx.createLinearGradient(x,0,x+w,0);
       g.addColorStop(0,'rgba(212,175,106,0)');
       g.addColorStop(.5,'rgba(240,220,170,.55)');
@@ -9196,39 +9049,40 @@ route();
       ctx.fillStyle=g; ctx.fillRect(x,s.y,w,1.4);
     }
   }
-  function drawBolts(now){
+  function drawRunes(now){
     if(val>=100){
-      if(now-lastBolt>700){
-        lastBolt=now;
-        var x0=60+Math.random()*(W-120), x1=x0+(Math.random()-0.5)*180;
-        var pts=[{x:x0,y:0}], steps=8;
-        for(var i=1;i<=steps;i++){
-          pts.push({x:x0+(x1-x0)*(i/steps)+(Math.random()-0.5)*40, y:(H*0.7)*(i/steps)});
+      if(!runes.length || now-runStart>8000){
+        runStart=now; runes=[];
+        var n=Math.max(10, Math.min(18, Math.round(W/90)));
+        for(var i=0;i<n;i++){
+          runes.push({
+            x:50+Math.random()*(W-100),
+            y:140+Math.random()*(H-240),
+            ch:GLYPHS[Math.floor(Math.random()*GLYPHS.length)],
+            size:26+Math.random()*44,
+            ph:Math.random()*6.28
+          });
         }
-        bolts.push({pts:pts,t:now});
-        flash=1;
       }
-    }
-    for(var b=bolts.length-1;b>=0;b--){
-      var bo=bolts[b], age=(now-bo.t)/420;
-      if(age>=1){ bolts.splice(b,1); continue; }
-      var a=(1-age)*0.85;
-      ctx.save(); ctx.strokeStyle='rgba(214,198,255,'+a.toFixed(3)+')';
-      ctx.lineWidth=1.6; ctx.shadowColor='rgba(180,150,255,.9)'; ctx.shadowBlur=14;
-      ctx.beginPath(); ctx.moveTo(bo.pts[0].x,bo.pts[0].y);
-      for(var p=1;p<bo.pts.length;p++) ctx.lineTo(bo.pts[p].x,bo.pts[p].y);
-      ctx.stroke(); ctx.restore();
-    }
-    if(flash>0){
-      ctx.fillStyle='rgba(210,198,255,'+(flash*0.10).toFixed(3)+')';
-      ctx.fillRect(0,0,W,H); flash-=0.06;
+    } else { runes=[]; return; }
+    for(var k=0;k<runes.length;k++){
+      var r=runes[k];
+      var pulse=0.35+0.65*Math.abs(Math.sin(now*0.004+r.ph));
+      ctx.save();
+      ctx.font='700 '+r.size+'px Georgia, serif';
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.shadowColor='rgba(210,40,48,.95)';
+      ctx.shadowBlur=18+22*pulse;
+      ctx.fillStyle='rgba(196,42,50,'+(0.25+0.55*pulse).toFixed(3)+')';
+      ctx.fillText(r.ch, r.x, r.y);
+      ctx.restore();
     }
   }
 
   function frame(now){
     if(!document.hidden){
       ctx.clearRect(0,0,W,H);
-      drawDust(now); drawSeams(now); drawRings(now); drawBolts(now);
+      drawDust(now); drawSeams(now); drawRings(now); drawRunes(now);
     }
     requestAnimationFrame(frame);
   }
