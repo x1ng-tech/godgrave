@@ -635,6 +635,7 @@ nav.pn a.next{text-align:right}
     <input id="q" type="search" placeholder="Поиск по всему сайту" autocomplete="off" aria-label="Поиск по книге">
     <div class="results" id="results" hidden></div>
   </div>
+  <button class="iconbtn" id="mothBtn" aria-label="Живой огонёк" aria-pressed="true" title="Живой огонёк">✦</button>
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><path d="M9 2.8v12.4" /><path d="M9 2.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
 </header>
 <div class="scrim" id="scrim"></div>
@@ -681,7 +682,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.48</h2>
+        <section><h2>Проверки и бой v2.49</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5905,7 +5906,15 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.48</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.49</p><h1>Что изменилось</h1></header>
+<h2>2.49 — живой огонёк</h2>
+<p class="wide" style="max-width:78ch">По сайту летает уголёк-мотылёк: он держится рядом с курсором, подсвечивает кнопки и ссылки, а на клик кидается к точке и рассыпается искрами. Отключается кнопкой ✦ в шапке.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Живёт своей жизнью:</b> кружит у курсора, при простое улетает в случайную точку.</li>
+<li><b>Подсвечивает</b> кнопки, ссылки, карточки и поля — золотой обводкой.</li>
+<li><b>Реагирует на клик:</b> бросок к точке и искры.</li>
+<li><b>Уважает reduced motion</b> и отключается по ✦; настройка запоминается.</li>
+</ul>
 <h2>2.48 — жертва и воздух у кнопок</h2>
 <p class="wide" style="max-width:78ch">Ритуал возвращения требует жертву того же Истока и подвида. Кнопки на обложке опущены — между подписью и действием появился воздух.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7346,7 +7355,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.48"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.49"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8847,7 +8856,7 @@ route();
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.48</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.49</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -8873,5 +8882,110 @@ route();
     if(location.hash.replace('#','')==='konstruktor') setTimeout(centerStep,150);
   });
   setTimeout(centerStep,700);
+})();
+</script>
+
+<canvas id="moth" aria-hidden="true"></canvas>
+<style>
+#moth{position:fixed;inset:0;z-index:70;pointer-events:none;width:100vw;height:100vh;opacity:.95}
+#moth.off{display:none}
+.gg-lit{box-shadow:0 0 0 1px rgba(212,175,106,.55),0 0 20px rgba(212,175,106,.28)!important;transition:box-shadow .25s ease}
+</style>
+
+<script>
+(function(){
+  var btn=document.getElementById('mothBtn'), cv=document.getElementById('moth');
+  if(!cv) return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var enabled=localStorage.getItem('gg-moth')!=='off' && !reduce;
+  if(!enabled){ cv.classList.add('off'); if(btn) btn.setAttribute('aria-pressed','false'); }
+  if(btn){
+    btn.addEventListener('click',function(){
+      enabled=!enabled;
+      localStorage.setItem('gg-moth', enabled?'on':'off');
+      cv.classList.toggle('off',!enabled);
+      btn.setAttribute('aria-pressed', enabled?'true':'false');
+    });
+  }
+  if(!enabled || !cv.getContext) return;
+  var ctx=cv.getContext('2d'), W=0, H=0, dpr=1;
+  function resize(){
+    dpr=Math.min(2, window.devicePixelRatio||1);
+    W=innerWidth; H=innerHeight;
+    cv.width=Math.floor(W*dpr); cv.height=Math.floor(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize(); addEventListener('resize',resize);
+
+  var x=W*0.5, y=H*0.4, vx=0, vy=0;
+  var mx=x, my=y, lastMove=performance.now(), click=null, idleX=x, idleY=y, idleUntil=0;
+  var sparks=[], lit=null, lastHover=0, t0=performance.now();
+
+  addEventListener('pointermove',function(e){ mx=e.clientX; my=e.clientY; lastMove=performance.now(); },{passive:true});
+  addEventListener('pointerdown',function(e){
+    click={x:e.clientX,y:e.clientY,t:performance.now()};
+    for(var i=0;i<9;i++) sparks.push(spark(e.clientX,e.clientY));
+  },{passive:true});
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) t0=performance.now(); });
+
+  function spark(px,py){
+    var a=Math.random()*Math.PI*2, s=0.8+Math.random()*2.2;
+    return {x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,size:1+Math.random()*1.6};
+  }
+  function hoverCheck(now){
+    if(now-lastHover<160) return;
+    lastHover=now;
+    var el=document.elementFromPoint(mx,my);
+    var hit=el&&el.closest?el.closest('a,button,.btn,.tile,.chip,.cx,.enc-card,.card,input,select,textarea,[role="button"]'):null;
+    if(hit!==lit){
+      if(lit) lit.classList.remove('gg-lit');
+      lit=hit;
+      if(lit) lit.classList.add('gg-lit');
+    }
+  }
+  function step(now){
+    if(document.hidden){ requestAnimationFrame(step); return; }
+    var dt=Math.min(48, now-(step.last||now))/16.67; step.last=now;
+    var tx,ty;
+    if(click && now-click.t<380){ tx=click.x; ty=click.y; }
+    else{
+      click=null;
+      if(now-lastMove>4200){
+        if(now>idleUntil){ idleUntil=now+2400+Math.random()*2600; idleX=W*(0.15+Math.random()*0.7); idleY=H*(0.18+Math.random()*0.62); }
+        tx=idleX; ty=idleY;
+      } else {
+        var ph=now/1500;
+        tx=mx+Math.cos(ph)*44; ty=my+Math.sin(ph*1.27)*32;
+      }
+    }
+    vx+=(tx-x)*0.0045*dt; vy+=(ty-y)*0.0045*dt;
+    vx*=Math.pow(0.93,dt); vy*=Math.pow(0.93,dt);
+    x+=vx*dt; y+=vy*dt;
+    hoverCheck(now);
+
+    ctx.clearRect(0,0,W,H);
+    var ang=Math.atan2(vy,vx)||0;
+    var flap=Math.abs(Math.sin(now*0.012));
+    ctx.save(); ctx.translate(x,y); ctx.rotate(ang+Math.PI/2);
+    ctx.shadowColor='rgba(232,196,120,.9)'; ctx.shadowBlur=16;
+    ctx.fillStyle='rgba(226,199,138,.82)';
+    ctx.beginPath(); ctx.ellipse(-5.5,0,7.5,3+3.4*flap,-0.55,0,7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(5.5,0,7.5,3+3.4*flap,0.55,0,7); ctx.fill();
+    ctx.shadowBlur=10; ctx.fillStyle='rgba(255,240,205,.95)';
+    ctx.beginPath(); ctx.ellipse(0,0,2.3,4.8,0,0,7); ctx.fill();
+    ctx.restore();
+
+    for(var i=sparks.length-1;i>=0;i--){
+      var s=sparks[i];
+      s.x+=s.vx*dt; s.y+=s.vy*dt; s.vx*=0.96; s.vy*=0.96; s.life-=0.02*dt;
+      if(s.life<=0){ sparks.splice(i,1); continue; }
+      ctx.globalAlpha=Math.max(0,s.life);
+      ctx.fillStyle='rgba(236,211,154,1)';
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.size*s.life,0,7); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 })();
 </script>
