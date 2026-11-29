@@ -682,7 +682,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.54</h2>
+        <section><h2>Проверки и бой v2.55</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5906,7 +5906,15 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.54</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.55</p><h1>Что изменилось</h1></header>
+<h2>2.55 — пыль, огненные руны, портреты классов</h2>
+<p class="wide" style="max-width:78ch">Клик снова рассыпает золотую пыль, руны на 100% горят огнём, генератор защищён от огромных чисел, а портреты классов переписаны в живописной манере.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Пыль от клика:</b> 16 золотых пылинок, поднимаются и оседают, плюс кольцо.</li>
+<li><b>Руны:</b> огненный градиент, оранжевое свечение, язычки пламени и искры.</li>
+<li><b>Генератор:</b> все числа читаются безопасно, обрезаются по границам, отряд не больше 24 карточек.</li>
+<li><b>Классы:</b> Воин, Рыцарь, Разбойник и Мастер — масляная живопись вместо фото.</li>
+</ul>
 <h2>2.54 — живописный стиль</h2>
 <p class="wide" style="max-width:78ch">Шесть ключевых картинок переписаны в живописной манере: масляные мазки, матовая поверхность, ограниченная палитра — как на эталонных «Герое», «Мире» и «Снаряжении». Фотореализм убран.</p>
 <ul class="wide" style="max-width:78ch">
@@ -6684,8 +6692,9 @@ const ENC = {
   bossArt:['images/boss_a.jpg','images/boss_b.jpg','images/boss_c.jpg','images/boss_d.jpg','images/boss_e.jpg','images/boss_f.jpg'],
   diffName:{easy:'Разминка',normal:'Стандарт',hard:'Тяжёлая',deadly:'Смертельная',boss:'Босс'},
   generate(){
-    const tier = Math.max(1, Math.min(5, +document.getElementById('e-tier').value||1));
-    const heroes = Math.max(1, Math.min(6, +document.getElementById('e-heroes').value||4));
+    const readNum=(id,min,max,def)=>{ const el=document.getElementById(id); const n=parseInt(String(el&&el.value||'').trim(),10); return isNaN(n)?def:Math.max(min,Math.min(max,n)); };
+    const tier = readNum('e-tier',1,5,1);
+    const heroes = readNum('e-heroes',1,6,4);
     const terrain = document.getElementById('e-terrain').value;
     const diff = document.getElementById('e-diff').value;
 
@@ -6697,9 +6706,9 @@ const ENC = {
     };
 
     // желаемое количество (0/пусто = авто по правилам Мастерской)
-    const uR = Math.max(0, Math.min(14, +document.getElementById('e-nr').value||0));
-    const uE = Math.max(0, Math.min(8, +document.getElementById('e-ne').value||0));
-    const uB = Math.max(0, Math.min(3, +document.getElementById('e-nb').value||0));
+    const uR = readNum('e-nr',0,14,0);
+    const uE = readNum('e-ne',0,8,0);
+    const uB = readNum('e-nb',0,3,0);
 
     let nR=0, nE=0, nB=0, elTier=tier;
     if(diff==='boss'){
@@ -6721,6 +6730,7 @@ const ENC = {
     for(let k=0;k<nE;k++) add(pick(elTier,'элита'));
     for(let k=0;k<nR;k++) add(pick(tier,'рядовой'));
     if(!picked.length) add(BEAST.find(m=>m.role==='рядовой' && m.tier==='Т1'));
+    if(picked.length>24) picked.length=24;
 
     // живое состояние HP для Мастера: можно править вручную или кнопками урона
     this.state = picked.map(m=>({ nm:m.nm, max:m.stats.hp, hp:m.stats.hp }));
@@ -7393,7 +7403,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.54"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.55"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8894,7 +8904,7 @@ route();
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.54</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.55</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -8994,10 +9004,28 @@ route();
   }
   function hash(s){ var n=0; for(var i=0;i<s.length;i++) n=(n*31+s.charCodeAt(i))%9973; return n; }
 
+  var dust=[];
   addEventListener('pointerdown',function(e){
     rings.push({x:e.clientX,y:e.clientY,t:performance.now()});
     if(rings.length>8) rings.shift();
+    for(var i=0;i<16;i++){
+      dust.push({x:e.clientX+(Math.random()-0.5)*30, y:e.clientY+(Math.random()-0.5)*20,
+                 vx:(Math.random()-0.5)*1.4, vy:-0.6-Math.random()*1.6,
+                 life:1, size:0.8+Math.random()*1.6, ph:Math.random()*6.28});
+    }
+    if(dust.length>120) dust.splice(0,dust.length-120);
   },{passive:true});
+  function drawClickDust(now){
+    for(var i=dust.length-1;i>=0;i--){
+      var d=dust[i];
+      d.vy+=0.045; d.x+=d.vx; d.y+=d.vy; d.life-=0.012;
+      if(d.life<=0){ dust.splice(i,1); continue; }
+      var tw=0.6+0.4*Math.sin(now*0.01+d.ph);
+      ctx.beginPath();
+      ctx.fillStyle='rgba(236,196,120,'+(d.life*0.8*tw).toFixed(3)+')';
+      ctx.arc(d.x,d.y,d.size*d.life,0,7); ctx.fill();
+    }
+  }
 
   function drawDust(now){
     cache();
@@ -9067,14 +9095,29 @@ route();
     } else { runes=[]; return; }
     for(var k=0;k<runes.length;k++){
       var r=runes[k];
-      var pulse=0.35+0.65*Math.abs(Math.sin(now*0.004+r.ph));
+      var pulse=0.45+0.55*Math.abs(Math.sin(now*0.005+r.ph));
+      var flick=0.75+0.25*Math.sin(now*0.02+r.ph*3);
+      var g=ctx.createLinearGradient(0,r.y-r.size*0.6,0,r.y+r.size*0.6);
+      g.addColorStop(0,'rgba(255,196,92,'+(0.55+0.45*pulse).toFixed(3)+')');
+      g.addColorStop(.55,'rgba(224,88,32,'+(0.35+0.45*pulse).toFixed(3)+')');
+      g.addColorStop(1,'rgba(120,16,10,'+(0.25+0.35*pulse).toFixed(3)+')');
       ctx.save();
       ctx.font='700 '+r.size+'px Georgia, serif';
       ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.shadowColor='rgba(210,40,48,.95)';
-      ctx.shadowBlur=18+22*pulse;
-      ctx.fillStyle='rgba(196,42,50,'+(0.25+0.55*pulse).toFixed(3)+')';
+      ctx.shadowColor='rgba(255,120,40,.95)';
+      ctx.shadowBlur=22+26*pulse;
+      ctx.fillStyle=g;
       ctx.fillText(r.ch, r.x, r.y);
+      ctx.shadowBlur=8;
+      ctx.fillStyle='rgba(255,230,170,'+(0.25*pulse*flick).toFixed(3)+')';
+      ctx.fillText(r.ch, r.x, r.y-1.5);
+      for(var e=0;e<3;e++){
+        var ey=r.y-r.size*0.45-((now*0.02+e*40+r.ph*20)%(r.size*0.9));
+        var ex=r.x+Math.sin(now*0.006+e*1.7+r.ph)*(r.size*0.28);
+        ctx.beginPath();
+        ctx.fillStyle='rgba(255,170,70,'+(0.5*pulse*(1-e/4)).toFixed(3)+')';
+        ctx.arc(ex,ey,1.3-e*0.25,0,7); ctx.fill();
+      }
       ctx.restore();
     }
   }
@@ -9082,7 +9125,7 @@ route();
   function frame(now){
     if(!document.hidden){
       ctx.clearRect(0,0,W,H);
-      drawDust(now); drawSeams(now); drawRings(now); drawRunes(now);
+      drawDust(now); drawSeams(now); drawRings(now); drawClickDust(now); drawRunes(now);
     }
     requestAnimationFrame(frame);
   }
