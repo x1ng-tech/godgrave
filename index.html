@@ -682,7 +682,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой v2.50</h2>
+        <section><h2>Проверки и бой v2.51</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -5906,7 +5906,13 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.50</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.51</p><h1>Что изменилось</h1></header>
+<h2>2.51 — мотылёк держится в странице</h2>
+<p class="wide" style="max-width:78ch">Огонёк больше не залетает в шапку и в самые края: он летает по всему содержимому страницы, но с отступами, чтобы не мешать читать.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Границы полёта:</b> 90 px по бокам, 140 px от верха, 90 px от низа.</li>
+<li><b>Поведение прежнее:</b> свободный полёт, паузы, бросок к клику и искры.</li>
+</ul>
 <h2>2.50 — мотылёк летает сам</h2>
 <p class="wide" style="max-width:78ch">Огонёк больше не ходит за курсором: он живёт своей жизнью по всей странице, перелетает с точки на точку и отдыхает. К клику он летит только когда вы кликнули, а потом снова уходит в свободный полёт.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7363,7 +7369,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.50"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.51"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -8864,7 +8870,7 @@ route();
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.50</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.51</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
@@ -8932,8 +8938,8 @@ route();
   var last=performance.now();
 
   function newTarget(){
-    tx = 50 + Math.random()*(W-100);
-    ty = 70 + Math.random()*(H-140);
+    tx = 80 + Math.random()*(W-160);
+    ty = 130 + Math.random()*(H-230);
   }
   newTarget();
 
@@ -9036,10 +9042,10 @@ route();
     x+=vx*dt; y+=vy*dt;
     if(sp>0.05) ang=Math.atan2(vy,vx);
 
-    if(x<20) tx=Math.max(tx,60);
-    if(x>W-20) tx=Math.min(tx,W-60);
-    if(y<40) ty=Math.max(ty,70);
-    if(y>H-30) ty=Math.min(ty,H-70);
+    if(x<40) tx=Math.max(tx,90);
+    if(x>W-40) tx=Math.min(tx,W-90);
+    if(y<110) ty=Math.max(ty,140);
+    if(y>H-40) ty=Math.min(ty,H-90);
 
     ctx.clearRect(0,0,W,H);
     hoverCheck(now);
