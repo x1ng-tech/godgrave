@@ -634,7 +634,7 @@ nav.pn a.next{text-align:right}
 <header class="top">
   <button class="iconbtn" id="menuBtn" aria-label="Открыть оглавление" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
   <a class="brand" href="#start">God Grave<b class="lg">: </b><span class="lg">Chronicles of Mist and Ash</span></a>
-  <nav class="topnav" aria-label="Быстрые разделы"><a href="#akkaunt" class="topacc">Кабинет</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
+  <nav class="topnav" aria-label="Быстрые разделы"><a href="#akkaunt" id="topAcc" class="topacc">Кабинет</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>
     <input id="q" type="search" placeholder="Поиск по всему сайту" autocomplete="off" aria-label="Поиск по книге">
@@ -5918,7 +5918,16 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.60</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.61</p><h1>Что изменилось</h1></header>
+<h2>2.61 — личный кабинет: герои и сессии</h2>
+<p class="wide" style="max-width:78ch">Главное изменение — вход в игру через аккаунт. Вместо одного героя в браузере и кнопки «Аккаунт» в углу появился отдельный раздел «Личный кабинет»: на одном аккаунте до 30 героев, у каждого — свои снимки сессий с заметками.</p>
+<ul class="wide" style="max-width:78ch">
+<li><b>Личный кабинет</b> — карточки героев с классом, Возвышением, HP и последней сессией; открыть лист, изменить, переименовать или удалить героя.</li>
+<li><b>Сессии</b> — снимок состояния героя после игрового вечера (HP, мана, Энергия, Помрачение, Метки, карты, Дары, заметки) плюс ваша заметка о том, что произошло. Снимок можно открыть, посмотреть и сделать текущим.</li>
+<li><b>Автосохранение</b> — изменения в листе уходят на сервер через полторы секунды; в конструкторе видно «Сохранено / Есть изменения / Ошибка».</li>
+<li><b>Создание героя</b> — пресеты Воина, Рыцаря, Разбойника и Мастера, случайный герой, «с нуля» и строка состояния с HP, Защитой и остатком очков прямо в конструкторе.</li>
+<li><b>Бэкенд 2.61</b> — новые таблицы <code>characters</code> и <code>play_sessions</code>, токены хранятся хешами, старые листы из <code>sheets</code> переносятся один раз и не удаляются.</li>
+</ul>
 <h2>2.60 — элиты без второго хода</h2>
 <p class="wide" style="max-width:78ch">Элиты перестали быть «маленькими боссами»: у 44 из 49 теперь один ход и одна инициатива. Их две атаки идут по разным целям, а если цель одна — вторая атака становится манёвром. Так элита не складывает оба удара в одного героя.</p>
 <ul class="wide" style="max-width:78ch">
@@ -7494,7 +7503,7 @@ function buildSide(active){
       if(root){
         let auto=0;
         root.querySelectorAll('h2,h3').forEach(h=>{
-          if(h.closest('.rules-hub,.ghub,.mir-toc,.vhead')) return;
+          if(h.closest('.rules-hub,.ghub,.mir-toc,.vhead,.acc-wrap')) return;
           if(!h.id) h.id='auto-'+v.id+'-'+(++auto);
           if(h.tagName==='H2'){ chaps.push({id:h.id,title:h.textContent.trim(),kids:[]}); }
           else if(chaps.length){ chaps[chaps.length-1].kids.push({id:h.id,title:h.textContent.trim()}); }
@@ -9078,6 +9087,7 @@ body.acc-open{overflow:hidden}
   .acc-stats{grid-template-columns:1fr}
   .acc-box{padding:18px}
 }
+@media print{.acc-bar,.acc-toast,.acc-modal{display:none!important}}
 </style>
 
 <script>
@@ -9109,7 +9119,11 @@ body.acc-open{overflow:hidden}
   function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function readCur(){ try{ var o=JSON.parse(localStorage.getItem(CURKEY)||'null'); return o&&o.charId?o:null; }catch(e){ return null; } }
-  function writeCur(v){ cur=v; try{ if(v) localStorage.setItem(CURKEY,JSON.stringify(v)); else localStorage.removeItem(CURKEY); }catch(e){} }
+  function writeCur(v){
+    if(v&&v.charId!=null) v.charId=+v.charId;
+    cur=v;
+    try{ if(v) localStorage.setItem(CURKEY,JSON.stringify(v)); else localStorage.removeItem(CURKEY); }catch(e){}
+  }
   function token(){ return localStorage.getItem(TK)||''; }
   function apiBase(){ return (localStorage.getItem(APIKEY)||window.GG_API||location.origin||'').replace(/\/$/,''); }
   function isStatic(){ return /(^|\.)github\.io$/.test(location.hostname)||location.protocol==='file:'; }
@@ -9134,7 +9148,7 @@ body.acc-open{overflow:hidden}
 
   function logoutLocal(){
     try{ localStorage.removeItem(TK); }catch(e){}
-    me=null; chars=[]; sessions=[]; writeCur(null); saveState='idle';
+    me=null; chars=[]; sessions=[]; writeCur(null); saveState='idle'; authTab='login';
   }
 
   async function refresh(){
@@ -9154,6 +9168,14 @@ body.acc-open{overflow:hidden}
     catch(e){ if(e.status!==401) toast(e.message,true); }
     if(seq!==bootSeq) return;
     loading=false; render();
+  }
+
+  async function reload(){
+    for(var i=0;i<3;i++){
+      try{ if(await refresh()) break; }catch(e){ break; }
+      await new Promise(function(r){ setTimeout(r,120); });
+    }
+    render();
   }
 
   function updateTop(){
@@ -9333,23 +9355,32 @@ body.acc-open{overflow:hidden}
   }
 
   function startPreset(key){
-    closeModal();
-    writeCur(null); saveState='new';
-    if(window.GGHero){ GGHero.preset(key); } else { toast('Конструктор не загрузился',true); return; }
-    if(location.hash!=='#konstruktor') location.hash='#konstruktor';
-    renderBar();
+    (async function(){
+      if(cur&&cur.charId&&!cur.snapshot){ await flushSave(); }
+      closeModal();
+      writeCur(null); saveState='new';
+      if(window.GGHero){ GGHero.preset(key); } else { toast('Конструктор не загрузился',true); return; }
+      if(location.hash!=='#konstruktor') location.hash='#konstruktor';
+      renderBar();
+    })();
   }
   function startBlank(){
-    closeModal(); writeCur(null); saveState='new';
-    if(window.GGHero){ GGHero.blank(); } else { toast('Конструктор не загрузился',true); return; }
-    if(location.hash!=='#konstruktor') location.hash='#konstruktor';
-    renderBar();
+    (async function(){
+      if(cur&&cur.charId&&!cur.snapshot){ await flushSave(); }
+      closeModal(); writeCur(null); saveState='new';
+      if(window.GGHero){ GGHero.blank(); } else { toast('Конструктор не загрузился',true); return; }
+      if(location.hash!=='#konstruktor') location.hash='#konstruktor';
+      renderBar();
+    })();
   }
   function startRandom(){
-    closeModal(); writeCur(null); saveState='new';
-    if(window.GGHero){ GGHero.random(); } else { toast('Конструктор не загрузился',true); return; }
-    if(location.hash!=='#konstruktor') location.hash='#konstruktor';
-    renderBar();
+    (async function(){
+      if(cur&&cur.charId&&!cur.snapshot){ await flushSave(); }
+      closeModal(); writeCur(null); saveState='new';
+      if(window.GGHero){ GGHero.random(); } else { toast('Конструктор не загрузился',true); return; }
+      if(location.hash!=='#konstruktor') location.hash='#konstruktor';
+      renderBar();
+    })();
   }
 
   function openCreate(){
@@ -9377,8 +9408,7 @@ body.acc-open{overflow:hidden}
       var j=await api('/api/characters',{method:'POST',body:JSON.stringify({name:name,data:GGHero.snapshot()})});
       writeCur({charId:j.id,name:j.name}); saveState='saved'; renderBar();
       toast('Герой сохранён в аккаунт');
-      try{ await refresh(); }catch(e){}
-      render();
+      await reload();
       return j.id;
     }catch(e){ toast(e.message,true); return null; }
   }
@@ -9399,11 +9429,16 @@ body.acc-open{overflow:hidden}
       await api('/api/characters',{method:'POST',body:JSON.stringify({id:cur.charId,name:(snap.name||cur.name||'Безымянный'),data:snap})});
       saveState='saved'; if(snap.name){ cur.name=snap.name; writeCur(cur); }
       renderBar();
-    }catch(e){ saveState='error'; renderBar(); if(e.status!==401) toast(e.message,true); }
+    }catch(e){
+      saveState='error'; renderBar();
+      if(e.status===404){ writeCur(null); saveState='idle'; renderBar(); toast('Герой больше не существует на сервере',true); }
+      else if(e.status!==401) toast(e.message,true);
+    }
   }
 
   async function openCharacter(id,mode){
     try{
+      if(cur&&cur.charId&&String(cur.charId)!==String(id)&&!cur.snapshot){ await flushSave(); }
       var j=await api('/api/characters/'+id);
       if(!window.GGHero) throw new Error('Конструктор не загрузился');
       writeCur({charId:id,name:j.name}); saveState='saved';
@@ -9431,7 +9466,7 @@ body.acc-open{overflow:hidden}
         try{
           await api('/api/characters/'+charId+'/sessions',{method:'POST',body:JSON.stringify({title:title,note:note,data:data})});
           closeModal(); toast('Сессия сохранена');
-          refresh().then(render).catch(function(){});
+          reload();
         }catch(e){ msg.textContent=e.message; msg.className='acc-msg err'; }
       };
     });
@@ -9471,7 +9506,7 @@ body.acc-open{overflow:hidden}
       await api('/api/characters',{method:'POST',body:JSON.stringify({id:cur.charId,name:(snap.name||cur.name||'Безымянный'),data:snap})});
       writeCur({charId:cur.charId,name:(snap.name||cur.name)}); saveState='saved'; renderBar();
       toast('Снимок стал текущим состоянием героя');
-      refresh().then(render).catch(function(){});
+      reload();
     }catch(e){ toast(e.message,true); }
   }
 
@@ -9498,7 +9533,7 @@ body.acc-open{overflow:hidden}
         try{
           await api('/api/sessions/'+id,{method:'PATCH',body:JSON.stringify({title:title,note:note})});
           closeModal(); toast('Заметка сохранена');
-          refresh().then(render).catch(function(){});
+          reload();
         }catch(e){ msg.textContent=e.message; msg.className='acc-msg err'; }
       };
     });
@@ -9508,7 +9543,7 @@ body.acc-open{overflow:hidden}
     var s=sessions.filter(function(x){ return x.id===id; })[0];
     confirmModal('Удалить сессию?','Снимок «'+((s&&s.title)||'')+'» и заметка будут удалены. Сам герой останется.',async function(){
       await api('/api/sessions/'+id,{method:'DELETE'});
-      refresh().then(render).catch(function(){}); toast('Сессия удалена');
+      reload(); toast('Сессия удалена');
     },'Удалить');
   }
 
@@ -9517,7 +9552,7 @@ body.acc-open{overflow:hidden}
     confirmModal('Удалить героя?','«'+((c&&c.name)||'Герой')+'» и все его сессии будут удалены. Это действие нельзя отменить.',async function(){
       await api('/api/characters/'+id,{method:'DELETE'});
       if(cur&&cur.charId===id){ writeCur(null); saveState='idle'; renderBar(); }
-      refresh().then(render).catch(function(){}); toast('Герой удалён');
+      reload(); toast('Герой удалён');
     },'Удалить');
   }
 
@@ -9528,7 +9563,7 @@ body.acc-open{overflow:hidden}
       if(name==null) return;
       if(cur&&cur.charId===id&&window.GGHero){ GGHero.setName(name); await flushSave(); }
       else{ j.data.name=name; await api('/api/characters',{method:'POST',body:JSON.stringify({id:id,name:name,data:j.data})}); }
-      refresh().then(render).catch(function(){}); toast('Имя сохранено');
+      reload(); toast('Имя сохранено');
     }catch(e){ toast(e.message,true); }
   }
 
@@ -9550,12 +9585,15 @@ body.acc-open{overflow:hidden}
 
   async function logout(){
     try{ await api('/api/logout',{method:'POST',body:'{}'}); }catch(e){}
-    logoutLocal(); render(); toast('Вы вышли из аккаунта');
+    authTab='login'; logoutLocal(); render(); toast('Вы вышли из аккаунта');
   }
 
   async function checkApi(){
     try{
-      var r=await fetch(apiBase()+'/api/health',{cache:'no-store'});
+      var inp=$('#acc-api');
+      var base=(inp&&inp.value.trim())||apiBase();
+      base=base.replace(/\/$/,'');
+      var r=await fetch(base+'/api/health',{cache:'no-store'});
       var j=await r.json();
       if(r.ok&&j.ok) toast('Сервер отвечает, версия '+(j.version||'?')); else toast('Сервер ответил ошибкой '+r.status,true);
     }catch(e){ toast('Сервер недоступен по адресу '+apiBase(),true); }
@@ -9571,7 +9609,9 @@ body.acc-open{overflow:hidden}
     try{
       var j=await api('/api/'+(authTab==='reg'?'register':'login'),{method:'POST',body:JSON.stringify({login:login,password:pass})});
       localStorage.setItem(TK,j.token); busy=false;
-      await boot(); toast(authTab==='reg'?'Аккаунт создан':'Вход выполнен');
+      await boot();
+      if(cur&&cur.charId&&chars.length&&!chars.some(function(c){ return String(c.id)===String(cur.charId); })){ writeCur(null); saveState='idle'; renderBar(); }
+      toast(authTab==='reg'?'Аккаунт создан':'Вход выполнен');
     }catch(err){ busy=false; if($('#acc-submit')){ $('#acc-submit').disabled=false; $('#acc-submit').textContent=(authTab==='reg'?'Создать аккаунт':'Войти'); } msg.textContent=err.message; msg.className='acc-msg err'; }
   }
 
@@ -9634,7 +9674,7 @@ body.acc-open{overflow:hidden}
   window.GGAcc={
     onShow:onShow,
     onHeroChange:queueSave,
-    refresh:function(){ if(token()) refresh().then(render).catch(function(){}); },
+    refresh:function(){ if(token()) reload(); },
     setCurrent:writeCur,
     isLogged:function(){ return !!token(); }
   };
@@ -9649,7 +9689,7 @@ body.acc-open{overflow:hidden}
 
 <noscript>
 <div style="max-width:700px;margin:40px auto;padding:20px;font-family:Georgia,serif;color:#1a1713;background:#f5f1e8;border:1px solid #8a6d3b;border-radius:8px">
-<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.60</h1>
+<h1>God Grave: Chronicles of Mist and Ash — книга правил 2.61</h1>
 <p>Этот сайт — интерактивная книга и для полной работы нужен JavaScript. Текстовые справочники доступны и без него:</p>
 <ul>
 <li><a href="cards-text.html">Каталог карт — все 300 карт (текст)</a></li>
