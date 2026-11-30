@@ -6843,13 +6843,13 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
   const status=()=>{const tp=types.find(t=>t[0]===active);document.getElementById('bm-status').textContent='Выбрано: '+tp[1]+'. Клеток изменено: '+cells.filter(x=>x!=='grass').length+'.';};
   types.forEach(tp=>{
     const b=document.createElement('button'); b.type='button'; b.dataset.type=tp[0]; b.setAttribute('aria-pressed',tp[0]===active);
-    b.innerHTML='<span class="bm-swatch" style="background:var(--bg)"></span><span>'+tp[1]+'</span>';
-    b.querySelector('.bm-swatch').style.background=getComputedStyle(document.documentElement).getPropertyValue('--surface2');
+    b.innerHTML='<span class="bm-swatch"></span><span>'+tp[1]+'</span>';
+    
     b.addEventListener('click',()=>{active=tp[0];pal.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.type===active));status();});
     pal.appendChild(b);
   });
   // Цвета образцов совпадают с цветами клеток.
-  pal.querySelectorAll('button').forEach(b=>{const probe=document.createElement('span');probe.dataset.type=b.dataset.type;probe.className='bm-cell';probe.style.display='none';grid.appendChild(probe);b.querySelector('.bm-swatch').style.background=getComputedStyle(probe).backgroundColor;probe.remove();});
+  pal.querySelectorAll('button').forEach(b=>{const probe=document.createElement('span');probe.dataset.type=b.dataset.type;probe.className='bm-cell';probe.style.display='none';grid.appendChild(probe);probe.remove();});
   cells.forEach((type,i)=>{
     const b=document.createElement('button'); b.type='button'; b.className='bm-cell'; b.dataset.i=i; b.dataset.type=type; b.setAttribute('role','gridcell');
     const tp=types.find(t=>t[0]===type); b.textContent=tp[2]; b.title=col(i)+row(i)+' — '+tp[1]; b.setAttribute('aria-label',b.title); grid.appendChild(b);
