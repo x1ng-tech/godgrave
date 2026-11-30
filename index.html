@@ -1,5 +1,14 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>God Grave: Chronicles of Mist and Ash</title>
+<script>
+/* GitHub Pages / BrewPage are static: send API calls to the live VPS, not to the static host. */
+(function(){
+  var h=(location.hostname||'').toLowerCase();
+  if(/(^|\.)github\.io$/.test(h) || /(^|\.)brewpage\.app$/.test(h) || location.protocol==='file:'){
+    window.GG_API='https://godgrave.191.101.223.234.nip.io';
+  }
+})();
+</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:,">
 
@@ -590,7 +599,7 @@ nav.pn a.next{text-align:right}
 .cx-table tr.mdet td>*{position:sticky;left:14px;max-width:min(640px,calc(100vw - 72px))}
 
 .lvctl{display:flex;align-items:center;gap:6px}.lvnum{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
-.pasl{display:grid;gap:10px}.prow{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start}.prow>b{padding-top:8px;color:var(--muted,#999);font-size:.85em}
+.pasl{display:grid;gap:10px;max-height:620px;overflow:auto;padding-right:4px;scrollbar-width:thin}.prow{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start}.prow>b{padding-top:8px;color:var(--muted,#999);font-size:.85em}
 .prow .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
 .reel{margin-top:14px}
 .reelstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 12px;-webkit-overflow-scrolling:touch}
@@ -634,7 +643,7 @@ nav.pn a.next{text-align:right}
 <header class="top">
   <button class="iconbtn" id="menuBtn" aria-label="Открыть оглавление" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
   <a class="brand" href="#start">God Grave<b class="lg">: </b><span class="lg">Chronicles of Mist and Ash</span></a>
-  <nav class="topnav" aria-label="Быстрые разделы"><a href="#akkaunt" id="topAcc" class="topacc">Кабинет</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
+  <nav class="topnav" aria-label="Быстрые разделы"><a href="#akkaunt" id="topAcc" class="topacc">Кабинет</a><a href="#stol">Стол</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>
     <input id="q" type="search" placeholder="Поиск по всему сайту" autocomplete="off" aria-label="Поиск по книге">
@@ -675,6 +684,10 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-akkaunt" data-view="akkaunt" hidden>
       <header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.58) 0%,rgba(11,10,13,.96) 100%),url(images/hero_hero.jpg) center 28%/cover;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:24px"><p class="eyebrow">Аккаунт</p><h1>Личный кабинет</h1></header>
       <div class="wide acc-wrap" id="acc-root"></div>
+    </section>
+    <section class="view" id="v-stol" data-view="stol" hidden>
+      <header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.55) 0%,rgba(11,10,13,.96) 100%),url(images/enc_head.jpg) center 55%/cover;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:24px"><p class="eyebrow">Стол</p><h1>Боевой стол</h1></header>
+      <div class="wide table-wrap" id="table-root"></div>
     </section>
     <section class="view" id="v-snaryazhenie" data-view="snaryazhenie" hidden>
       <header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.6) 0%,rgba(11,10,13,.95) 100%),url(images/card_cards.jpg) center 66%/cover;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:24px"><p class="eyebrow">Каталог</p><h1>Снаряжение</h1></header>
@@ -5926,7 +5939,9 @@ nav.pn a.next{text-align:right}
 <li><b>Сессии</b> — снимок состояния героя после игрового вечера (HP, мана, Энергия, Помрачение, Метки, карты, Дары, заметки) плюс ваша заметка о том, что произошло. Снимок можно открыть, посмотреть и сделать текущим.</li>
 <li><b>Автосохранение</b> — изменения в листе уходят на сервер через полторы секунды; в конструкторе видно «Сохранено / Есть изменения / Ошибка».</li>
 <li><b>Создание героя</b> — пресеты Воина, Рыцаря, Разбойника и Мастера, случайный герой, «с нуля» и строка состояния с HP, Защитой и остатком очков прямо в конструкторе.</li>
-<li><b>Бэкенд 2.61</b> — новые таблицы <code>characters</code> и <code>play_sessions</code>, токены хранятся хешами, старые листы из <code>sheets</code> переносятся один раз и не удаляются.</li>
+<li><b>Финал конструктора</b> — имя на первом шаге, распределение статов под класс одной кнопкой, быстрый выбор пассивок A/B/C и восьмой шаг «Проверка» с чек-листом. «Играть» блокируется, пока не закрыты имя, статы и колода; лист показывает баннер «Черновик».</li>
+<li><b>Боевой стол</b> — герои из аккаунта и враги из генератора на одном экране: HP, статусы, инициатива, урон и общий журнал. Столы хранятся в <code>rooms</code>, подключаются по коду с других аккаунтов и синхронизируются опросом.</li>
+<li><b>Бэкенд 2.61</b> — новые таблицы <code>characters</code>, <code>play_sessions</code>, <code>rooms</code> и <code>room_members</code>, токены хранятся хешами, старые листы из <code>sheets</code> переносятся один раз и не удаляются.</li>
 </ul>
 <h2>2.60 — элиты без второго хода</h2>
 <p class="wide" style="max-width:78ch">Элиты перестали быть «маленькими боссами»: у 44 из 49 теперь один ход и одна инициатива. Их две атаки идут по разным целям, а если цель одна — вторая атака становится манёвром. Так элита не складывает оба удара в одного героя.</p>
@@ -6577,6 +6592,8 @@ nav.pn a.next{text-align:right}
   <p style="max-width:640px;color:var(--fg);font:15px var(--font-body);margin:0">Соберите отряд врагов под свою партию: тир, число героев, земля и желаемая длительность схватки.</p>
 </header>
 
+<div class="wide" id="gen-table-panel"></div>
+
 <div class="enc-wrap wide">
   <div class="enc-ctrl">
     <h3 class="enc-h3">Параметры столкновения</h3>
@@ -6695,6 +6712,8 @@ nav.pn a.next{text-align:right}
 .enc-sum>div{display:flex;flex-direction:column;gap:2px}
 .enc-sum span{font:10px var(--font-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 .enc-sum b{font:20px var(--font-display);color:var(--accent)}
+.enc-table-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.enc-table-bar span{font:12px var(--font-ui);color:var(--muted)}
 .enc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .enc-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
 .enc-card:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -6796,7 +6815,7 @@ const ENC = {
     if(uR||uE||uB){ nR=uR; nE=uE; nB=uB||(diff==='boss'?1:0); elTier=tier; }
 
     const picked=[];
-    const add = m=>{ if(m && !picked.find(x=>x.nm===m.nm)) picked.push(m); };
+    const add = m=>{ if(m) picked.push(m); };
     for(let k=0;k<nB;k++) add(pick(tier,'босс') || pick(tier-1,'босс'));
     for(let k=0;k<nE;k++) add(pick(elTier,'элита'));
     for(let k=0;k<nR;k++) add(pick(tier,'рядовой'));
@@ -6805,6 +6824,8 @@ const ENC = {
 
     // живое состояние HP для Мастера: можно править вручную или кнопками урона
     this.state = picked.map(m=>({ nm:m.nm, max:m.stats.hp, hp:m.stats.hp }));
+    this.picked = picked;
+    this.meta = { tier:tier, heroes:heroes, terrain:terrain, diff:diff, diffName:this.diffName[diff] };
     const currentHP = ()=> this.state.reduce((s,x)=>s+(+x.hp||0),0);
 
     const bosses = picked.filter(m=>m.role==='босс').length;
@@ -6816,6 +6837,7 @@ const ENC = {
       + '<div><span>Суммарный HP</span><b id="e-sumhp">'+currentHP()+'</b></div>'
       + '<div><span>Сложность</span><b>'+this.diffName[diff]+'</b></div>'
       + '</div>';
+    h += '<div class="enc-table-bar"><button type="button" class="btn pri" id="e-to-table">Выдвинуть на стол →</button><span>Герои и враги с общим HP, статусами и журналом</span></div>';
     h += '<div class="enc-cards">';
     const usedArts=[];
     const pickArt = (tier,role,m)=>{ if(m&&m.img) return m.img; return null; let arr; if(role==='босс'){ arr=this.bossArt; } else { const cat=this.catOf(m); arr=(this.catArt[cat]&&this.catArt[cat].length)?this.catArt[cat]:(this.art[tier]||this.art['Т1']); } const free=arr.filter(a=>!usedArts.includes(a)); const pool=free.length?free:arr; const a=pool[Math.floor(Math.random()*pool.length)]; usedArts.push(a); return a; };
@@ -6842,6 +6864,11 @@ const ENC = {
     });
     h += '</div>';
     document.getElementById('e-result').innerHTML = h;
+    const tb=document.getElementById('e-to-table');
+    if(tb) tb.addEventListener('click',()=>{
+      if(window.GGTable&&GGTable.addEncounter) GGTable.addEncounter(this.picked,this.state,this.meta);
+      else alert('Стол не загрузился. Обновите страницу.');
+    });
   }
 };
 document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
@@ -7463,6 +7490,7 @@ function imgUrl(n){ return 'url('+((window.IMGDATA&&IMGDATA[n])||('img/'+n+'.jpg
 var esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const TILES = {
   akkaunt:["Личный кабинет","Герои, снимки сессий и заметки в одном месте."],
+  stol:["Боевой стол","Герои и энкаунтер на одном столе: HP, статусы, инициатива и журнал."],
   snaryazhenie:["Снаряжение","Оружие, броня, щиты, аксессуары и расходники по тирам."],
   bestiariy:["Бестиарий","Существа Т1–Т5 с фильтрами по тиру, роли и земле."],
   dary:["Дары","24 карты великих Люмаров, Тенемаров и Туамаров: условия, цена, эффект."],
@@ -7479,8 +7507,8 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.61"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
-const GROUPS = [["Начать игру",["akkaunt","konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.61"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},"stol":{title:"Боевой стол",eyebrow:"Стол"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const GROUPS = [["Начать игру",["akkaunt","stol","konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
 const VIEW_IDS = ORDER.map(v=>v.id);
@@ -7503,7 +7531,7 @@ function buildSide(active){
       if(root){
         let auto=0;
         root.querySelectorAll('h2,h3').forEach(h=>{
-          if(h.closest('.rules-hub,.ghub,.mir-toc,.vhead,.acc-wrap')) return;
+          if(h.closest('.rules-hub,.ghub,.mir-toc,.vhead,.acc-wrap,.table-wrap')) return;
           if(!h.id) h.id='auto-'+v.id+'-'+(++auto);
           if(h.tagName==='H2'){ chaps.push({id:h.id,title:h.textContent.trim(),kids:[]}); }
           else if(chaps.length){ chaps[chaps.length-1].kids.push({id:h.id,title:h.textContent.trim()}); }
@@ -7561,6 +7589,8 @@ function showView(id){
   LS.set('gg-view',id);
   if(id==='karty' && typeof renderCatalog==='function' && F.mode==='branch') renderCatalog();
   if(id==='akkaunt' && window.GGAcc && GGAcc.onShow) GGAcc.onShow();
+  if(id==='stol' && window.GGTable && GGTable.onShow) GGTable.onShow();
+  if(id==='generator' && window.GGTable && GGTable.renderMini) GGTable.renderMini();
   window.scrollTo({top:0,behavior:'instant'});
 }
 function jump(view,anchor){
@@ -7582,7 +7612,7 @@ function route(){
 window.addEventListener('hashchange',route);
 /* ---------- главная ---------- */
 (function(){
-  const TIMG={akkaunt:'wound',konstruktor:'ctor',karty:'sigils',snaryazhenie:'knight',bestiariy:'crystals',dary:'dary',spravka:'forge',mir:'shards',geroi:'warrior',pravila:'armillary',masterskaya:'gate',hroniki:'cover',kalkulyator:'calc',generator:'encbattle',prilozheniya:'scrolls',changelog:'changelog'};
+  const TIMG={akkaunt:'wound',stol:'encbattle',konstruktor:'ctor',karty:'sigils',snaryazhenie:'knight',bestiariy:'crystals',dary:'dary',spravka:'forge',mir:'shards',geroi:'warrior',pravila:'armillary',masterskaya:'gate',hroniki:'cover',kalkulyator:'calc',generator:'encbattle',prilozheniya:'scrolls',changelog:'changelog'};
   const root = $('#tiles');
   GROUPS.forEach(([g,ids])=>{
     const h=document.createElement('h3'); h.className='tiles-h'; h.textContent=g; root.appendChild(h);
@@ -8189,7 +8219,7 @@ const BRANCHES = [
   ['Ветвь Духа','Эфир','--ryc',[['gift','Урон и лечение заклинаний.'],['ether','Запас маны, восстановление.'],['will','Магическая защита, ментальные спасброски.']]],
   ['Ветвь Разума','Интеллект','--mast',[['insight','Ремёсла, анализ, добор карт.'],['sense','Восприятие, число реакций за раунд.'],['presence','Социальные проверки и Сложность социальных строк карт.']]]
 ];
-const STEPS = ['Исток','Народ / Род','Статы','Класс','Снаряжение','Мировоззрение','Судьба'];
+const STEPS = ['Исток','Народ / Род','Статы','Класс','Снаряжение','Мировоззрение','Судьба','Проверка'];
 const TWI = [
   ['+1 — сдвиг к Надежде','Первые ноты Люмаров. Вы чувствуете тепло остывающего Горна. Доступны лёгкие светлые аспекты.'],
   ['0 — Равновесие','Открыта нейтральная магия воли. Крайности Света (+5) и Тьмы (−5) на низких Возвышениях недоступны.'],
@@ -8272,9 +8302,9 @@ function endTurn(p){ const cc=calc(); p.energy=cc.energy; p.mana=Math.min(cc.man
 function startFight(p){ p.energy=calc().energy; p.res=0; p.slots=['','']; p.gused={}; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.react=0; fillHand(p,3); plog(p,'Бой начат'); }
 function resMax(){ return C.cls==='knight'? 4+mod(C.stats.will) : C.cls==='rogue'? 9 : 0; }
 function PL(){ const cc=calc(), p=C.play=C.play||{}; const cl=(v,mx,d)=>v==null||isNaN(v)?d:Math.max(0,Math.min(mx,v));
-  if(p.hpMax!=null&&p.hp>=p.hpMax) p.hp=cc.hp; if(p.manaMax!=null&&p.mana>=p.manaMax) p.mana=cc.mana; p.hpMax=cc.hp; p.manaMax=cc.mana;
+  if(p.hpMax!=null&&p.hp>=p.hpMax) p.hp=cc.hp; if(p.manaMax!=null&&p.mana>=p.manaMax) p.mana=cc.mana; p.hpMax=cc.hp; p.manaMax=cc.mana; p.energyMax=cc.energy; p.reactMax=cc.react;
   p.hp=cl(p.hp,cc.hp,cc.hp); p.mana=cl(p.mana,cc.mana,cc.mana); p.energy=cl(p.energy,cc.energy,cc.energy); p.res=cl(p.res,Math.max(resMax(),0),0); p.stance=cl(p.stance,3,0); p.react=cl(p.react,cc.react,0); p.fav=cl(p.fav,3,0);
-  if(!Array.isArray(p.slots)) p.slots=['','']; if(!p.out||typeof p.out!=='object') p.out={}; p.dark=cl(p.dark,6,0); if(!p.cb||!Array.isArray(p.cb.hand)) p.cb={hand:[],disc:[]}; p.marks=Math.max(0,+p.marks||0); p.vekha=!!p.vekha; if(!Array.isArray(C.gifts)) C.gifts=[]; C.gifts=C.gifts.filter(n=>GIFTS.some(g=>g.g===n)); if(!Array.isArray(p.carry)) p.carry=[]; p.carry=p.carry.filter(n=>C.gifts.includes(n)).slice(0,3); if(!p.gused||typeof p.gused!=='object') p.gused={}; p.locked=!!p.locked&&p.carry.length>0; if(typeof p.notes!=='string') p.notes=''; return p; }
+  if(!Array.isArray(p.slots)) p.slots=['','']; if(!p.out||typeof p.out!=='object') p.out={}; p.dark=cl(p.dark,6,0); if(!p.cb||!Array.isArray(p.cb.hand)) p.cb={hand:[],disc:[]}; p.marks=Math.max(0,+p.marks||0); p.vekha=!!p.vekha; if(!Array.isArray(C.gifts)) C.gifts=[]; C.gifts=C.gifts.filter(n=>GIFTS.some(g=>g.g===n)); if(!Array.isArray(p.carry)) p.carry=[]; p.carry=p.carry.filter(n=>C.gifts.includes(n)).slice(0,3); if(!p.gused||typeof p.gused!=='object') p.gused={}; p.locked=!!p.locked&&p.carry.length>0; if(typeof p.notes!=='string') p.notes=''; if(!Array.isArray(p.statuses)) p.statuses=[]; return p; }
 const HK='gg-hero';
 function applyHero(d){
   try{ if(!d||!ORIGINS[d.origin]||!CLASSES[d.cls]||!d.stats||!ORIGINS[d.origin].subs[d.sub]) return false;
@@ -8293,7 +8323,8 @@ function bcard(c,n){
 const opt = (on,attrs,inner)=>'<button type="button" class="opt" aria-pressed="'+on+'" '+attrs+'>'+inner+'</button>';
 /* --- шаги --- */
 function s1(){
-  return '<p class="step-no">Шаг первый из семи</p><h2>Исток Бытия</h2><p class="lead">Откуда проступил ваш герой в остывающем мире мёртвого Бога?</p>'+
+  return '<p class="step-no">Шаг первый из восьми</p><h2>Исток Бытия</h2><p class="lead">Откуда проступил ваш герой в остывающем мире мёртвого Бога?</p>'+
+  '<label class="field"><span>Имя героя</span><input id="fn" type="text" maxlength="60" value="'+esc(C.name).replace(/"/g,'&quot;')+'" placeholder="Как вас зовут?" autocomplete="off"></label>'+
   '<div class="qs"><div class="qs-h">Быстрый старт</div><div class="qs-row">'+
     [['warrior','Воин'],['knight','Рыцарь'],['rogue','Разбойник'],['master','Мастер']].map(([k,n])=>'<button type="button" class="btn" data-qpreset="'+k+'">'+n+'</button>').join('')+
     '<button type="button" class="btn" data-qrandom="1">Случайный герой</button></div>'+
@@ -8307,9 +8338,11 @@ function s2(){
   Object.entries(o.subs).map(([k,v])=>opt(C.sub===k,'data-sub="'+k+'"','<h4>'+esc(v[0])+'</h4><p>'+esc(v[1])+'</p><div class="buff"><b>Микробаф: '+esc(v[2])+'</b>'+esc(v[3])+'</div>')).join('')+'</div>';
 }
 function s3(){
-  const left=budget()-spent(), cc=calc(), kr=C.origin==='krytrim';
-  return '<div class="bar"><div><p class="step-no">Шаг третий</p><h2>Распределение характеристик</h2><p class="lead" style="margin:0">'+budget()+' очков, по одному за единицу стата. Потолок на Возвышении '+C.lvl+': '+cap()+'. Сейчас все статы равны нулю.</p></div>'+
-  '<div class="counter'+(left>0?'':'')+'">Осталось <b id="left">'+left+'</b> / '+budget()+'</div></div><div class="branches">'+
+  const left=budget()-spent(), cc=calc();
+  const state = left>0 ? ('Осталось распределить <b>'+left+'</b> из '+budget()+'.') : left<0 ? ('Перебор на <b>'+(-left)+'</b> очков.') : ('Все <b>'+budget()+'</b> очков распределены.');
+  return '<div class="bar"><div><p class="step-no">Шаг третий</p><h2>Распределение характеристик</h2><p class="lead" style="margin:0">'+budget()+' очков, по одному за единицу стата. Потолок на Возвышении '+C.lvl+': '+cap()+'. '+state+'</p></div>'+
+  '<div class="counter'+(left>0?'':'')+'">Осталось <b id="left">'+left+'</b> / '+budget()+'</div></div>'+
+  '<div class="stat-tools"><span>Быстро:</span><button type="button" class="btn pri" data-act="autostats">Распределить под '+esc(CLASSES[C.cls].name)+'</button><button type="button" class="btn" data-act="clearstats">Очистить</button><span class="muted">Можно поправить вручную.</span></div><div class="branches">'+
   BRANCHES.map(b=>'<div class="br"><h3 style="color:var('+b[2]+')"><span>'+b[0]+'</span><small>'+b[1]+'</small></h3>'+b[3].map(([k,h])=>{
     const fixed = locked(k), v=C.stats[k];
     return '<div class="st"><div class="hd">'+SN[k]+'<span>Мод <b>'+sg(mod(v))+'</b></span></div><div class="ctl">'+
@@ -8326,9 +8359,43 @@ function passRows(){
 }
 function passList(){ const sel=loadPas(C.cls); const o=[]; for(let L=1;L<=C.lvl;L++){ const p=PASSIVES[C.cls][L-1][sel[L-1]]; o.push([L,p[0],p[1]]); } return o; }
 function trim(){ let g=0; while((spent()>budget()||Object.values(C.stats).some(v=>v>cap()))&&g++<400){ const ks=Object.keys(C.stats).filter(k=>!locked(k)&&C.stats[k]>0).sort((x,y)=>C.stats[y]-C.stats[x]); if(!ks.length) break; C.stats[ks[0]]--; } derive(); }
+const STAT_PLAN={
+  warrior:[['strength',4],['vitality',3],['agility',2],['will',1],['sense',1],['presence',1],['insight',1],['gift',1],['ether',1]],
+  knight:[['vitality',4],['will',3],['strength',2],['presence',2],['sense',1],['insight',1],['agility',1],['gift',1],['ether',1]],
+  rogue:[['agility',5],['sense',3],['vitality',2],['presence',1],['strength',1],['insight',1],['will',1],['gift',1],['ether',1]],
+  master:[['insight',5],['sense',3],['presence',2],['agility',2],['vitality',1],['will',1],['strength',1],['gift',1],['ether',1]]
+};
+function autoStats(){
+  if(spent()>0 && !confirm('Заменить текущее распределение характеристик?')) return;
+  C.stats=zero();
+  const plan=STAT_PLAN[C.cls]||STAT_PLAN.warrior;
+  let left=budget(), guard=0;
+  while(left>0 && guard++<2000){
+    let placed=false;
+    for(const [k,w] of plan){
+      if(locked(k)) continue;
+      for(let i=0;i<w && left>0;i++){
+        if(C.stats[k]>=cap()) break;
+        C.stats[k]++; left--; placed=true;
+      }
+    }
+    if(!placed) break;
+  }
+  derive(); render();
+}
+function clearStats(){
+  if(spent()>0 && !confirm('Обнулить все характеристики?')) return;
+  C.stats=zero(); derive(); render();
+}
+const REC_PAS={warrior:0,knight:0,rogue:1,master:2};
+function setPasPath(i){
+  const a=Array(15).fill(Math.max(0,Math.min(2,+i||0)));
+  savePas(C.cls,a); render();
+}
 function s4(){
   return '<p class="step-no">Шаг четвёртый</p><h2>Класс и двигатель</h2><p class="lead">Класс задаёт стиль боя и ядро из шести стартовых карт.</p><div class="opts">'+
   Object.entries(CLASSES).map(([k,c])=>opt(C.cls===k,'data-c="'+k+'"','<h4 style="color:var('+({warrior:'--voin',knight:'--ryc',rogue:'--razb',master:'--mast'})[k]+')">'+c.name+'</h4><p>'+esc(c.blurb)+'</p><div class="buff"><b>Двигатель: '+c.eng+'</b>'+c.engine+'</div>')).join('')+'</div>'+
+  '<div class="stat-tools"><span>Пассивки:</span><button type="button" class="btn pri" data-act="pasrec">Рекомендуемый путь</button><button type="button" class="btn" data-act="paspath" data-p="0">A</button><button type="button" class="btn" data-act="paspath" data-p="1">B</button><button type="button" class="btn" data-act="paspath" data-p="2">C</button><span class="muted">Заполнит все 15 уровней, потом можно поправить.</span></div>'+
   '<div class="sec"><h3>Пассивные умения: по одному на каждое Возвышение</h3><p class="lead">Выбери одно из трёх на каждом уровне от 1-го до '+C.lvl+'-го. Выбор общий с вкладкой «Карты».</p><div class="pasl">'+passRows()+'</div></div>'+
   (C.lvl>=3?'<div class="sec"><h3>Архетип (с 3-го Возвышения)</h3><div class="chips">'+archsL(CLASSES[C.cls].name).map(a=>'<button type="button" class="chip" aria-pressed="'+(C.ar===a)+'" data-ar="'+esc(a)+'">'+esc(a)+'</button>').join('')+'</div></div>':'')+
   (C.lvl>=9?'<div class="sec"><h3>Подкласс (с 9-го Возвышения)</h3><div class="chips">'+subsL(CLASSES[C.cls].name,C.ar).map(a=>'<button type="button" class="chip" aria-pressed="'+(C.subc===a)+'" data-sc="'+esc(a)+'">'+esc(a)+'</button>').join('')+'</div></div>':'')+
@@ -8354,6 +8421,47 @@ function s6(){
 }
 const GK={lum:'Люмары',ten:'Тенемары',tua:'Туамары'};
 function giftOk(g){ const t=C.wv; return g.k==='lum'? t>=g.thv : g.k==='ten'? t<=g.thv : (t>=-1&&t<=1); }
+function issues(){
+  const errors=[],warnings=[];
+  const nm=(C.name||'').trim();
+  if(!nm) errors.push({t:'Не указано имя героя',step:1});
+  const left=budget()-spent();
+  if(left>0) errors.push({t:'Не распределено '+left+' очков характеристик',step:3});
+  else if(left<0) errors.push({t:'Распределено на '+(-left)+' очков больше бюджета',step:3});
+  const over=Object.keys(SN).filter(k=>!locked(k)&&C.stats[k]>cap());
+  if(over.length) errors.push({t:'Выше потолка: '+over.map(k=>SN[k]).join(', '),step:3});
+  if(!C.learn.length) errors.push({t:'Не изучено ни одной карты',step:4});
+  if(!C.deck.length) errors.push({t:'Колода пуста',step:4});
+  if(C.deck.length<deckN()) warnings.push({t:'В колоде '+C.deck.length+' из '+deckN()+' карт',step:4});
+  if(C.learn.length<learnedN()) warnings.push({t:'Изучено '+C.learn.length+' из '+learnedN()+' карт',step:4});
+  if(!(C.bg||'').trim()) warnings.push({t:'Не заполнена предыстория',step:7});
+  if(!(C.look||'').trim()) warnings.push({t:'Не описан внешний вид',step:7});
+  const bad=C.gifts.filter(n=>{ const g=GIFTS.find(x=>x.g===n); return g&&!giftOk(g); });
+  if(bad.length) warnings.push({t:'Дары молчат при Мировоззрении '+sg(C.wv)+': '+bad.join(', '),step:7});
+  if(C.shield && C.stats.strength<5) warnings.push({t:'Щит требует Мощь 5',step:5});
+  return {errors,warnings,ready:!errors.length};
+}
+function bldToast(text,err){
+  if(window.GGAcc&&GGAcc.showToast) return GGAcc.showToast(text,err);
+  try{ alert(text); }catch(e){}
+}
+function finishHero(){
+  const q=issues();
+  if(q.errors.length){ bldToast(q.errors[0].t,true); C.tab='builder'; C.step=q.errors[0].step||8; render(); return; }
+  C.tab='sheet'; render(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function saveAccount(){
+  if(!window.GGAcc||!GGAcc.isLogged()){ bldToast('Войдите в аккаунт, чтобы сохранить героя',true); return; }
+  var st=GGAcc.state?GGAcc.state():{};
+  if(st.cur&&st.cur.charId){
+    if(GGAcc.onHeroChange) GGAcc.onHeroChange();
+    bldToast('Изменения сохранены в аккаунт');
+    return;
+  }
+  if(GGAcc.saveNew) return GGAcc.saveNew();
+  const b=document.querySelector('[data-bar="save"]');
+  if(b) b.click(); else bldToast('Кнопка сохранения не найдена',true);
+}
 function giftPick(){
   return '<div class="sec"><h3>Дары великих существ</h3><p class="lead">Дар получают за героический поступок в сфере существа при подходящем Мировоззрении. Отметь те, что у героя уже есть (в начале игры обычно ни одного). Во время сессии берётся до трёх. Тексты Даров смотри во вкладке «Дары».</p>'+
   ['lum','ten','tua'].map(k=>'<h4 class="gfh">'+GK[k]+'</h4><div class="chips">'+GIFTS.filter(g=>g.k===k).map(g=>'<button type="button" class="chip" aria-pressed="'+C.gifts.includes(g.g)+'" data-gf="'+GIFTS.indexOf(g)+'" title="'+esc(g.nm+', порог '+g.thr)+'">'+esc(g.g)+'</button>').join('')+'</div>').join('')+'</div>';
@@ -8376,12 +8484,33 @@ function combatPanel(p){
   '<div class="hand">'+(hand.length?hand.map(c=>'<div class="hc"><h4><span>'+num(c)+'. '+esc(c.nm)+'</span><small>'+esc(c.tp)+' · '+c.en+' Эн.</small></h4>'+c.sides.map(s=>'<p><span class="kind k-'+s.k+'">'+s.k+'</span><b>'+esc(s.stat)+'</b>'+(s.mana?' · '+mana(s.mana):'')+': '+fmt(s.txt)+'</p>').join('')+'<div class="shbtn">'+sideBtns(c,p)+'<button type="button" class="btn" data-pd="'+esc(c.nm)+'" title="Плата, Рана или скинуть вручную">В сброс</button></div></div>').join(''):'<p class="note">Рука пуста. Нажми «Начать бой» или «Взять карту».</p>')+'</div>'+
   '<div class="plog">'+(p.log||[]).map(x=>'<div>'+esc(x)+'</div>').join('')+'</div></div></div></div>';
 }
-const STEPFN=[null,s1,s2,s3,s4,s5,s6,s7];
+const STEPFN=[null,s1,s2,s3,s4,s5,s6,s7,s8];
 function s7(){
   return '<p class="step-no">Шаг седьмой</p><h2>Судьба, имя и облик</h2><p class="lead">Что движет вами в остывающем мире мёртвого Бога?</p>'+
   '<label class="field"><span>Имя героя</span><input id="fn" type="text" maxlength="60" value="'+esc(C.name).replace(/"/g,'&quot;')+'" placeholder="Как вас зовут?" autocomplete="off"></label>'+
   '<label class="field"><span>Внешний вид и облик</span><textarea id="fl" rows="3" placeholder="Шрамы, одежда, особенности Сосуда...">'+esc(C.look)+'</textarea></label>'+
   '<label class="field"><span>Мотивация и осколок памяти</span><textarea id="fb" rows="5" placeholder="Ваша цель в мире...">'+esc(C.bg)+'</textarea></label>'+giftPick();
+}
+function s8(){
+  const cc=calc(), q=issues(), ok=q.ready;
+  const statLine=Object.keys(SN).map(k=>'<span><b>'+SN[k]+'</b> '+C.stats[k]+' <small>'+sg(mod(C.stats[k]))+'</small></span>').join('');
+  const pas=passList();
+  const gifts=C.gifts.length?C.gifts.map(esc).join(', '):'нет';
+  return '<p class="step-no">Шаг восьмой</p><h2>Проверка героя</h2><p class="lead">Перед игрой посмотри, что получилось. Красное нужно исправить, жёлтое — рекомендация.</p>'+
+  '<div class="review"><div class="review-card">'+
+    '<div class="rv-name"><h3>'+esc(C.name||'Безымянный')+'</h3><p>'+esc(ORIGINS[C.origin].name)+' · '+esc(ORIGINS[C.origin].subs[C.sub][0])+' · '+esc(CLASSES[C.cls].name)+(C.lvl>=3?' · '+esc(C.ar):'')+(C.lvl>=9?' · '+esc(C.subc):'')+' · Возвышение '+C.lvl+' · Мировоззрение '+sg(C.wv)+'</p></div>'+
+    '<div class="rv-stats">'+[['HP',cc.hp],['Мана',cc.mana],['Защита',cc.ac],['Маг. защита',cc.mac],['Энергия',cc.energy],['Реакции',cc.react]].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')+'</div>'+
+    '<div class="rv-block"><h4>Характеристики</h4><div class="rv-statgrid">'+statLine+'</div></div>'+
+    '<div class="rv-block"><h4>Снаряжение</h4><p>'+esc(cc.W[0])+' · '+esc(cc.A[0])+(C.shield?' · щит':'')+(C.qw?' · качество +'+C.qw:'')+(C.qa?' · броня +'+C.qa:'')+' · '+esc(C.craft||'без ремесла')+'</p></div>'+
+    '<details class="rv-block"><summary>Пассивки · '+pas.length+'</summary><div class="rv-list">'+pas.map(p=>'<p><b>'+p[0]+'. '+esc(p[1])+'</b> '+esc(p[2])+'</p>').join('')+'</div></details>'+
+    '<div class="rv-block"><h4>Колода · '+C.deck.length+'</h4><p>'+C.deck.map(esc).join(' · ')+'</p></div>'+
+    '<div class="rv-block"><h4>Дары</h4><p>'+gifts+'</p></div>'+
+  '</div><div class="review-side">'+
+    '<h3>Готовность</h3>'+
+    (q.errors.length?'<div class="rv-issue err"><b>Нужно исправить</b>'+q.errors.map(x=>'<p>'+esc(x.t)+' <button type="button" class="btn" data-step="'+x.step+'">Исправить</button></p>').join('')+'</div>':'<div class="rv-issue ok"><b>Можно играть</b><p>Обязательные пункты закрыты.</p></div>')+
+    (q.warnings.length?'<div class="rv-issue warn"><b>Рекомендации</b>'+q.warnings.map(x=>'<p>'+esc(x.t)+' <button type="button" class="btn" data-step="'+x.step+'">Перейти</button></p>').join('')+'</div>':'')+
+    '<div class="rv-actions"><button type="button" class="btn pri" data-act="finish"'+(ok?'':' disabled')+'>Играть</button><button type="button" class="btn" data-act="saveacc">Сохранить в аккаунт</button><button type="button" class="btn" data-act="print">Печать</button><button type="button" class="btn" data-act="prev">Назад</button></div>'+
+  '</div></div>';
 }
 function trk(k,lab,cur,max,steps){ return '<div class="trk"><small>'+lab+'</small><div class="tv"><b>'+cur+'</b><span>/ '+max+'</span></div><div class="tb noprint">'+steps.map(s=>'<button type="button" class="btn" data-tr="'+k+'" data-d="'+s+'">'+(s>0?'+':'−')+Math.abs(s)+'</button>').join('')+'</div></div>'; }
 function resBlock(p){
@@ -8472,7 +8601,9 @@ function sheet(){
   const dmg = ((WPROG[C.weapon]||[])[cc.ti-1]||cc.W[3])+(cc.wm!==1?' ×'+String(cc.wm).replace('.',','):'')+(cc.thr?' + '+cc.thr+' куб. порога':'')+' '+sg(cc.wmod);
   const dk=deckList(), hit=sg(cc.W[5]==='e'?cc.m.ether:cc.m.agility), dc=8+mod(Math.max(1,C.stats.presence));
   const brn=(C.lvl>=3?' · '+esc(C.ar):'')+(C.lvl>=9?' · '+esc(C.subc):'');
-  return '<div class="panel psheet"><div class="sheet-h"><div><h2>'+esc(C.name||'Безымянный')+'</h2><p>'+esc(o.name)+' · '+esc(sub[0])+' · '+cl.name+brn+' · Возвышение '+C.lvl+' · Мировоззрение '+sg(C.wv)+'</p><p><b style="color:var(--accent)">Микробаф «'+esc(sub[2])+'».</b> '+esc(sub[3])+'</p></div>'+
+  const iss=issues();
+  const draft=iss.errors.length?'<div class="draft-banner noprint"><b>Черновик.</b> '+iss.errors.map(x=>esc(x.t)).join(' · ')+' <button type="button" class="btn" data-act="review">Проверка</button></div>':'';
+  return draft+'<div class="panel psheet"><div class="sheet-h"><div><h2>'+esc(C.name||'Безымянный')+'</h2><p>'+esc(o.name)+' · '+esc(sub[0])+' · '+cl.name+brn+' · Возвышение '+C.lvl+' · Мировоззрение '+sg(C.wv)+'</p><p><b style="color:var(--accent)">Микробаф «'+esc(sub[2])+'».</b> '+esc(sub[3])+'</p></div>'+
   '<div class="noprint shbtn"><button type="button" class="btn" data-act="rest" title="HP и Мана полные, карты возвращаются в колоду">Привал</button><button type="button" class="btn pri" data-act="print">Печать / PDF</button></div></div>'+
   (left>0?'<p class="note noprint"><b>Не распределено очков: '+left+'.</b> Распредели их прямо здесь — кнопки +/− в блоке «Характеристики» ниже.</p>':'')+
   '<div class="vit">'+trk('hp','HP',p.hp,cc.hp,[-5,-1,1,5])+trk('mana','Мана',p.mana,cc.mana,[-2,-1,1,2])+trk('energy','Энергия хода',p.energy,cc.energy,[-1,1])+trk('react','Реакции',p.react||0,cc.react,[1])+trk('dark','Помрачение',p.dark,6,[-1,1])+(C.cls==='knight'&&C.ar==='Паладин'?trk('fav','Благоволение',p.fav||0,3,[-1,1]):'')+resBlock(p)+'</div>'+
@@ -8508,13 +8639,13 @@ function render(){
   const b=C.tab==='builder';
   let h='<div class="bar"><div class="grp"><button type="button" class="btn" data-tab="builder" aria-pressed="'+b+'">Конструктор</button><button type="button" class="btn" data-tab="sheet" aria-pressed="'+!b+'">Лист героя</button></div>'+
    '<div class="grp lvctl"><span class="flab">Возвышение</span><button type="button" class="btn" data-lv="-1" aria-label="Возвышение меньше"'+(C.lvl<=1?' disabled':'')+'>−</button><b class="lvnum">'+C.lvl+'</b><button type="button" class="btn" data-lv="1" aria-label="Возвышение больше"'+(C.lvl>=15?' disabled':'')+'>+</button></div>'+
-   '<div class="grp"><button type="button" class="btn" data-act="shuffle"'+(b&&C.step<7?'':' disabled')+' title="Случайный выбор только на этом шаге. Остальное, имя и предыстория не меняются">Перемешать шаг</button><button type="button" class="btn" data-act="json">JSON</button><button type="button" class="btn" data-act="import">Загрузить JSON</button><button type="button" class="btn pri" data-act="scroll">Свиток</button></div></div>';
+   '<div class="grp"><button type="button" class="btn" data-act="shuffle"'+(b&&C.step<8?'':' disabled')+' title="Случайный выбор только на этом шаге. Остальное, имя и предыстория не меняются">Перемешать шаг</button><button type="button" class="btn" data-act="json">JSON</button><button type="button" class="btn" data-act="import">Загрузить JSON</button><button type="button" class="btn pri" data-act="scroll">Свиток</button></div></div>';
   if(b){
     h+=builderSummary();
     h+='<div class="stepper" role="tablist">'+STEPS.map((t,i)=>'<button type="button" class="stp'+(i+1<C.step?' done':'')+'" data-step="'+(i+1)+'"'+(i+1===C.step?' aria-current="step"':'')+'><i>'+(i+1)+'</i>'+t+'</button>').join('')+'</div>';
     h+='<div class="panel">'+STEPFN[C.step]()+'</div>';
-    if(C.cls) h+=coreCard();
-    h+='<div class="nav"><button type="button" class="btn" data-act="prev"'+(C.step===1?' disabled':'')+'>Назад</button><button type="button" class="btn pri" data-act="next">'+(C.step===7?'Лист героя':'Вперёд')+'</button></div>';
+    if(C.cls&&C.step!==8) h+=coreCard();
+    h+='<div class="nav"><button type="button" class="btn" data-act="prev"'+(C.step===1?' disabled':'')+'>Назад</button><button type="button" class="btn pri" data-act="next">'+(C.step===8?'Лист героя':C.step===7?'Проверка':'Вперёд')+'</button></div>';
   } else h+=sheet();
   root.innerHTML=h;
   const sel=$('#wsel',root); if(sel) sel.onchange=()=>{ C.weapon=sel.value; $('#wd').innerHTML=wdesc(calc()); };
@@ -8528,9 +8659,9 @@ function render(){
   const di=$('#dice-in',root); if(di) di.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$('[data-act=\'roll\']',root); if(b) b.click(); } };
   $$('.slotin',root).forEach(e=>e.oninput=()=>{ C.play.slots[+e.dataset.si]=e.value; saveHero(); });
   saveHero();
-  [['#fn','name'],['#fl','look'],['#fb','bg']].forEach(([q,k])=>{ const e=$(q,root); if(e) e.oninput=()=>{ C[k]=e.value; }; });
+  [['#fn','name'],['#fl','look'],['#fb','bg']].forEach(([q,k])=>{ const e=$(q,root); if(e) e.oninput=()=>{ C[k]=e.value; if(k==='name'){ const b=$('.bld-sum div:first-child b',root); if(b) b.textContent=e.value.trim()||'Безымянный'; } }; });
 }
-function go(step){ C.step=Math.max(1,Math.min(7,step)); render(); const t=$('#bld'); if(t && t.getBoundingClientRect().top<0) t.scrollIntoView({block:'start'}); }
+function go(step){ C.step=Math.max(1,Math.min(8,step)); render(); const t=$('#bld'); if(t && t.getBoundingClientRect().top<0) t.scrollIntoView({block:'start'}); }
 function shuffle(){
   /* перемешивается только текущий шаг; остальные не трогаем */
   const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -8597,14 +8728,21 @@ root.addEventListener('click',e=>{
   else if(d.ps!==undefined){ const [n,i]=d.ps.split('|'); playSide(PL(),n,+i); render(); return; }
   else if(d.act==='roll'){ const p=PL(), inp=$('#dice-in',root); const v=inp?inp.value:''; const r=rollStr(v); if(r) plog(p,'Бросок '+v+': итого '+r.total+'  ('+r.det+')'); render(); return; }
   else if(d.pd!==undefined){ const p=PL(); p.cb.hand=p.cb.hand.filter(n=>n!==d.pd); p.cb.disc.push(d.pd); plog(p,'«'+d.pd+'» в сброс'); render(); return; }
-  else if(d.act==='rest'){ const cc=calc(), p=PL(); p.hp=cc.hp; p.mana=cc.mana; p.energy=cc.energy; p.react=0; if(C.cls==='knight'&&C.ar==='Паладин') p.fav=1; p.res=0; p.slots=['','']; p.out={}; p.stance=0; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.gused={}; plog(p,'Привал'); render(); return; }
+  else if(d.act==='rest'){ if(!confirm('Привал восстановит HP, ману и Энергию, вернёт карты и сбросит руку, сброс, стойку и журнал. Продолжить?')) return; const cc=calc(), p=PL(); p.hp=cc.hp; p.mana=cc.mana; p.energy=cc.energy; p.react=0; if(C.cls==='knight'&&C.ar==='Паладин') p.fav=1; p.res=0; p.slots=['','']; p.out={}; p.stance=0; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.gused={}; plog(p,'Привал'); render(); return; }
   else if(d.act==='print'){ window.print(); return; }
   else if(d.act==='import'){ let f=$('#impf'); if(!f){ f=document.createElement('input'); f.type='file'; f.accept='.json,application/json'; f.id='impf'; f.hidden=true; document.body.appendChild(f); f.onchange=()=>{ const r=new FileReader(); r.onload=()=>{ let ok=false; try{ ok=applyHero(JSON.parse(r.result)); }catch(x){} if(ok){ C.tab='sheet'; render(); } else alert('Не удалось прочитать файл героя.'); }; if(f.files[0]) r.readAsText(f.files[0]); f.value=''; }; } f.click(); return; }
-  else if(d.qpreset){ if(confirm('Заменить текущего героя готовым пресетом?')){ if(window.GGHero) GGHero.preset(d.qpreset); } }
-  else if(d.qrandom){ if(confirm('Заменить текущего героя случайным?')){ if(window.GGHero) GGHero.random(); } }
+  else if(d.qpreset){ if(window.GGAcc&&GGAcc.startPreset) GGAcc.startPreset(d.qpreset); else if(window.GGHero) GGHero.preset(d.qpreset); }
+  else if(d.qrandom){ if(window.GGAcc&&GGAcc.startRandom) GGAcc.startRandom(); else if(window.GGHero) GGHero.random(); }
   else if(d.step){ go(+d.step); }
-  else if(d.act==='next'){ if(C.step<7) go(C.step+1); else { C.tab='sheet'; render(); window.scrollTo({top:0}); } }
+  else if(d.act==='next'){ if(C.step<8) go(C.step+1); else finishHero(); }
   else if(d.act==='prev') go(C.step-1);
+  else if(d.act==='review'){ C.tab='builder'; C.step=8; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else if(d.act==='finish') finishHero();
+  else if(d.act==='saveacc') saveAccount();
+  else if(d.act==='autostats') autoStats();
+  else if(d.act==='clearstats') clearStats();
+  else if(d.act==='pasrec') setPasPath(REC_PAS[C.cls]);
+  else if(d.act==='paspath') setPasPath(d.p);
   else if(d.act==='shuffle') shuffle();
   else if(d.act==='json'){ const data={...C}; delete data.tab; delete data.step; data.pas=loadPas(C.cls); showExport('JSON героя',JSON.stringify(data,null,2),(C.name||'hero')+'_godgrave.json','application/json'); }
   else if(d.act==='scroll') showExport('Свиток героя',report(),(C.name||'hero')+'_godgrave.txt','text/plain');
@@ -8625,26 +8763,18 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape' && modal && !modal.
 fixArmor(); fixWeapon(); derive(); fixBr(); fixDeck(); loadHero(); fixDeck(); render();
 /* --- мост для личного кабинета --- */
 const HERO_PRESETS = {
-  warrior:{cls:'warrior',name:'Торн',origin:'humanoid',sub:'ugar',wv:1,
+  warrior:{cls:'warrior',origin:'humanoid',sub:'ugar',wv:1,
     stats:{strength:8,agility:5,vitality:8,gift:0,ether:0,will:3,insight:2,sense:3,presence:1},
-    weapon:'sword_1h',armor:'medium',shield:true,craft:'Кузнечное дело',
-    look:'Широкоплечий угар с обожжёнными предплечьями; на поясе — тяжёлый одноручный меч.',
-    bg:'Вернуть имя, которое Горн записал в шлак.',pas:Array(15).fill(0)},
-  knight:{cls:'knight',name:'Ирма',origin:'humanoid',sub:'kostari',wv:2,
+    weapon:'sword_1h',armor:'medium',shield:true,craft:'Кузнечное дело',pas:Array(15).fill(0)},
+  knight:{cls:'knight',origin:'humanoid',sub:'kostari',wv:2,
     stats:{strength:6,agility:3,vitality:8,gift:0,ether:0,will:7,insight:2,sense:2,presence:2},
-    weapon:'mace_1h',armor:'heavy',shield:true,craft:'Кузнечное дело',
-    look:'Высокая костари в тяжёлой броне; на груди — чужая кость предка, вбитая в сталь.',
-    bg:'Не дать ни одному имени уйти в тишину без свидетеля.',pas:Array(15).fill(0)},
-  rogue:{cls:'rogue',name:'Сай',origin:'humanoid',sub:'belmari',wv:-1,
+    weapon:'mace_1h',armor:'heavy',shield:true,craft:'Кузнечное дело',pas:Array(15).fill(0)},
+  rogue:{cls:'rogue',origin:'humanoid',sub:'belmari',wv:-1,
     stats:{strength:3,agility:9,vitality:4,gift:0,ether:0,will:2,insight:3,sense:7,presence:2},
-    weapon:'dagger',armor:'light',shield:false,craft:'Стежка',
-    look:'Молочные глаза бельмари, лёгкий плащ с множеством внутренних карманов, кинжал у бедра.',
-    bg:'Найти того, кто видел больше, чем говорит.',pas:Array(15).fill(0)},
-  master:{cls:'master',name:'Вейл',origin:'humanoid',sub:'zhiltsy',wv:0,
+    weapon:'dagger',armor:'light',shield:false,craft:'Стежка',pas:Array(15).fill(0)},
+  master:{cls:'master',origin:'humanoid',sub:'zhiltsy',wv:0,
     stats:{strength:3,agility:4,vitality:5,gift:0,ether:2,will:3,insight:8,sense:4,presence:1},
-    weapon:'crossbow_light',armor:'light',shield:false,craft:'Механика',
-    look:'Жилец в промасленном кожаном фартуке, с лёгким арбалетом и связкой меченых болтов.',
-    bg:'Собрать механизм, который переживёт своего создателя.',pas:Array(15).fill(0)}
+    weapon:'crossbow_light',armor:'light',shield:false,craft:'Механика',pas:Array(15).fill(0)}
 };
 function heroSnapshot(){
   const d=JSON.parse(JSON.stringify(C));
@@ -8671,25 +8801,24 @@ function resetHero(opts){
 }
 function loadHeroData(d){
   if(!applyHero(d)) return false;
-  C.tab='sheet'; C.step=7; render(); return true;
+  C.tab='sheet'; C.step=8; render(); return true;
 }
 function randomHero(){
   resetHero({});
   C.tab='builder';
   for(let s=1;s<=6;s++){ C.step=s; shuffle(); }
-  const pool=['Торн','Ирма','Сай','Вейл','Морра','Кай','Нэш','Лис','Гарм','Эша'];
-  C.name=pool[Math.floor(Math.random()*pool.length)];
-  C.look=''; C.bg=''; C.tab='sheet'; C.step=7;
+  C.name=''; C.look=''; C.bg=''; C.tab='builder'; C.step=8;
   fixArmor(); fixWeapon(); derive(); fixBr(); fixDeck(); PL(); render(); saveHero();
 }
 window.GGHero={
   snapshot:heroSnapshot,
   load:loadHeroData,
   blank:function(){ resetHero({tab:'builder',step:1}); },
-  preset:function(key){ const p=HERO_PRESETS[key]; if(!p) return false; resetHero(Object.assign({tab:'sheet',step:7},p)); return true; },
+  preset:function(key){ const p=HERO_PRESETS[key]; if(!p) return false; resetHero(Object.assign({tab:'builder',step:8},p)); return true; },
   random:randomHero,
   edit:function(){ C.tab='builder'; C.step=1; render(); },
   setName:function(n){ C.name=n; render(); saveHero(); },
+  setIdentity:function(n,b){ C.name=n||''; C.bg=b||''; render(); saveHero(); },
   summary:function(){ const cc=calc(), p=PL(); return {name:C.name,cls:C.cls,clsName:CLASSES[C.cls].name,origin:C.origin,originName:ORIGINS[C.origin].name,lvl:C.lvl,hp:p.hp,hpMax:cc.hp,ac:cc.ac,wv:C.wv,marks:p.marks}; },
   render:function(){ render(); }
 };
@@ -8983,11 +9112,6 @@ route();
 .acc-msg{min-height:18px;font:12.5px/1.45 var(--font-ui);color:var(--muted);margin:6px 0 10px}
 .acc-msg.err{color:#d07860}
 .acc-msg.ok{color:#8fbf7a}
-.acc-server{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-.acc-server summary{cursor:pointer;color:var(--muted);font:12px var(--font-ui);letter-spacing:.04em;text-transform:uppercase}
-.acc-server-row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.acc-server-row input{flex:1 1 200px;height:36px;background:var(--bg);border:1px solid var(--line);border-radius:7px;color:var(--fg);padding:0 9px;font:13px var(--font-ui)}
-.acc-server-row .btn{min-height:36px;padding:6px 10px;width:auto}
 .acc-hint{color:var(--muted);font:13px/1.55 var(--font-body);margin:6px 0 0}
 
 .acc-top{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin:4px 0 18px}
@@ -9004,12 +9128,15 @@ route();
 .acc-section-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;border-top:1px solid var(--line);padding-top:18px}
 .acc-section-h h3{font:600 13px var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0;flex:1}
 .acc-section-h select{height:36px;background:var(--surface);border:1px solid var(--line);border-radius:7px;color:var(--fg);padding:0 9px;font:13px var(--font-ui);max-width:240px}
+.acc-section-h input[type="search"]{height:36px;background:var(--surface);border:1px solid var(--line);border-radius:7px;color:var(--fg);padding:0 10px;font:13px var(--font-ui);width:min(260px,100%)}
+.acc-section-h input[type="search"]:focus{border-color:var(--accent);outline:none}
 
 .acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
 .acc-char{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:15px 15px 13px;overflow:hidden}
 .acc-char::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--accent));opacity:.85}
 .acc-char-top{display:flex;gap:11px;align-items:center;min-width:0}
-.acc-emblem{width:42px;height:42px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.28);border:1px solid var(--c,var(--accent));color:var(--c,var(--accent));font:600 19px var(--font-display);text-shadow:0 0 14px rgba(0,0,0,.6)}
+.acc-emblem{width:42px;height:42px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.28);border:1px solid var(--c,var(--accent));color:var(--c,var(--accent));font:600 19px var(--font-display);text-shadow:0 0 14px rgba(0,0,0,.6);background-size:cover;background-position:center 22%;background-repeat:no-repeat}
+.acc-emblem.has-art{color:transparent;text-shadow:none;box-shadow:inset 0 0 0 200px rgba(10,8,12,.08),0 0 12px rgba(0,0,0,.35)}
 .acc-char-title{min-width:0}
 .acc-char-title h4{margin:0;font:400 20px/1.2 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acc-char-title p{margin:2px 0 0;color:var(--muted);font:12px var(--font-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -9031,6 +9158,7 @@ route();
 .acc-quick button:hover{border-color:var(--accent);color:var(--accent)}
 
 .acc-sessions{display:grid;gap:9px}
+.acc-session[hidden]{display:none}
 .acc-session{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px}
 .acc-session-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .acc-session-h b{font:400 17px/1.3 var(--font-body);flex:1 1 220px;min-width:0}
@@ -9052,6 +9180,42 @@ route();
 .qs-row{display:flex;gap:7px;flex-wrap:wrap}
 .qs-row .btn{min-height:34px;padding:6px 12px}
 .qs-note{color:var(--muted);font:12.5px/1.5 var(--font-body);margin:8px 0 0}
+.stat-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 14px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(20,17,24,.35)}
+.stat-tools span{color:var(--muted);font:12px var(--font-ui)}
+.stat-tools .btn{min-height:32px;padding:5px 10px;font-size:12px}
+.stat-tools .muted{margin-left:auto}
+.draft-banner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 12px;border:1px solid rgba(212,175,106,.45);background:var(--accent-soft);border-radius:8px;color:var(--fg);font:12.5px/1.45 var(--font-ui)}
+.draft-banner b{color:var(--accent)}
+.draft-banner .btn{min-height:28px;padding:3px 9px;font-size:11px;margin-left:auto}
+.review{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:16px;align-items:start}
+.review-card{border:1px solid var(--line);border-radius:10px;background:linear-gradient(160deg,var(--surface),rgba(20,17,24,.55));padding:16px 18px}
+.rv-name h3{font:400 clamp(24px,3vw,32px)/1.1 var(--font-display);margin:0 0 4px;padding:0;border:0}
+.rv-name p{color:var(--muted);font:12.5px/1.5 var(--font-body);margin:0 0 12px}
+.rv-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.rv-stats div{border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:6px 7px}
+.rv-stats small{display:block;color:var(--muted);font:9px var(--font-ui);letter-spacing:.05em;text-transform:uppercase}
+.rv-stats b{font:600 18px/1.2 var(--font-ui);color:var(--fg)}
+.rv-block{border-top:1px solid var(--line);padding:10px 0 0;margin:10px 0 0}
+.rv-block h4,.rv-block summary{font:600 11px var(--font-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;cursor:pointer}
+.rv-block p{font:13px/1.55 var(--font-body);color:var(--fg);margin:0 0 5px}
+.rv-statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px}
+.rv-statgrid span{font:12px var(--font-ui);color:var(--muted)}
+.rv-statgrid b{color:var(--fg);font-weight:600}
+.rv-statgrid small{color:var(--muted)}
+.rv-list{max-height:220px;overflow:auto;padding-right:4px}
+.review-side{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 15px;position:sticky;top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 12px)}
+.review-side h3{font:600 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 9px}
+.rv-issue{border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:0 0 9px}
+.rv-issue.err{border-color:rgba(208,120,96,.5);background:rgba(208,120,96,.07)}
+.rv-issue.warn{border-color:rgba(212,175,106,.4);background:rgba(212,175,106,.06)}
+.rv-issue.ok{border-color:rgba(143,191,122,.4);background:rgba(143,191,122,.06)}
+.rv-issue b{display:block;font:600 12px var(--font-ui);margin-bottom:4px}
+.rv-issue.err b{color:#d07860}.rv-issue.warn b{color:var(--accent)}.rv-issue.ok b{color:#8fbf7a}
+.rv-issue p{font:12.5px/1.45 var(--font-body);color:var(--muted);margin:0 0 6px}
+.rv-issue .btn{min-height:26px;padding:2px 7px;font-size:11px;margin-left:6px}
+.rv-actions{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.rv-actions .btn{width:100%}
+@media(max-width:800px){.review{grid-template-columns:1fr}.review-side{position:static}.rv-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.bld-sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .acc-modal{position:fixed;inset:0;z-index:220;background:rgba(6,5,8,.76);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
@@ -9066,6 +9230,7 @@ route();
 .acc-box input:focus,.acc-box textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 2px rgba(212,175,106,.14)}
 .acc-modal-foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 .acc-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:9px;margin:12px 0}
+.acc-preset-blank{grid-column:1/-1;min-height:48px;font:600 15px var(--font-ui);padding:10px 16px}
 .acc-preset{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 13px;cursor:pointer;color:var(--fg)}
 .acc-preset:hover{border-color:var(--accent);box-shadow:0 0 0 1px rgba(212,175,106,.2)}
 .acc-preset b{display:block;font:400 18px var(--font-body);color:var(--c,var(--accent))}
@@ -9074,8 +9239,8 @@ route();
 .acc-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:300;background:var(--surface);border:1px solid var(--accent);color:var(--fg);border-radius:9px;padding:10px 16px;font:13px var(--font-ui);box-shadow:0 12px 32px rgba(0,0,0,.5);max-width:min(92vw,560px)}
 .acc-toast.err{border-color:#d07860;color:#f0c0b0}
 body.acc-open{overflow:hidden}
+@media(max-width:1080px){.acc-hero{grid-template-columns:1fr}}
 @media(max-width:820px){
-  .acc-hero{grid-template-columns:1fr}
   .acc-stats{grid-template-columns:1fr 1fr}
   .acc-bar{top:calc(var(--header-h) + env(safe-area-inset-top,0px));padding:9px 10px}
   .acc-bar-sub{flex-basis:100%;order:3}
@@ -9093,14 +9258,14 @@ body.acc-open{overflow:hidden}
 <script>
 (function(){
   'use strict';
-  var TK='gg-token', APIKEY='gg-api', CURKEY='gg-cur';
+  var TK='gg-token', CURKEY='gg-cur';
   var root=document.getElementById('acc-root');
   var barEl=document.getElementById('acc-bar');
   var modal=document.getElementById('acc-modal');
   var modalBody=document.getElementById('acc-modal-body');
   if(!root) return;
 
-  var me=null, chars=[], sessions=[], filter='all', authTab='login', busy=false, loading=false;
+  var me=null, chars=[], sessions=[], filter='all', q='', authTab='login', busy=false, loading=!!localStorage.getItem('gg-token');
   var refreshSeq=0, bootSeq=0;
   var cur=readCur();
   var saveState=(cur&&cur.charId)?'saved':'idle';
@@ -9108,11 +9273,12 @@ body.acc-open{overflow:hidden}
 
   var CLS_COLOR={warrior:'var(--voin)',knight:'var(--ryc)',rogue:'var(--razb)',master:'var(--mast)'};
   var CLS_LETTER={warrior:'В',knight:'Р',rogue:'Р',master:'М'};
+  var CLS_ART={warrior:'images/cls_warrior.jpg',knight:'images/cls_knight.jpg',rogue:'images/cls_rogue.jpg',master:'images/cls_master.jpg'};
   var PRESETS=[
-    {key:'warrior',name:'Воин',role:'Стойки и тяжёлое оружие',desc:'Торн — надёжный боец передней линии. Натиск, Гарда, Хватка.',color:'var(--voin)'},
-    {key:'knight',name:'Рыцарь',role:'Бремя и защита',desc:'Ирма — принимает удары на себя и возвращает их Карой.',color:'var(--ryc)'},
-    {key:'rogue',name:'Разбойник',role:'Метки и точность',desc:'Сай — охотник, который бьёт по Меткам и уходит из-под удара.',color:'var(--razb)'},
-    {key:'master',name:'Мастер',role:'Заготовки и расчёт',desc:'Вейл — тактик с двумя слотами Заготовок и арбалетом.',color:'var(--mast)'}
+    {key:'warrior',name:'Воин',role:'Стойки и тяжёлое оружие',desc:'Надёжный боец передней линии. Натиск, Гарда, Хватка.',color:'var(--voin)'},
+    {key:'knight',name:'Рыцарь',role:'Бремя и защита',desc:'Принимает удары на себя и возвращает их Карой.',color:'var(--ryc)'},
+    {key:'rogue',name:'Разбойник',role:'Метки и точность',desc:'Охотник, который бьёт по Меткам и уходит из-под удара.',color:'var(--razb)'},
+    {key:'master',name:'Мастер',role:'Заготовки и расчёт',desc:'Тактик с двумя слотами Заготовок и арбалетом.',color:'var(--mast)'}
   ];
 
   function $(s,r){ return (r||document).querySelector(s); }
@@ -9125,8 +9291,7 @@ body.acc-open{overflow:hidden}
     try{ if(v) localStorage.setItem(CURKEY,JSON.stringify(v)); else localStorage.removeItem(CURKEY); }catch(e){}
   }
   function token(){ return localStorage.getItem(TK)||''; }
-  function apiBase(){ return (localStorage.getItem(APIKEY)||window.GG_API||location.origin||'').replace(/\/$/,''); }
-  function isStatic(){ return /(^|\.)github\.io$/.test(location.hostname)||location.protocol==='file:'; }
+  function apiBase(){ return (window.GG_API||location.origin||'').replace(/\/$/,''); }
   function fmtDate(ts){ if(!ts) return ''; try{ return new Date(ts*1000).toLocaleString('ru-RU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
   function fmtDay(ts){ if(!ts) return ''; try{ return new Date(ts*1000).toLocaleDateString('ru-RU',{day:'2-digit',month:'long',year:'numeric'}); }catch(e){ return ''; } }
 
@@ -9136,7 +9301,7 @@ body.acc-open{overflow:hidden}
     if(opt.body&&!headers['Content-Type']) headers['Content-Type']='application/json';
     var t=token(); if(t) headers.Authorization='Bearer '+t;
     var r;
-    try{ r=await fetch(apiBase()+path,{method:opt.method||'GET',headers:headers,body:opt.body}); }
+    try{ r=await fetch(apiBase()+path,{method:opt.method||'GET',headers:headers,body:opt.body,keepalive:!!opt.keepalive}); }
     catch(e){ var ne=new Error('Сервер недоступен. Проверьте адрес и соединение.'); ne.network=true; throw ne; }
     var j={}; try{ j=await r.json(); }catch(e){}
     if(!r.ok){
@@ -9218,7 +9383,6 @@ body.acc-open{overflow:hidden}
   }
 
   function renderAuth(){
-    var staticNote=isStatic()?'<p class="acc-hint" style="color:var(--accent)">Это статическая копия сайта. Аккаунты работают на сервере — укажите его адрес ниже.</p>':'';
     root.innerHTML=
       '<div class="acc-hero">'+
         '<div class="acc-hero-intro">'+
@@ -9245,26 +9409,29 @@ body.acc-open{overflow:hidden}
             '<p class="acc-msg" id="acc-msg"></p>'+
             '<button type="submit" class="btn pri" id="acc-submit"'+((busy||loading)?' disabled':'')+'>'+(authTab==='reg'?'Создать аккаунт':'Войти')+'</button>'+
           '</form>'+
-          staticNote+
-          '<details class="acc-server"'+(isStatic()?' open':'')+'>'+
-            '<summary>Сервер</summary>'+
-            '<div class="acc-server-row"><input id="acc-api" placeholder="https://godgrave.example" value="'+esc(localStorage.getItem(APIKEY)||'')+'"><button type="button" class="btn" data-a="saveapi">Сохранить</button><button type="button" class="btn" data-a="checkapi">Проверить</button></div>'+
-            '<p class="acc-hint">По умолчанию — адрес, с которого открыт сайт. Меняйте, только если сайт статический, а сервер отдельный.</p>'+
-          '</details>'+
         '</div>'+
       '</div>';
   }
 
   function charSessions(cid){
+    cid=+cid;
     return sessions.filter(function(s){ return s.character_id===cid; });
+  }
+
+  function sessionMatches(s){
+    if(filter!=='all'&&String(s.character_id)!==String(filter)) return false;
+    var needle=q.trim().toLowerCase();
+    if(needle){ var hay=(s.title+' '+(s.note||'')+' '+(s.character_name||'')).toLowerCase(); if(hay.indexOf(needle)<0) return false; }
+    return true;
   }
 
   function renderCabinet(){
     var last=sessions.length?sessions[0].created:0;
+    var shown=sessions.filter(sessionMatches);
     var h=''+
       '<div class="acc-top">'+
         '<div><p class="acc-eyebrow" style="color:var(--accent);font:600 12px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;margin:0 0 4px">Аккаунт</p><h2>@'+esc(me?me.login:'')+'</h2><p>Герои и снимки сессий хранятся на сервере. Пароль можно сменить в любой момент.</p></div>'+
-        '<div class="acc-top-actions"><button type="button" class="btn pri" data-a="new">Создать героя</button><button type="button" class="btn" data-a="password">Сменить пароль</button><button type="button" class="btn" data-a="logout">Выйти</button></div>'+
+        '<div class="acc-top-actions">'+(chars.length?'<button type="button" class="btn pri" data-play="'+chars[0].id+'">Продолжить игру</button>':'')+'<button type="button" class="btn" data-a="table">Стол</button><button type="button" class="btn'+(chars.length?'':' pri')+'" data-a="new">Создать героя</button><button type="button" class="btn" data-a="password">Сменить пароль</button><button type="button" class="btn" data-a="logout">Выйти</button></div>'+
       '</div>'+
       '<div class="acc-stats">'+
         '<div><small>Героев</small><b>'+chars.length+'</b><span>из 30</span></div>'+
@@ -9277,9 +9444,9 @@ body.acc-open{overflow:hidden}
       '</section>'+
       '<section class="acc-section">'+
         '<div class="acc-section-h"><h3>Сессии и заметки</h3>'+
-          (sessions.length?'<select id="acc-filter" aria-label="Фильтр по герою"><option value="all">Все герои</option>'+chars.map(function(c){ return '<option value="'+c.id+'"'+(String(filter)===String(c.id)?' selected':'')+'>'+esc(c.name)+'</option>'; }).join('')+'</select>':'')+
+          (sessions.length?'<input id="acc-search" type="search" placeholder="Поиск по заметкам" value="'+esc(q)+'" aria-label="Поиск по сессиям и заметкам"><select id="acc-filter" aria-label="Фильтр по герою"><option value="all">Все герои</option>'+chars.map(function(c){ return '<option value="'+c.id+'"'+(String(filter)===String(c.id)?' selected':'')+'>'+esc(c.name)+'</option>'; }).join('')+'</select>':'')+
         '</div>'+
-        (sessions.length?('<div class="acc-sessions">'+sessions.filter(function(s){ return filter==='all'||String(s.character_id)===String(filter); }).map(sessionRow).join('')+'</div>'):'<div class="acc-empty"><h4>Снимков пока нет</h4><p>Откройте героя, нажмите «+ Сессия» после игры — сохранится состояние и ваша заметка о том, что произошло.</p></div>')+
+        (sessions.length?(shown.length?('<div class="acc-sessions">'+shown.map(sessionRow).join('')+'</div><p class="acc-hint" id="acc-noresult" hidden>Ничего не найдено.</p>'):'<div class="acc-empty"><h4>Ничего не найдено</h4><p>Попробуйте другой запрос или сбросьте фильтр по герою.</p></div>'):'<div class="acc-empty"><h4>Снимков пока нет</h4><p>Откройте героя, нажмите «+ Сессия» после игры — сохранится состояние и ваша заметка о том, что произошло.</p></div>')+
       '</section>'+
       '<p class="acc-hint" style="border-top:1px solid var(--line);padding-top:14px">Сессия — это снимок героя на конец игрового вечера. Снимок можно открыть и посмотреть, но состояние героя на сервере изменится только после кнопки «Сделать текущим».</p>';
     root.innerHTML=h;
@@ -9293,10 +9460,11 @@ body.acc-open{overflow:hidden}
   function charCard(c){
     var color=CLS_COLOR[c.cls]||'var(--accent)';
     var letter=CLS_LETTER[c.cls]||'Г';
+    var art=CLS_ART[c.cls];
     var ss=charSessions(c.id), lastS=ss[0];
     var lastText=lastS?('Последняя: '+esc(lastS.title)+' · '+esc(fmtDate(lastS.created))+(lastS.note?' — '+esc(lastS.note.slice(0,90)):'')):'Сессий пока нет';
     return '<article class="acc-char" style="--c:'+color+'">'+
-      '<div class="acc-char-top"><span class="acc-emblem">'+letter+'</span><div class="acc-char-title"><h4>'+esc(c.name)+'</h4><p>'+esc(c.originName||'')+' · '+esc(c.clsName||'')+' · Возвышение '+c.lvl+'</p></div></div>'+
+      '<div class="acc-char-top"><span class="acc-emblem'+(art?' has-art':'')+'"'+(art?' style="background-image:url('+art+')"':'')+'>'+letter+'</span><div class="acc-char-title"><h4>'+esc(c.name)+'</h4><p>'+esc(c.originName||'')+' · '+esc(c.clsName||'')+' · Возвышение '+c.lvl+'</p></div></div>'+
       '<div class="acc-char-stats">'+
         '<span><small>HP</small><b>'+(c.hp==null?'—':c.hp)+'</b></span>'+
         '<span><small>Мировоззрение</small><b>'+(c.wv>0?'+':'')+c.wv+'</b></span>'+
@@ -9314,7 +9482,8 @@ body.acc-open{overflow:hidden}
 
   function sessionRow(s){
     var note=s.note?esc(s.note):'Без заметки';
-    return '<div class="acc-session">'+
+    var search=esc((s.title+' '+(s.note||'')+' '+(s.character_name||'')).toLowerCase());
+    return '<div class="acc-session" data-search="'+search+'">'+
       '<div class="acc-session-h"><b>'+esc(s.title)+'</b><span class="acc-pill">'+esc(s.character_name||'')+'</span><time>'+esc(fmtDate(s.created))+'</time></div>'+
       '<p class="acc-note'+(s.note?'':' empty')+'">'+note+'</p>'+
       '<div class="acc-session-actions"><button type="button" class="btn" data-sview="'+s.id+'">Открыть снимок</button><button type="button" class="btn" data-snote="'+s.id+'">Заметка</button><button type="button" class="btn" data-sdel="'+s.id+'">Удалить</button></div>'+
@@ -9354,19 +9523,47 @@ body.acc-open{overflow:hidden}
     });
   }
 
+  function identityModal(label,onDone){
+    var intro=label
+      ? '<p class="acc-hint">Пресет «'+esc(label)+'» задаёт механику героя 1-го Возвышения. Имя и предысторию придумайте сами — их можно изменить позже.</p>'
+      : '<p class="acc-hint">Готовый герой 1-го Возвышения задаёт механику. Имя и предысторию придумайте сами — их можно изменить позже.</p>';
+    var body=intro+
+      '<label>Имя героя<input id="id-name" maxlength="60" placeholder="Как его зовут?" autocomplete="off"></label>'+
+      '<label>Предыстория и мотивация<textarea id="id-bg" rows="6" maxlength="2000" placeholder="Откуда он, что движет им, какой осколок памяти он несёт…"></textarea></label>'+
+      '<p class="acc-msg" id="id-msg"></p>';
+    showModal('Кто ваш герой?',body,'<div class="acc-modal-foot"><button type="button" class="btn" data-m="close">Отмена</button><button type="button" class="btn pri" data-m="ok">Создать героя</button></div>',function(box){
+      var name=box.querySelector('#id-name'), bg=box.querySelector('#id-bg'), msg=box.querySelector('#id-msg');
+      box.querySelector('[data-m="close"]').onclick=closeModal;
+      box.querySelector('[data-m="ok"]').onclick=function(){
+        var n=name.value.trim(), b=bg.value.trim();
+        if(!n){ msg.textContent='Введите имя героя'; msg.className='acc-msg err'; name.focus(); return; }
+        if(!b){ msg.textContent='Введите предысторию — хотя бы одно предложение'; msg.className='acc-msg err'; bg.focus(); return; }
+        closeModal(); onDone(n,b);
+      };
+      setTimeout(function(){ try{ name.focus(); }catch(e){} },60);
+    });
+  }
+
   function startPreset(key){
     (async function(){
       if(cur&&cur.charId&&!cur.snapshot){ await flushSave(); }
+      if(saveState==='error'){ toast('Не удалось сохранить текущего героя. Проверьте соединение.',true); return; }
+      if(window.GGHero && GGHero.summary().lvl>1 && !confirm('Текущий герой будет заменён героем 1-го Возвышения (пресет). Продолжить?')) return;
       closeModal();
-      writeCur(null); saveState='new';
-      if(window.GGHero){ GGHero.preset(key); } else { toast('Конструктор не загрузился',true); return; }
-      if(location.hash!=='#konstruktor') location.hash='#konstruktor';
-      renderBar();
+      var preset=PRESETS.filter(function(p){ return p.key===key; })[0];
+      identityModal(preset?preset.name:'',function(name,bg){
+        writeCur(null); saveState='new';
+        if(window.GGHero){ GGHero.preset(key); GGHero.setIdentity(name,bg); } else { toast('Конструктор не загрузился',true); return; }
+        if(location.hash!=='#konstruktor') location.hash='#konstruktor';
+        renderBar();
+      });
     })();
   }
   function startBlank(){
     (async function(){
       if(cur&&cur.charId&&!cur.snapshot){ await flushSave(); }
+      if(saveState==='error'){ toast('Не удалось сохранить текущего героя. Проверьте соединение.',true); return; }
+      if(window.GGHero && GGHero.summary().lvl>1 && !confirm('Начать нового героя с 1-го Возвышения? Текущий герой будет заменён.')) return;
       closeModal(); writeCur(null); saveState='new';
       if(window.GGHero){ GGHero.blank(); } else { toast('Конструктор не загрузился',true); return; }
       if(location.hash!=='#konstruktor') location.hash='#konstruktor';
@@ -9376,17 +9573,23 @@ body.acc-open{overflow:hidden}
   function startRandom(){
     (async function(){
       if(cur&&cur.charId&&!cur.snapshot){ await flushSave(); }
-      closeModal(); writeCur(null); saveState='new';
-      if(window.GGHero){ GGHero.random(); } else { toast('Конструктор не загрузился',true); return; }
-      if(location.hash!=='#konstruktor') location.hash='#konstruktor';
-      renderBar();
+      if(saveState==='error'){ toast('Не удалось сохранить текущего героя. Проверьте соединение.',true); return; }
+      if(window.GGHero && GGHero.summary().lvl>1 && !confirm('Текущий герой будет заменён случайным героем 1-го Возвышения. Продолжить?')) return;
+      closeModal();
+      identityModal('',function(name,bg){
+        writeCur(null); saveState='new';
+        if(window.GGHero){ GGHero.random(); GGHero.setIdentity(name,bg); } else { toast('Конструктор не загрузился',true); return; }
+        if(location.hash!=='#konstruktor') location.hash='#konstruktor';
+        renderBar();
+      });
     })();
   }
 
   function openCreate(){
-    var body='<p class="acc-hint">Пресет — это готовый герой 1-го Возвышения по правилам. Его можно сразу сохранить в аккаунт или открыть в конструкторе и поправить.</p><div class="acc-presets">'+
+    var body='<p class="acc-hint">Пресет — это готовая механика героя 1-го Возвышения. Имя и предысторию вы вводите сами; их можно изменить позже.</p><div class="acc-presets">'+
+      '<button type="button" class="btn pri acc-preset-blank" data-m="blank">С нуля</button>'+
       PRESETS.map(function(p){ return '<button type="button" class="acc-preset" data-preset="'+p.key+'" style="--c:'+p.color+'"><b>'+esc(p.name)+'</b><span>'+esc(p.role)+'</span><small>'+esc(p.desc)+'</small></button>'; }).join('')+'</div>';
-    showModal('Создать героя',body,'<div class="acc-modal-foot"><button type="button" class="btn" data-m="blank">С нуля</button><button type="button" class="btn" data-m="random">Случайный герой</button><button type="button" class="btn" data-m="close">Отмена</button></div>',function(box){
+    showModal('Создать героя',body,'<div class="acc-modal-foot"><button type="button" class="btn" data-m="random">Случайный герой</button><button type="button" class="btn" data-m="close">Отмена</button></div>',function(box){
       $$('[data-preset]',box).forEach(function(b){ b.onclick=function(){ startPreset(b.dataset.preset); }; });
       box.querySelector('[data-m="blank"]').onclick=startBlank;
       box.querySelector('[data-m="random"]').onclick=startRandom;
@@ -9420,13 +9623,13 @@ body.acc-open{overflow:hidden}
     saveTimer=setTimeout(function(){ flushSave(); },1200);
   }
 
-  async function flushSave(){
+  async function flushSave(keepalive){
     if(!token()||!cur||!cur.charId||cur.snapshot) return;
     if(!window.GGHero) return;
     saveState='saving'; renderBar();
     var snap=GGHero.snapshot();
     try{
-      await api('/api/characters',{method:'POST',body:JSON.stringify({id:cur.charId,name:(snap.name||cur.name||'Безымянный'),data:snap})});
+      await api('/api/characters',{method:'POST',keepalive:!!keepalive,body:JSON.stringify({id:cur.charId,name:(snap.name||cur.name||'Безымянный'),data:snap})});
       saveState='saved'; if(snap.name){ cur.name=snap.name; writeCur(cur); }
       renderBar();
     }catch(e){
@@ -9438,11 +9641,15 @@ body.acc-open{overflow:hidden}
 
   async function openCharacter(id,mode){
     try{
-      if(cur&&cur.charId&&String(cur.charId)!==String(id)&&!cur.snapshot){ await flushSave(); }
+      if(cur&&cur.charId&&String(cur.charId)!==String(id)&&!cur.snapshot){
+        await flushSave();
+        if(saveState==='error'){ toast('Не удалось сохранить текущего героя. Проверьте соединение.',true); return; }
+      }
       var j=await api('/api/characters/'+id);
       if(!window.GGHero) throw new Error('Конструктор не загрузился');
+      var prev=cur;
       writeCur({charId:id,name:j.name}); saveState='saved';
-      if(!GGHero.load(j.data)) throw new Error('Не удалось открыть героя: данные повреждены');
+      if(!GGHero.load(j.data)){ writeCur(prev); saveState=prev?'saved':'idle'; throw new Error('Не удалось открыть героя: данные повреждены'); }
       if(mode==='builder') GGHero.edit();
       if(location.hash!=='#konstruktor') location.hash='#konstruktor';
       renderBar();
@@ -9450,6 +9657,7 @@ body.acc-open{overflow:hidden}
   }
 
   function sessionModal(charId,charName,data){
+    charId=+charId;
     var n=charSessions(charId).length+1;
     var lvl=data&&data.lvl?data.lvl:1;
     var hp=data&&data.play&&data.play.hp!=null?data.play.hp:'—';
@@ -9491,8 +9699,9 @@ body.acc-open{overflow:hidden}
       var s=await api('/api/sessions/'+id);
       confirmModal('Открыть снимок?','Текущий герой в конструкторе будет заменён этим снимком. На сервере состояние героя не изменится, пока вы не нажмёте «Сделать текущим».',async function(){
         if(!window.GGHero) throw new Error('Конструктор не загрузился');
+        var prev=cur;
         writeCur({charId:s.character_id,name:s.character_name,snapshot:{id:s.id,title:s.title}}); saveState='saved';
-        if(!GGHero.load(s.data)) throw new Error('Снимок повреждён');
+        if(!GGHero.load(s.data)){ writeCur(prev); saveState=prev?'saved':'idle'; renderBar(); throw new Error('Снимок повреждён'); }
         if(location.hash!=='#konstruktor') location.hash='#konstruktor';
         renderBar(); toast('Снимок открыт для просмотра');
       },'Открыть');
@@ -9514,8 +9723,9 @@ body.acc-open{overflow:hidden}
     if(!cur||!cur.charId) return;
     try{
       var j=await api('/api/characters/'+cur.charId);
+      var prev=cur;
       writeCur({charId:j.id,name:j.name}); saveState='saved';
-      if(window.GGHero) GGHero.load(j.data);
+      if(window.GGHero && !GGHero.load(j.data)){ writeCur(prev); saveState='saved'; renderBar(); throw new Error('Не удалось открыть сохранённого героя'); }
       renderBar();
       toast('Вернулись к сохранённому герою');
     }catch(e){ toast(e.message,true); }
@@ -9551,7 +9761,7 @@ body.acc-open{overflow:hidden}
     var c=chars.filter(function(x){ return x.id===id; })[0];
     confirmModal('Удалить героя?','«'+((c&&c.name)||'Герой')+'» и все его сессии будут удалены. Это действие нельзя отменить.',async function(){
       await api('/api/characters/'+id,{method:'DELETE'});
-      if(cur&&cur.charId===id){ writeCur(null); saveState='idle'; renderBar(); }
+      if(cur&&String(cur.charId)===String(id)){ writeCur(null); saveState='idle'; renderBar(); }
       reload(); toast('Герой удалён');
     },'Удалить');
   }
@@ -9561,8 +9771,15 @@ body.acc-open{overflow:hidden}
       var j=await api('/api/characters/'+id);
       var name=await askName('Переименовать героя',j.name);
       if(name==null) return;
-      if(cur&&cur.charId===id&&window.GGHero){ GGHero.setName(name); await flushSave(); }
+      if(cur&&String(cur.charId)===String(id)&&window.GGHero){
+        GGHero.setName(name); await flushSave();
+        if(saveState==='error'){ toast('Не удалось сохранить имя. Проверьте соединение.',true); return; }
+      }
       else{ j.data.name=name; await api('/api/characters',{method:'POST',body:JSON.stringify({id:id,name:name,data:j.data})}); }
+      var item=chars.filter(function(c){ return String(c.id)===String(id); })[0];
+      if(item) item.name=name;
+      if(cur&&String(cur.charId)===String(id)) cur.name=name;
+      renderCabinet(); renderBar();
       reload(); toast('Имя сохранено');
     }catch(e){ toast(e.message,true); }
   }
@@ -9588,31 +9805,22 @@ body.acc-open{overflow:hidden}
     authTab='login'; logoutLocal(); render(); toast('Вы вышли из аккаунта');
   }
 
-  async function checkApi(){
-    try{
-      var inp=$('#acc-api');
-      var base=(inp&&inp.value.trim())||apiBase();
-      base=base.replace(/\/$/,'');
-      var r=await fetch(base+'/api/health',{cache:'no-store'});
-      var j=await r.json();
-      if(r.ok&&j.ok) toast('Сервер отвечает, версия '+(j.version||'?')); else toast('Сервер ответил ошибкой '+r.status,true);
-    }catch(e){ toast('Сервер недоступен по адресу '+apiBase(),true); }
-  }
-
   async function onAuthSubmit(e){
     e.preventDefault();
     var login=$('#acc-login').value.trim(), pass=$('#acc-pass').value;
+    var isReg=authTab==='reg';
     var msg=$('#acc-msg'); msg.textContent=''; msg.className='acc-msg';
     if(!login||!pass){ msg.textContent='Введите логин и пароль'; msg.className='acc-msg err'; return; }
-    if(authTab==='reg'){ var p2=$('#acc-pass2').value; if(pass!==p2){ msg.textContent='Пароли не совпадают'; msg.className='acc-msg err'; return; } }
+    if(isReg){ var p2=$('#acc-pass2').value; if(pass!==p2){ msg.textContent='Пароли не совпадают'; msg.className='acc-msg err'; return; } }
     busy=true; $('#acc-submit').disabled=true; $('#acc-submit').textContent='Подождите…';
     try{
-      var j=await api('/api/'+(authTab==='reg'?'register':'login'),{method:'POST',body:JSON.stringify({login:login,password:pass})});
+      var j=await api('/api/'+(isReg?'register':'login'),{method:'POST',body:JSON.stringify({login:login,password:pass})});
       localStorage.setItem(TK,j.token); busy=false;
+      me=null; chars=[]; sessions=[];
       await boot();
-      if(cur&&cur.charId&&chars.length&&!chars.some(function(c){ return String(c.id)===String(cur.charId); })){ writeCur(null); saveState='idle'; renderBar(); }
-      toast(authTab==='reg'?'Аккаунт создан':'Вход выполнен');
-    }catch(err){ busy=false; if($('#acc-submit')){ $('#acc-submit').disabled=false; $('#acc-submit').textContent=(authTab==='reg'?'Создать аккаунт':'Войти'); } msg.textContent=err.message; msg.className='acc-msg err'; }
+      if(me&&cur&&cur.charId&&!chars.some(function(c){ return String(c.id)===String(cur.charId); })){ writeCur(null); saveState='idle'; renderBar(); }
+      toast(isReg?'Аккаунт создан':'Вход выполнен');
+    }catch(err){ busy=false; if($('#acc-submit')){ $('#acc-submit').disabled=false; $('#acc-submit').textContent=(isReg?'Создать аккаунт':'Войти'); } msg.textContent=err.message; msg.className='acc-msg err'; }
   }
 
   function onRootClick(e){
@@ -9625,9 +9833,8 @@ body.acc-open{overflow:hidden}
       if(a==='logout') logout();
       else if(a==='new') openCreate();
       else if(a==='local'){ location.hash='#konstruktor'; }
+      else if(a==='table'){ location.hash='#stol'; }
       else if(a==='password') passwordModal();
-      else if(a==='saveapi'){ var v=$('#acc-api').value.trim(); if(v) localStorage.setItem(APIKEY,v); else localStorage.removeItem(APIKEY); toast('Адрес сервера сохранён'); }
-      else if(a==='checkapi') checkApi();
       return;
     }
     if(t.dataset.play) openCharacter(t.dataset.play,'sheet');
@@ -9643,6 +9850,15 @@ body.acc-open{overflow:hidden}
   root.addEventListener('click',onRootClick);
   root.addEventListener('submit',function(e){ if(e.target&&e.target.id==='acc-auth-form') onAuthSubmit(e); });
   root.addEventListener('change',function(e){ if(e.target&&e.target.id==='acc-filter'){ filter=e.target.value; renderCabinet(); } });
+  root.addEventListener('input',function(e){
+    if(e.target&&e.target.id==='acc-search'){
+      q=e.target.value;
+      var needle=q.trim().toLowerCase();
+      var vis=0;
+      $$('.acc-session',root).forEach(function(el){ var hay=el.getAttribute('data-search')||''; var hide=!!needle&&hay.indexOf(needle)<0; el.hidden=hide; if(!hide) vis++; });
+      var empty=document.getElementById('acc-noresult'); if(empty) empty.hidden=!(needle&&vis===0);
+    }
+  });
 
   if(barEl) barEl.addEventListener('click',function(e){
     var b=e.target.closest('[data-bar]'); if(!b) return;
@@ -9664,6 +9880,16 @@ body.acc-open{overflow:hidden}
     renderBar();
   });
 
+  window.addEventListener('beforeunload',function(e){
+    if((saveState==='dirty'||saveState==='saving')&&cur&&cur.charId&&!cur.snapshot){ e.preventDefault(); e.returnValue=''; }
+  });
+  window.addEventListener('pagehide',function(){
+    if(saveState==='dirty'&&cur&&cur.charId&&!cur.snapshot) flushSave(true);
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden&&saveState==='dirty'&&cur&&cur.charId&&!cur.snapshot) flushSave(true);
+  });
+
   function onShow(){
     if(!root) return;
     if(!token()){ render(); return; }
@@ -9676,6 +9902,17 @@ body.acc-open{overflow:hidden}
     onHeroChange:queueSave,
     refresh:function(){ if(token()) reload(); },
     setCurrent:writeCur,
+    startPreset:startPreset,
+    startRandom:startRandom,
+    startBlank:startBlank,
+    saveNew:saveNew,
+    showToast:toast,
+    api:api,
+    saveCharacter:function(charId,data){ return api('/api/characters',{method:'POST',body:JSON.stringify({id:charId,name:(data&&data.name)||'Герой',data:data})}); },
+    loadCharacter:function(id){ return api('/api/characters/'+id); },
+    showModal:showModal,
+    closeModal:closeModal,
+    state:function(){ return {me:me,chars:chars,sessions:sessions,cur:cur,saveState:saveState,authTab:authTab}; },
     isLogged:function(){ return !!token(); }
   };
 
@@ -9683,6 +9920,588 @@ body.acc-open{overflow:hidden}
   render();
   if(token()) setTimeout(boot,60);
   setTimeout(renderBar,300);
+})();
+</script>
+
+
+<style>
+/* ---------- боевой стол ---------- */
+.table-wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+.tbl-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin:4px 0 16px}
+.tbl-top h2{font:400 clamp(26px,4vw,38px)/1.1 var(--font-display);margin:0;padding:0;border:0}
+.tbl-top p{margin:4px 0 0;color:var(--muted);font:13px var(--font-body)}
+.tbl-actions{display:flex;gap:7px;flex-wrap:wrap}
+.tbl-actions .btn{min-height:36px;padding:7px 11px;font-size:13px}
+.tbl-roombar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;margin:0 0 12px}
+.tbl-roombar b{font:600 13px var(--font-ui);color:var(--accent)}
+.tbl-roombar span{color:var(--muted);font:12px var(--font-ui)}
+.tbl-roombar .tbl-code b{color:var(--fg);letter-spacing:.12em}
+.tbl-roombar input{height:34px;width:150px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--fg);padding:0 9px;font:13px var(--font-ui);text-transform:uppercase}
+.tbl-roombar .btn{min-height:34px;padding:6px 10px;font-size:12px}
+.tbl-members{flex:1 1 240px;min-width:140px}
+.gtp{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 13px;margin:0 0 16px}
+#gen-table-panel{scroll-margin-top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 12px)}
+.gtp.empty{color:var(--muted);font:12px var(--font-ui)}
+.gtp-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.gtp-head b{font:600 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.gtp-head span{color:var(--muted);font:12px var(--font-ui);flex:1 1 220px}
+.gtp-list{display:flex;gap:6px;flex-wrap:wrap}
+.gtp-chip{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:4px 8px;font:11px var(--font-ui);color:var(--fg)}
+.gtp-chip small{color:var(--muted);margin-left:4px}
+.gtp-chip.cur{border-color:var(--accent);color:var(--accent)}
+.tbl-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.tbl-stats>div{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 12px}
+.tbl-stats small{display:block;color:var(--muted);font:10px var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
+.tbl-stats b{display:block;font:400 22px/1.2 var(--font-display);color:var(--accent);margin-top:2px}
+.tbl-stats span{color:var(--muted);font:11px var(--font-ui)}
+.tbl-order{display:flex;gap:6px;overflow:auto;padding:2px 0 8px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+.tbl-order button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;padding:7px 10px;font:12px var(--font-ui);cursor:pointer;white-space:nowrap}
+.tbl-order button b{display:block;font-size:12px}
+.tbl-order button small{color:var(--muted);font-size:10px}
+.tbl-order button[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.tbl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;margin:0 0 16px}
+.tbl-card{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:12px 13px;--c:var(--accent)}
+.tbl-card.hero{--c:var(--accent)}
+.tbl-card.enemy{--c:#d07860}
+.tbl-card.cur{outline:2px solid var(--accent);outline-offset:1px}
+.tbl-card.dead{opacity:.55;filter:grayscale(.6)}
+.tbl-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:7px}
+.tbl-head b{font:400 18px/1.25 var(--font-body);display:block}
+.tbl-head small{display:block;color:var(--muted);font:11px var(--font-ui);margin-top:2px}
+.tbl-cur{font:600 10px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(212,175,106,.4);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.tbl-hp{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:4px 0}
+.tbl-hp small{color:var(--muted);font:10px var(--font-ui);letter-spacing:.06em;text-transform:uppercase}
+.tbl-hp input{width:62px;height:32px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--fg);font:700 15px var(--font-ui);text-align:center}
+.tbl-hp>span{color:var(--muted);font:12px var(--font-ui)}
+.tbl-dmg{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap}
+.tbl-dmg button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:5px;padding:2px 5px;font:10px var(--font-ui);cursor:pointer}
+.tbl-dmg button:hover{border-color:#d07860;color:#d07860}
+.tbl-res{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 7px;color:var(--muted);font:11px var(--font-ui);align-items:center}
+.tbl-res b{color:var(--fg);font-weight:600}
+.tbl-res button{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:4px;width:20px;height:20px;line-height:1;font:11px var(--font-ui);cursor:pointer;padding:0}
+.tbl-status{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:7px 0}
+.tbl-chip{display:inline-flex;align-items:center;gap:3px;border:1px solid rgba(208,120,96,.45);background:rgba(208,120,96,.12);border-radius:999px;padding:2px 6px;font:11px var(--font-ui);color:#e6b6a8}
+.tbl-chip b{font-weight:600}
+.tbl-chip small{color:var(--muted)}
+.tbl-chip button{border:0;background:none;color:inherit;cursor:pointer;font:11px var(--font-ui);padding:0 1px}
+.tbl-chip button:hover{color:#fff}
+.tbl-muted{color:var(--muted);font:11px var(--font-ui)}
+.tbl-addst{border:1px dashed var(--line);background:none;color:var(--muted);border-radius:999px;padding:2px 7px;font:11px var(--font-ui);cursor:pointer}
+.tbl-addst:hover{border-color:var(--accent);color:var(--accent)}
+.tbl-card-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;border-top:1px solid var(--line);padding-top:7px}
+.tbl-card-actions .btn{min-height:30px;padding:4px 9px;font-size:12px}
+.tbl-card-actions .danger:hover{border-color:#d07860;color:#d07860}
+.tbl-log{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 13px;margin-top:4px}
+.tbl-log h3{margin:0 0 6px;font:600 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tbl-log-list{max-height:220px;overflow:auto;display:grid;gap:3px}
+.tbl-log-list div{font:12px/1.45 var(--font-ui);color:var(--muted);border-bottom:1px solid rgba(50,42,52,.5);padding:3px 0}
+.tbl-log-list time{color:var(--accent);margin-right:6px;font-size:10px}
+.tbl-empty{border:1px dashed var(--line);border-radius:12px;padding:30px 22px;text-align:center;background:rgba(20,17,24,.35)}
+.tbl-empty h2{font:400 26px var(--font-display);margin:0 0 6px;border:0;padding:0}
+.tbl-empty p{color:var(--muted);font:14px/1.6 var(--font-body);max-width:56ch;margin:0 auto 14px}
+.tbl-empty-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.tbl-pick{display:grid;gap:6px;margin:10px 0}
+.tbl-pick button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:9px 11px;font:13px var(--font-ui);cursor:pointer}
+.tbl-pick button:hover{border-color:var(--accent)}
+.tbl-pick b{display:block;font:400 16px var(--font-body)}
+.tbl-pick small{color:var(--muted);font:11px var(--font-ui)}
+.tbl-pick .disabled{opacity:.55;cursor:default}
+.tbl-status-pick{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tbl-status-pick button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 10px;font:12px var(--font-ui);cursor:pointer}
+.tbl-status-pick button:hover{border-color:var(--accent);color:var(--accent)}
+.tbl-status-pick button[disabled]{opacity:.4;cursor:default}
+@media(max-width:820px){.tbl-stats{grid-template-columns:1fr 1fr}.tbl-top{flex-direction:column}.tbl-actions{width:100%}}
+@media(max-width:520px){.table-wrap{padding:0 12px 44px}.tbl-stats{grid-template-columns:1fr 1fr}.tbl-grid{grid-template-columns:1fr}}
+@media print{.tbl-actions,.tbl-order,.tbl-dmg,.tbl-card-actions{display:none!important}}
+</style>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='gg-table';
+  var root=document.getElementById('table-root');
+  if(!root) return;
+  var T=load();
+  var ROOM=readRoom();
+  var roomMembers=[];
+  var syncTimers={};
+  var roomTimer=null, roomSeq=0, pollTimer=null, pollBusy=false, dirty=false;
+  var STATUSES=[
+    {n:'Кровотечение'},{n:'Яд'},{n:'Оглушение'},{n:'Страх'},
+    {n:'Горение'},{n:'Опрокинут'},{n:'Сон'},{n:'Холод'}
+  ];
+  var CLS={warrior:'Воин',knight:'Рыцарь',rogue:'Разбойник',master:'Мастер'};
+  var DIFF={easy:'Разминка',normal:'Стандарт',hard:'Тяжёлая',deadly:'Смертельная',boss:'Босс'};
+
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function num(v,d){ var n=+v; return isFinite(n)?n:d; }
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function uid(p){ return p+'_'+Math.random().toString(36).slice(2,9); }
+  function fresh(){ return {v:1,round:1,current:null,combatants:[],log:[],meta:{}}; }
+  function load(){
+    try{
+      var o=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(o&&Array.isArray(o.combatants)){
+        if(!Array.isArray(o.log)) o.log=[];
+        if(!o.meta) o.meta={};
+        if(!o.round) o.round=1;
+        return o;
+      }
+    }catch(e){}
+    return fresh();
+  }
+  function readRoom(){
+    try{ var o=JSON.parse(localStorage.getItem('gg-room')||'null'); return o&&o.id?o:null; }catch(e){ return null; }
+  }
+  function writeRoom(v){
+    ROOM=v;
+    try{ if(v) localStorage.setItem('gg-room',JSON.stringify(v)); else localStorage.removeItem('gg-room'); }catch(e){}
+  }
+  function saveLocal(){ T.updated=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(T)); }catch(e){} }
+  function queueRoomSave(){
+    if(!ROOM||!window.GGAcc||!GGAcc.isLogged()) return;
+    dirty=true; clearTimeout(roomTimer);
+    var seq=++roomSeq;
+    roomTimer=setTimeout(function(){
+      GGAcc.api('/api/rooms/'+ROOM.id,{method:'POST',body:JSON.stringify({data:T})}).then(function(j){
+        if(seq===roomSeq){ dirty=false; if(j&&j.updated) T.updated=+j.updated*1000; saveLocal(); }
+      }).catch(function(e){ toast('Стол не сохранён: '+e.message,true); });
+    },900);
+  }
+  function save(){ saveLocal(); queueRoomSave(); }
+  function stopPoll(){ if(pollTimer){ clearInterval(pollTimer); pollTimer=null; } }
+  function startPoll(){
+    stopPoll();
+    if(!ROOM) return;
+    pollTimer=setInterval(poll,2500);
+  }
+  function poll(){
+    if(!ROOM||pollBusy||document.hidden||!window.GGAcc||!GGAcc.isLogged()) return;
+    pollBusy=true;
+    GGAcc.api('/api/rooms/'+ROOM.id).then(function(j){
+      var beforeMembers=memberNames();
+      roomMembers=j.members||[];
+      var su=num(j.updated,0)*1000;
+      var el=document.activeElement;
+      var editing=!!(el&&root.contains(el)&&/INPUT|TEXTAREA|SELECT/.test(el.tagName));
+      if(!dirty&&!editing&&su>num(T.updated,0)){
+        T=j.data||T; T.updated=su; saveLocal(); render();
+      } else if(ROOM&&j.role&&j.role!==ROOM.role){
+        ROOM.role=j.role; writeRoom(ROOM); render();
+      } else if(!editing&&beforeMembers!==memberNames()){
+        render();
+      }
+    }).catch(function(e){
+      if(e.status===404||e.status===403){ writeRoom(null); roomMembers=[]; stopPoll(); toast('Стол больше недоступен',true); render(); }
+    }).then(function(){ pollBusy=false; });
+  }
+  function bootRoom(){
+    if(!ROOM||!window.GGAcc||!GGAcc.isLogged()){ render(); return; }
+    GGAcc.api('/api/rooms/'+ROOM.id).then(function(j){
+      roomMembers=j.members||[];
+      ROOM={id:j.id,code:j.code,name:j.name,role:j.role};
+      writeRoom(ROOM);
+      if(!dirty){ T=j.data||fresh(); T.updated=num(j.updated,0)*1000; saveLocal(); }
+      render(); startPoll();
+    }).catch(function(e){
+      if(e.status===404||e.status===403){ writeRoom(null); roomMembers=[]; stopPoll(); toast('Стол не найден. Создайте новый или подключитесь по коду.',true); }
+      render();
+    });
+  }
+  function find(id){ return T.combatants.filter(function(c){ return c.id===id; })[0]; }
+  function log(text){ T.log.unshift({t:Date.now(),text:text}); T.log=T.log.slice(0,200); }
+  function toast(text,err){
+    var t=document.getElementById('tbl-toast');
+    if(!t){ t=document.createElement('div'); t.id='tbl-toast'; t.className='acc-toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.textContent=text; t.classList.toggle('err',!!err); t.hidden=false;
+    clearTimeout(t._tm); t._tm=setTimeout(function(){ t.hidden=true; },3600);
+  }
+  function order(){
+    return T.combatants.slice().sort(function(a,b){
+      return (num(b.init,-99)-num(a.init,-99)) || String(a.name).localeCompare(String(b.name));
+    });
+  }
+  function current(){ return T.current?find(T.current):null; }
+  function rollInit(c){
+    var d=1+Math.floor(Math.random()*20);
+    var mod=c.kind==='hero'?num(c.lvl,1):num(String(c.tier||'Т1').replace(/\D/g,''),1);
+    return d+mod;
+  }
+  function statusChips(c){
+    var arr=c.statuses||[];
+    var h=arr.map(function(st,i){
+      return '<span class="tbl-chip"><b>'+esc(st.n)+'</b><small>'+(st.turns==null?1:st.turns)+'</small>'+
+        '<button type="button" data-st="'+c.id+'|'+i+'|-1" title="меньше">−</button>'+
+        '<button type="button" data-st="'+c.id+'|'+i+'|1" title="больше">+</button>'+
+        '<button type="button" data-st="'+c.id+'|'+i+'|x" title="снять">×</button></span>';
+    }).join('');
+    return (h||'<span class="tbl-muted">статусов нет</span>')+'<button type="button" class="tbl-addst" data-addst="'+c.id+'">+ статус</button>';
+  }
+  function card(c){
+    var isHero=c.kind==='hero';
+    var cur=current()&&current().id===c.id;
+    var dead=num(c.hp,0)<=0;
+    var h='<article class="tbl-card '+(isHero?'hero':'enemy')+(cur?' cur':'')+(dead?' dead':'')+'" data-card="'+c.id+'">'+
+      '<div class="tbl-head"><div><b>'+esc(c.name)+'</b><small>'+
+        (isHero?('Герой · '+esc(c.clsName||CLS[c.cls]||'')+' · Возвышение '+esc(c.lvl||1)+(c.ownerLogin?' · @'+esc(c.ownerLogin):'')):('Враг · '+esc(c.tier||'')+' · '+esc(c.role||'')))+
+      '</small></div>'+(cur?'<span class="tbl-cur">ходит</span>':'')+'</div>'+
+      '<div class="tbl-hp"><small>HP</small><input type="number" data-hp="'+c.id+'" value="'+num(c.hp,0)+'" min="0" max="'+num(c.hpMax,1)+'"><span>/ '+num(c.hpMax,1)+'</span>'+
+        '<span class="tbl-dmg">'+
+          '<button type="button" data-dmg="'+c.id+'|-1">−1</button>'+
+          '<button type="button" data-dmg="'+c.id+'|-5">−5</button>'+
+          '<button type="button" data-dmg="'+c.id+'|-10">−10</button>'+
+          '<button type="button" data-dmg="'+c.id+'|5">+5</button>'+
+        '</span></div>';
+    if(isHero){
+      h+='<div class="tbl-res">Мана <b>'+num(c.mana,0)+'</b>/'+num(c.manaMax,0)+
+        '<button type="button" data-res="'+c.id+'|mana|-1">−</button><button type="button" data-res="'+c.id+'|mana|1">+</button>'+
+        ' · Энергия <b>'+num(c.energy,0)+'</b>/'+num(c.energyMax,0)+
+        '<button type="button" data-res="'+c.id+'|energy|-1">−</button><button type="button" data-res="'+c.id+'|energy|1">+</button>'+
+        ' · Помрачение <b>'+num(c.dark,0)+'</b> · Метки <b>'+num(c.marks,0)+'</b></div>';
+    }else{
+      h+='<div class="tbl-res">Защита <b>'+num(c.ac,0)+'</b> · Срез <b>'+num(c.cut,0)+'</b> · Урон <b>'+esc(c.dmg||'—')+'</b></div>';
+    }
+    h+='<div class="tbl-status">'+statusChips(c)+'</div>'+
+      '<div class="tbl-card-actions">'+
+        (isHero?'<button type="button" class="btn" data-open="'+c.id+'">Открыть лист</button>':'')+
+        '<button type="button" class="btn danger" data-del="'+c.id+'">Убрать</button>'+
+      '</div></article>';
+    return h;
+  }
+  function memberNames(){
+    return (roomMembers||[]).map(function(m){ return '@'+m.login+(m.role==='gm'?' (GM)':''); }).join(', ')||'пока только вы';
+  }
+  function roomBar(){
+    return '<div class="tbl-roombar"><b>Общий стол</b><span class="tbl-code">код <b>'+esc(ROOM.code)+'</b></span>'+
+      '<button type="button" class="btn" data-a="copy">Копировать код</button>'+
+      '<span class="tbl-members">Участники: '+esc(memberNames())+'</span>'+
+      '<button type="button" class="btn" data-a="leave">Покинуть</button></div>';
+  }
+  function lobbyBar(){
+    if(!window.GGAcc||!GGAcc.isLogged()){
+      return '<div class="tbl-roombar"><b>Локальный стол</b><span>Войдите в аккаунт, чтобы создать общий стол и подключаться с нескольких аккаунтов.</span><a class="btn" href="#akkaunt">Войти</a></div>';
+    }
+    return '<div class="tbl-roombar"><b>Общий стол</b>'+
+      '<button type="button" class="btn pri" data-a="create">'+(T.combatants.length?'Создать из текущего':'Создать стол')+'</button>'+
+      '<input id="room-code" maxlength="10" placeholder="Код стола" autocomplete="off" spellcheck="false">'+
+      '<button type="button" class="btn" data-a="join">Подключиться</button>'+
+      '<button type="button" class="btn" data-a="myrooms">Мои столы</button></div>';
+  }
+  function setRoom(j){
+    ROOM={id:j.id,code:j.code,name:j.name,role:j.role};
+    writeRoom(ROOM);
+    roomMembers=j.members||[];
+    T=j.data||fresh();
+    T.updated=num(j.updated,0)*1000;
+    dirty=false;
+    saveLocal();
+    render();
+    startPoll();
+  }
+  function createRoom(){
+    if(!window.GGAcc||!GGAcc.isLogged()){ toast('Войдите в аккаунт, чтобы создать общий стол',true); location.hash='#akkaunt'; return; }
+    var me=GGAcc.state?GGAcc.state().me:null;
+    T.combatants.forEach(function(c){ if(c.kind==='hero'&&!c.ownerLogin&&me) c.ownerLogin=me.login; });
+    GGAcc.api('/api/rooms',{method:'POST',body:JSON.stringify({name:'Стол',data:T})}).then(function(j){
+      setRoom(j); toast('Стол создан. Код: '+j.code);
+    }).catch(function(e){ toast(e.message,true); });
+  }
+  function joinRoom(code){
+    if(!window.GGAcc||!GGAcc.isLogged()){ toast('Войдите в аккаунт, чтобы подключиться',true); location.hash='#akkaunt'; return; }
+    code=(code||'').trim().toUpperCase();
+    if(!code){ toast('Введите код стола',true); return; }
+    GGAcc.api('/api/rooms/join',{method:'POST',body:JSON.stringify({code:code})}).then(function(j){
+      setRoom(j); toast('Подключено к столу '+j.code);
+    }).catch(function(e){ toast(e.message,true); });
+  }
+  function openRoom(id){
+    GGAcc.api('/api/rooms/'+id).then(setRoom).catch(function(e){ toast(e.message,true); });
+  }
+  function myRooms(){
+    if(!window.GGAcc||!GGAcc.isLogged()){ toast('Войдите в аккаунт',true); return; }
+    GGAcc.api('/api/rooms').then(function(j){
+      var rooms=j.rooms||[];
+      var body=rooms.length
+        ? '<p class="acc-hint">Столы, где вы участник. Откройте нужный или создайте новый.</p><div class="tbl-pick">'+rooms.map(function(r){
+            return '<button type="button" data-openroom="'+r.id+'"><b>'+esc(r.name)+'</b><small>код '+esc(r.code)+' · '+r.members+' участн. · '+(r.role==='gm'?'вы GM':'игрок')+'</small></button>';
+          }).join('')+'</div>'
+        : '<p class="acc-hint">У вас пока нет общих столов. Создайте новый на странице стола.</p>';
+      GGAcc.showModal('Мои столы',body,'<div class="acc-modal-foot"><button type="button" class="btn" data-m="close">Закрыть</button></div>',function(box){
+        box.querySelector('[data-m="close"]').onclick=GGAcc.closeModal;
+        $$('[data-openroom]',box).forEach(function(b){ b.onclick=function(){ GGAcc.closeModal(); openRoom(b.dataset.openroom); }; });
+      });
+    }).catch(function(e){ toast(e.message,true); });
+  }
+  function leaveRoom(){
+    if(!ROOM) return;
+    GGAcc.api('/api/rooms/'+ROOM.id+'/leave',{method:'POST',body:'{}'}).then(function(){
+      writeRoom(null); roomMembers=[]; stopPoll(); dirty=false; render(); toast('Вы покинули общий стол');
+    }).catch(function(e){ toast(e.message,true); });
+  }
+  function copyCode(){
+    if(!ROOM) return;
+    try{
+      navigator.clipboard.writeText(ROOM.code).then(function(){ toast('Код скопирован: '+ROOM.code); }).catch(function(){ prompt('Код стола:',ROOM.code); });
+    }catch(e){ prompt('Код стола:',ROOM.code); }
+  }
+  function renderMini(){
+    var el=document.getElementById('gen-table-panel'); if(!el) return;
+    if(!T.combatants.length){ el.innerHTML='<div class="gtp empty">Стол пуст. <a href="#stol">Открыть стол</a> и добавьте героев или выдвиньте энкаунтер.</div>'; return; }
+    var ord=order(), cur=current()||ord[0];
+    el.innerHTML='<div class="gtp"><div class="gtp-head"><b>Текущий стол</b><span>Раунд '+T.round+' · '+(ROOM?('код '+esc(ROOM.code)+' · '+esc(memberNames())):'локальный')+' · ходит '+esc(cur?cur.name:'—')+'</span><a class="btn" href="#stol">Открыть стол</a></div><div class="gtp-list">'+
+      ord.slice(0,14).map(function(c){ return '<span class="gtp-chip'+(cur&&cur.id===c.id?' cur':'')+'">'+esc(c.name)+' <small>'+num(c.hp,0)+'/'+num(c.hpMax,1)+'</small></span>'; }).join('')+
+      (ord.length>14?'<span class="gtp-chip">+'+(ord.length-14)+'</span>':'')+'</div></div>';
+  }
+  function renderEmpty(){
+    root.innerHTML=(ROOM?roomBar():lobbyBar())+'<div class="tbl-empty"><h2>Стол пуст</h2>'+
+      '<p>Добавьте героев из аккаунта и выдвиньте энкаунтер из генератора. У героев и врагов будут общие HP, статусы, инициатива и журнал.</p>'+
+      '<div class="tbl-empty-actions"><button type="button" class="btn pri" data-a="hero">Добавить героя</button><a class="btn" href="#generator">Открыть генератор</a></div></div>';
+    renderMini();
+  }
+  function render(){
+    if(!T.combatants.length){ renderEmpty(); return; }
+    var ord=order();
+    var cur=current()||ord[0];
+    if(cur&&!T.current) T.current=cur.id;
+    var heroes=T.combatants.filter(function(c){ return c.kind==='hero'; }).length;
+    var enemies=T.combatants.length-heroes;
+    var meta=T.meta||{};
+    var bar=ROOM?roomBar():lobbyBar();
+    var h=bar+'<div class="tbl-top"><div><p class="acc-eyebrow" style="margin:0 0 4px;color:var(--accent);font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase">Стол</p>'+
+      '<h2>Ход боя</h2><p>'+(meta.tier?('Т'+esc(meta.tier)+(meta.terrain&&meta.terrain!=='any'?(' · '+esc(meta.terrain)):'')+(meta.diffName?(' · '+esc(meta.diffName)):(meta.diff?(' · '+esc(DIFF[meta.diff]||meta.diff)):''))):'Герои и противники на одном экране')+'</p></div>'+
+      '<div class="tbl-actions"><button type="button" class="btn pri" data-a="hero">Добавить героя</button><a class="btn" href="#generator">Из генератора</a><button type="button" class="btn" data-a="init">Бросить инициативу</button><button type="button" class="btn" data-a="next">Следующий →</button><button type="button" class="btn" data-a="round">Раунд +1</button><button type="button" class="btn" data-a="clear">Очистить</button></div></div>'+
+      '<div class="tbl-stats"><div><small>Раунд</small><b>'+T.round+'</b></div><div><small>Ходит</small><b style="font-size:17px">'+(cur?esc(cur.name):'—')+'</b></div><div><small>Герои</small><b>'+heroes+'</b><span>на столе</span></div><div><small>Враги</small><b>'+enemies+'</b><span>в энкаунтере</span></div></div>'+
+      '<div class="tbl-order" aria-label="Инициатива">'+ord.map(function(c){ return '<button type="button" data-cur="'+c.id+'" aria-current="'+(cur&&cur.id===c.id)+'"><b>'+esc(c.name)+'</b><small>иниц. '+num(c.init,'—')+'</small></button>'; }).join('')+'</div>'+
+      '<div class="tbl-grid">'+ord.map(card).join('')+'</div>'+
+      '<div class="tbl-log"><h3>Журнал стола</h3><div class="tbl-log-list">'+
+        (T.log.length?T.log.map(function(x){ return '<div><time>'+new Date(x.t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'</time>'+esc(x.text)+'</div>'; }).join(''):'<div>Пока пусто. Урон, статусы и ходы будут записываться сюда.</div>')+
+      '</div></div>';
+    root.innerHTML=h;
+    renderMini();
+  }
+
+  function syncHero(c){
+    if(!c||c.kind!=='hero'||c.charId==null||!window.GGAcc||!GGAcc.isLogged()) return;
+    if(c.ownerLogin){
+      var me=GGAcc.state?GGAcc.state().me:null;
+      if(!me||me.login!==c.ownerLogin) return;
+    }
+    c.data=c.data||{};
+    c.data.play=Object.assign({},c.data.play||{},{hp:c.hp,hpMax:c.hpMax,mana:c.mana,manaMax:c.manaMax,energy:c.energy,energyMax:c.energyMax,dark:num(c.dark,0),marks:num(c.marks,0),statuses:c.statuses||[]});
+    clearTimeout(syncTimers[c.charId]);
+    syncTimers[c.charId]=setTimeout(function(){
+      GGAcc.saveCharacter(c.charId,c.data).catch(function(){});
+    },1200);
+  }
+  function afterChange(c){ save(); syncHero(c); render(); }
+
+  function damage(id,delta){
+    var c=find(id); if(!c) return;
+    var before=c.hp;
+    c.hp=clamp(num(c.hp,0)+delta,0,num(c.hpMax,1));
+    if(c.hp!==before){ log(c.name+': '+(delta>0?'+':'')+delta+' HP → '+c.hp+'/'+c.hpMax); }
+    afterChange(c);
+  }
+  function setRes(id,key,delta){
+    var c=find(id); if(!c) return;
+    var max=key==='mana'?num(c.manaMax,0):num(c.energyMax,0);
+    c[key]=clamp(num(c[key],0)+delta,0,max);
+    log(c.name+': '+key+' '+c[key]+'/'+max);
+    afterChange(c);
+  }
+  function addStatus(id,name){
+    var c=find(id); if(!c) return;
+    c.statuses=c.statuses||[];
+    var st=c.statuses.filter(function(x){ return x.n===name; })[0];
+    if(st){ st.turns=num(st.turns,1)+1; } else { c.statuses.push({n:name,turns:1}); }
+    log(c.name+': статус «'+name+'»');
+    afterChange(c);
+  }
+  function changeStatus(id,idx,op){
+    var c=find(id); if(!c) return;
+    var st=(c.statuses||[])[idx]; if(!st) return;
+    if(op==='x'){ c.statuses.splice(idx,1); log(c.name+': снят статус «'+st.n+'»'); }
+    else { st.turns=Math.max(0,num(st.turns,1)+(+op)); if(st.turns<=0){ c.statuses.splice(idx,1); log(c.name+': статус «'+st.n+'» закончился'); } else log(c.name+': «'+st.n+'» — '+st.turns); }
+    afterChange(c);
+  }
+  function nextTurn(){
+    var ord=order(); if(!ord.length) return;
+    var i=ord.findIndex(function(c){ return c.id===T.current; });
+    if(i<0) i=-1;
+    var n=(i+1)%ord.length;
+    if(i>=0&&n===0){ T.round++; }
+    T.current=ord[n].id;
+    log('Раунд '+T.round+': ходит '+ord[n].name);
+    save(); render();
+  }
+  function reroll(){
+    T.combatants.forEach(function(c){ c.init=rollInit(c); });
+    var o=order(); T.current=o.length?o[0].id:null;
+    log('Инициатива переброшена');
+    save(); render();
+  }
+  function clearTable(){
+    if(!confirm('Очистить стол? Герои и враги будут убраны, данные героев в аккаунте останутся.')) return;
+    T=fresh(); save(); render();
+  }
+  function statusModal(id){
+    var c=find(id); if(!c) return;
+    var body='<p class="acc-hint">Добавить статус герою или врагу. Счётчик — длительность в ходах; «+»/«−» меняют его, «×» снимает.</p><div class="tbl-status-pick">'+
+      STATUSES.map(function(s){ return '<button type="button" data-stadd="'+s.n+'">'+s.n+'</button>'; }).join('')+'</div>';
+    if(window.GGAcc&&GGAcc.showModal){
+      GGAcc.showModal('Статус: '+c.name,body,'<div class="acc-modal-foot"><button type="button" class="btn" data-m="close">Закрыть</button></div>',function(box){
+        box.querySelector('[data-m="close"]').onclick=GGAcc.closeModal;
+        $$('[data-stadd]',box).forEach(function(b){ b.onclick=function(){ addStatus(c.id,b.dataset.stadd); GGAcc.closeModal(); }; });
+      });
+    }
+  }
+  function addHeroData(data,charId,name){
+    if(!data||!data.cls){ toast('Не удалось прочитать героя',true); return; }
+    var play=data.play||{};
+    var me=window.GGAcc&&GGAcc.state?GGAcc.state().me:null;
+    var owner=me&&charId!=null?me.login:null;
+    if(charId!=null&&T.combatants.some(function(c){ return c.kind==='hero'&&String(c.charId)===String(charId)&&(c.ownerLogin||null)===owner; })){
+      toast('Этот герой уже на столе'); return;
+    }
+    var hp=num(play.hp,num(play.hpMax,1)), hpMax=num(play.hpMax,hp);
+    var mana=num(play.mana,num(play.manaMax,0)), manaMax=num(play.manaMax,mana);
+    var energy=num(play.energy,4), energyMax=num(play.energyMax,Math.max(4,energy));
+    var c={id:uid('h'),kind:'hero',charId:charId==null?null:+charId,name:name||data.name||'Герой',cls:data.cls,clsName:CLS[data.cls]||'',lvl:num(data.lvl,1),
+      ownerLogin:owner,
+      init:0,hp:hp,hpMax:hpMax,mana:mana,manaMax:manaMax,energy:energy,energyMax:energyMax,dark:num(play.dark,0),marks:num(play.marks,0),
+      statuses:Array.isArray(play.statuses)?play.statuses.map(function(s){ return {n:s.n,turns:s.turns}; }):[],data:data};
+    c.init=rollInit(c);
+    T.combatants.push(c);
+    if(!T.current||T.current==null) T.current=c.id;
+    log('Добавлен герой: '+c.name);
+    save(); render(); toast('Герой на столе');
+  }
+  function addLocalHero(){
+    if(!window.GGHero){ toast('Конструктор не загрузился',true); return; }
+    var d=GGHero.snapshot();
+    if(!d||!d.cls){ toast('Сначала соберите героя',true); return; }
+    var cur=window.GGAcc&&GGAcc.state?GGAcc.state().cur:null;
+    addHeroData(d,cur&&cur.charId!=null?cur.charId:null,d.name||'Безымянный');
+  }
+  function heroPicker(){
+    if(!window.GGAcc){ addLocalHero(); return; }
+    var logged=GGAcc.isLogged();
+    var body='<p class="acc-hint">'+(logged?'Выберите героя из аккаунта. Его текущие HP, мана, Энергия и статусы попадут на стол.':'Вы не вошли в аккаунт. Можно добавить текущего героя из конструктора.')+'</p>';
+    if(logged){ body+='<div class="tbl-pick" id="tbl-hero-list">Загрузка…</div>'; }
+    else { body+='<div class="tbl-pick"><button type="button" data-local="1"><b>Текущий герой</b><small>Из конструктора, без сохранения в аккаунт</small></button></div>'; }
+    var foot='<div class="acc-modal-foot"><button type="button" class="btn" data-m="close">Отмена</button></div>';
+    GGAcc.showModal('Добавить героя',body,foot,function(box){
+      box.querySelector('[data-m="close"]').onclick=GGAcc.closeModal;
+      var loc=box.querySelector('[data-local]');
+      if(loc) loc.onclick=function(){ GGAcc.closeModal(); addLocalHero(); };
+      if(logged){
+        GGAcc.api('/api/characters').then(function(j){
+          var list=box.querySelector('#tbl-hero-list'); if(!list) return;
+          var chars=j.characters||[];
+          if(!chars.length){ list.innerHTML='<p class="acc-hint">В аккаунте пока нет героев.</p>'; return; }
+          var me=GGAcc.state?GGAcc.state().me:null;
+          list.innerHTML=chars.map(function(c){
+            var on=T.combatants.some(function(x){ return x.kind==='hero'&&String(x.charId)===String(c.id)&&(x.ownerLogin||null)===(me?me.login:null); });
+            return '<button type="button" data-addchar="'+c.id+'" class="'+(on?'disabled':'')+'"'+(on?' disabled':'')+'><b>'+esc(c.name)+'</b><small>'+esc(c.clsName||CLS[c.cls]||'')+' · Возвышение '+esc(c.lvl)+' · HP '+esc(c.hp==null?'—':c.hp)+'</small></button>';
+          }).join('');
+          $$('[data-addchar]',list).forEach(function(b){
+            b.onclick=function(){
+              if(b.disabled) return;
+              GGAcc.loadCharacter(b.dataset.addchar).then(function(ch){
+                GGAcc.closeModal(); addHeroData(ch.data,ch.id,ch.name);
+              }).catch(function(e){ toast(e.message,true); });
+            };
+          });
+        }).catch(function(e){ var list=box.querySelector('#tbl-hero-list'); if(list) list.innerHTML='<p class="acc-hint">'+esc(e.message)+'</p>'; });
+      }
+    });
+  }
+  function addEncounter(picked,state,meta){
+    if(!picked||!picked.length){ toast('Сначала сгенерируйте энкаунтер',true); return; }
+    if(T.combatants.some(function(c){ return c.kind==='enemy'; }) && !confirm('Добавить врагов к текущему столу?')) return;
+    var added=0;
+    picked.forEach(function(m,i){
+      var st=(state&&state[i])||{nm:m.nm,max:m.stats.hp,hp:m.stats.hp};
+      var base=st.nm||m.nm||'Враг';
+      var name=base, n=2;
+      while(T.combatants.some(function(c){ return c.name===name; })){ name=base+' '+n; n++; }
+      var tierNum=num(String(m.tier||'Т1').replace(/\D/g,''),1);
+      T.combatants.push({id:uid('e'),kind:'enemy',name:name,beast:m,tier:m.tier||'Т1',role:m.role||'',init:0,
+        hp:num(st.hp,num(st.max,1)),hpMax:num(st.max,num(st.hp,1)),ac:num(m.stats&&m.stats.df,0),cut:num(m.stats&&m.stats.cut,0),dmg:m.stats&&m.stats.dmg||'',statuses:[],tierNum:tierNum});
+      added++;
+    });
+    if(meta) T.meta=meta;
+    T.combatants.forEach(function(c){ if(!c.init) c.init=rollInit(c); });
+    if(!T.current){ var o=order(); if(o.length) T.current=o[0].id; }
+    log('Энкаунтер: добавлено '+added+' врагов');
+    save();
+    if(location.hash==='#stol'){ render(); }
+    else {
+      renderMini();
+      var gp=document.getElementById('gen-table-panel');
+      if(gp){ try{ gp.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){} }
+    }
+    toast('Энкаунтер на столе: '+added);
+  }
+  function openHero(id){
+    var c=find(id); if(!c||c.kind!=='hero') return;
+    if(!window.GGHero){ toast('Конструктор не загрузился',true); return; }
+    syncHero(c);
+    c.data.play=Object.assign({},c.data.play||{},{hp:c.hp,hpMax:c.hpMax,mana:c.mana,manaMax:c.manaMax,energy:c.energy,energyMax:c.energyMax,dark:num(c.dark,0),marks:num(c.marks,0),statuses:c.statuses||[]});
+    var me=window.GGAcc&&GGAcc.state?GGAcc.state().me:null;
+    var foreign=!!(c.ownerLogin&&me&&c.ownerLogin!==me.login);
+    var prev=null;
+    if(window.GGAcc){
+      prev=GGAcc.state&&GGAcc.state().cur?GGAcc.state().cur:null;
+      GGAcc.setCurrent(foreign||c.charId==null?null:{charId:c.charId,name:c.name});
+    }
+    if(!GGHero.load(c.data)){
+      if(window.GGAcc) GGAcc.setCurrent(prev||null);
+      toast('Не удалось открыть героя',true); return;
+    }
+    if(foreign) toast('Лист героя другого игрока. Изменения на столе останутся в общей таблице.');
+    location.hash='#konstruktor';
+  }
+  function onClick(e){
+    var t=e.target.closest('[data-a],[data-cur],[data-dmg],[data-res],[data-st],[data-addst],[data-del],[data-open],[data-addchar],[data-local]');
+    if(!t) return;
+    if(t.dataset.a){
+      var a=t.dataset.a;
+      if(a==='hero') heroPicker();
+      else if(a==='init') reroll();
+      else if(a==='next') nextTurn();
+      else if(a==='round'){ T.round++; log('Раунд '+T.round); save(); render(); }
+      else if(a==='clear') clearTable();
+      else if(a==='create') createRoom();
+      else if(a==='join'){ var rc=document.getElementById('room-code'); joinRoom(rc?rc.value:''); }
+      else if(a==='myrooms') myRooms();
+      else if(a==='copy') copyCode();
+      else if(a==='leave') leaveRoom();
+      return;
+    }
+    if(t.dataset.cur){ T.current=t.dataset.cur; save(); render(); return; }
+    if(t.dataset.dmg){ var p=t.dataset.dmg.split('|'); damage(p[0],+p[1]); return; }
+    if(t.dataset.res){ var r=t.dataset.res.split('|'); setRes(r[0],r[1],+r[2]); return; }
+    if(t.dataset.st){ var s=t.dataset.st.split('|'); changeStatus(s[0],+s[1],s[2]); return; }
+    if(t.dataset.addst){ statusModal(t.dataset.addst); return; }
+    if(t.dataset.del){ var c=find(t.dataset.del); if(c){ T.combatants=T.combatants.filter(function(x){ return x.id!==c.id; }); if(T.current===c.id) T.current=null; log('Убран: '+c.name); save(); render(); } return; }
+    if(t.dataset.open){ openHero(t.dataset.open); return; }
+  }
+  function onInput(e){
+    var inp=e.target.closest('[data-hp]'); if(!inp) return;
+    var c=find(inp.dataset.hp); if(!c) return;
+    var v=clamp(num(inp.value,0),0,num(c.hpMax,1));
+    if(v===num(c.hp,0)) return;
+    c.hp=v; log(c.name+': HP → '+v+'/'+c.hpMax); save(); syncHero(c);
+  }
+  root.addEventListener('click',onClick);
+  root.addEventListener('input',onInput);
+  window.GGTable={onShow:function(){ render(); bootRoom(); renderMini(); }, addEncounter:addEncounter, addHero:addHeroData, openHero:openHero, renderMini:renderMini, state:function(){ return T; }};
+  render();
+  if(ROOM) bootRoom();
+  renderMini();
 })();
 </script>
 
