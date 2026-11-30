@@ -6614,26 +6614,26 @@ nav.pn a.next{text-align:right}
 .bm-palette button{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--fg);font:13px var(--font-ui);text-align:left}
 .bm-palette button:hover,.bm-palette button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .bm-swatch{width:18px;height:18px;flex:none;border:1px solid rgba(236,226,226,.35);border-radius:2px}
-.bm-palette button[data-type="grass"] .bm-swatch{background:url(images/bm_grass.jpg) center/cover}
-.bm-palette button[data-type="sand"] .bm-swatch{background:url(images/bm_sand.jpg) center/cover}
-.bm-palette button[data-type="mountain"] .bm-swatch{background:url(images/bm_mountain.jpg) center/cover}
-.bm-palette button[data-type="hill"] .bm-swatch{background:url(images/bm_hill.jpg) center/cover}
-.bm-palette button[data-type="tree"] .bm-swatch{background:url(images/bm_tree.jpg) center/cover}
-.bm-palette button[data-type="stone"] .bm-swatch{background:url(images/bm_stone.jpg) center/cover}
-.bm-palette button[data-type="road"] .bm-swatch{background:url(images/bm_road.jpg) center/cover}
-.bm-palette button[data-type="river"] .bm-swatch{background:url(images/bm_river.jpg) center/cover}
-.bm-palette button[data-type="swamp"] .bm-swatch{background:url(images/bm_swamp.jpg) center/cover}
-.bm-palette button[data-type="wall"] .bm-swatch{background:url(images/bm_wall.jpg) center/cover}
+.bm-palette button[data-type="grass"] .bm-swatch{background:linear-gradient(rgba(73,97,60,.55),rgba(73,97,60,.55)),url(images/bm_grass.jpg) center/cover}
+.bm-palette button[data-type="sand"] .bm-swatch{background:linear-gradient(rgba(164,134,80,.55),rgba(164,134,80,.55)),url(images/bm_sand.jpg) center/cover}
+.bm-palette button[data-type="mountain"] .bm-swatch{background:linear-gradient(rgba(94,89,96,.55),rgba(94,89,96,.55)),url(images/bm_mountain.jpg) center/cover}
+.bm-palette button[data-type="hill"] .bm-swatch{background:linear-gradient(rgba(117,102,67,.55),rgba(117,102,67,.55)),url(images/bm_hill.jpg) center/cover}
+.bm-palette button[data-type="tree"] .bm-swatch{background:linear-gradient(rgba(41,75,54,.55),rgba(41,75,54,.55)),url(images/bm_tree.jpg) center/cover}
+.bm-palette button[data-type="stone"] .bm-swatch{background:linear-gradient(rgba(119,112,120,.55),rgba(119,112,120,.55)),url(images/bm_stone.jpg) center/cover}
+.bm-palette button[data-type="road"] .bm-swatch{background:linear-gradient(rgba(121,91,69,.55),rgba(121,91,69,.55)),url(images/bm_road.jpg) center/cover}
+.bm-palette button[data-type="river"] .bm-swatch{background:linear-gradient(rgba(49,95,120,.55),rgba(49,95,120,.55)),url(images/bm_river.jpg) center/cover}
+.bm-palette button[data-type="swamp"] .bm-swatch{background:linear-gradient(rgba(66,78,56,.55),rgba(66,78,56,.55)),url(images/bm_swamp.jpg) center/cover}
+.bm-palette button[data-type="wall"] .bm-swatch{background:linear-gradient(rgba(53,49,57,.55),rgba(53,49,57,.55)),url(images/bm_wall.jpg) center/cover}
 
 .bm-scroll{max-width:100%;overflow:auto;padding:4px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
 .bm-grid{display:grid;grid-template-columns:repeat(10,46px);grid-template-rows:repeat(10,46px);gap:2px;width:max-content;touch-action:none;user-select:none}
-.bm-cell{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid rgba(11,10,13,.45);border-radius:2px;color:#fff;font:600 10px var(--font-ui);text-shadow:0 1px 2px #000;cursor:crosshair}
+.bm-cell{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid rgba(11,10,13,.45);border-radius:2px;color:transparent;font:600 10px var(--font-ui);text-shadow:none;cursor:crosshair}
 .bm-cell:hover,.bm-cell:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;z-index:1}
-.bm-cell[data-type="grass"]{background:linear-gradient(rgba(20,26,16,.25),rgba(20,26,16,.25)),url(images/bm_grass.jpg) center/cover}.bm-cell[data-type="sand"]{background:linear-gradient(rgba(30,24,12,.18),rgba(30,24,12,.18)),url(images/bm_sand.jpg) center/cover}
-.bm-cell[data-type="mountain"]{background:linear-gradient(rgba(18,16,20,.25),rgba(18,16,20,.25)),url(images/bm_mountain.jpg) center/cover}.bm-cell[data-type="hill"]{background:linear-gradient(rgba(26,22,14,.22),rgba(26,22,14,.22)),url(images/bm_hill.jpg) center/cover}
-.bm-cell[data-type="tree"]{background:linear-gradient(rgba(12,20,14,.28),rgba(12,20,14,.28)),url(images/bm_tree.jpg) center/cover}.bm-cell[data-type="stone"]{background:linear-gradient(rgba(22,20,24,.22),rgba(22,20,24,.22)),url(images/bm_stone.jpg) center/cover}
-.bm-cell[data-type="road"]{background:linear-gradient(rgba(26,20,14,.20),rgba(26,20,14,.20)),url(images/bm_road.jpg) center/cover}.bm-cell[data-type="river"]{background:linear-gradient(rgba(10,22,30,.25),rgba(10,22,30,.25)),url(images/bm_river.jpg) center/cover}
-.bm-cell[data-type="swamp"]{background:linear-gradient(rgba(14,20,12,.28),rgba(14,20,12,.28)),url(images/bm_swamp.jpg) center/cover}.bm-cell[data-type="wall"]{background:linear-gradient(rgba(14,12,16,.30),rgba(14,12,16,.30)),url(images/bm_wall.jpg) center/cover}
+.bm-cell[data-type="grass"]{background:linear-gradient(rgba(73,97,60,.80),rgba(73,97,60,.80)),url(images/bm_grass.jpg) center/cover}.bm-cell[data-type="sand"]{background:linear-gradient(rgba(164,134,80,.80),rgba(164,134,80,.80)),url(images/bm_sand.jpg) center/cover}
+.bm-cell[data-type="mountain"]{background:linear-gradient(rgba(94,89,96,.80),rgba(94,89,96,.80)),url(images/bm_mountain.jpg) center/cover}.bm-cell[data-type="hill"]{background:linear-gradient(rgba(117,102,67,.80),rgba(117,102,67,.80)),url(images/bm_hill.jpg) center/cover}
+.bm-cell[data-type="tree"]{background:linear-gradient(rgba(41,75,54,.80),rgba(41,75,54,.80)),url(images/bm_tree.jpg) center/cover}.bm-cell[data-type="stone"]{background:linear-gradient(rgba(119,112,120,.80),rgba(119,112,120,.80)),url(images/bm_stone.jpg) center/cover}
+.bm-cell[data-type="road"]{background:linear-gradient(rgba(121,91,69,.80),rgba(121,91,69,.80)),url(images/bm_road.jpg) center/cover}.bm-cell[data-type="river"]{background:linear-gradient(rgba(49,95,120,.80),rgba(49,95,120,.80)),url(images/bm_river.jpg) center/cover}
+.bm-cell[data-type="swamp"]{background:linear-gradient(rgba(66,78,56,.80),rgba(66,78,56,.80)),url(images/bm_swamp.jpg) center/cover}.bm-cell[data-type="wall"]{background:linear-gradient(rgba(53,49,57,.80),rgba(53,49,57,.80)),url(images/bm_wall.jpg) center/cover}
 .bm-cell:nth-child(6n+1){background-position:12% 18%}
 .bm-cell:nth-child(7n+2){background-position:68% 42%}
 .bm-cell:nth-child(8n+3){background-position:34% 76%}
@@ -6653,6 +6653,7 @@ nav.pn a.next{text-align:right}
 .bm-tok.hero{background:#e0c675;color:#1a1713}
 .bm-tok.mob{background:#b9604f;color:#fff}
 .bm-tok.sel{outline:3px solid var(--accent);outline-offset:2px}
+.bm-tok.art{background-size:cover;background-position:center 22%;background-repeat:no-repeat;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 0 0 200px rgba(8,6,10,.16);font:700 9px var(--font-ui);letter-spacing:.02em;color:#fff;text-shadow:0 1px 2px #000,0 0 5px #000}
 .bm-tok small{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;border-radius:9px;background:#111;color:#fff;display:grid;place-items:center;font:700 10px var(--font-ui);padding:0 4px;border:1px solid var(--line)}
 .bm-status{min-height:1.5em;margin:8px 0 0;color:var(--muted);font:13px var(--font-ui)}
 @media(max-width:900px){.bm-layout{grid-template-columns:1fr}.bm-palette{grid-template-columns:repeat(5,minmax(0,1fr))}.bm-palette button{justify-content:center;padding:5px 3px;font-size:11px}.bm-swatch{width:12px;height:12px}.bm-scroll{justify-self:start}}
@@ -6790,6 +6791,7 @@ const ENC = {
       const st = this.state[mi];
       const roleColor = m.role==='босс'?'#d07860':m.role==='элита'?'#7a90b8':'#978a94';
       const art = pickArt(m.tier, m.role, m);
+      try{ st.art = art; }catch(e){}
       h += '<div class="enc-card'+(st.hp<=0?' enc-hpdead':'')+'">'
         + '<div class="enc-art"><img src="'+art+'" alt="" loading="lazy">'
         + '<span class="enc-role" style="color:'+roleColor+'">'+m.tier+' · '+m.role+'</span>'
@@ -8656,9 +8658,9 @@ route();
     }
     return null;
   }
-  function add(name, side, tier){
+  function add(name, side, tier, art){
     var id=uid();
-    tokens.push({id:id, name:name, side:side, tier:tier||1, init:null, cell:freeCell()});
+    tokens.push({id:id, name:name, side:side, tier:tier||1, art:art||null, init:null, cell:freeCell()});
     save(); render();
   }
   function remove(id){ tokens=tokens.filter(function(x){return x.id!==id;}); if(selId===id) selId=null; save(); render(); }
@@ -8672,6 +8674,7 @@ route();
       el.style.left=((t.cell%10)*PITCH+1)+'px';
       el.style.top=(Math.floor(t.cell/10)*PITCH+1)+'px';
       el.textContent=(t.name||'?').slice(0,2).toUpperCase();
+      if(t.art){ el.className+=' art'; el.style.backgroundImage='linear-gradient(180deg,rgba(8,6,10,0) 42%,rgba(8,6,10,.88) 100%),url("'+t.art+'")'; }
       el.title=t.name+(t.init!=null?' · инициатива '+t.init:'');
       el.addEventListener('pointerdown',function(e){
         if(e.button!==0) return;
@@ -8751,7 +8754,7 @@ route();
     if(typeof ENC==='undefined'||!ENC.state||!ENC.state.length){ alert('Сначала сгенерируйте отряд в блоке выше.'); return; }
     ENC.state.forEach(function(s){
       var b=(typeof BEAST!=='undefined')?BEAST.find(function(x){return x.nm===s.nm;}):null;
-      add(s.nm,'mob',b?+String(b.tier).replace(/\D/g,''):1);
+      add(s.nm,'mob',b?+String(b.tier).replace(/\D/g,''):1, s.art);
     });
   });
   document.getElementById('bm-roll').addEventListener('click',function(){
