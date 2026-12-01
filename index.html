@@ -350,7 +350,21 @@ blockquote.note p{margin:.3em 0}
 .bld .death-banner{border-color:rgba(208,120,96,.8);background:rgba(208,120,96,.14)}
 .bld .zero-banner b,.bld .death-banner b{color:#d07860}
 .bld .zero-banner .btn,.bld .death-banner .btn{min-height:30px;padding:4px 9px;font-size:11px;margin-left:6px}
-@media(max-width:560px){.bld .scars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bld .quick-actions{border:1px solid rgba(212,175,106,.45);background:var(--accent-soft);border-radius:9px;padding:10px 12px;margin:0 0 12px}
+.bld .qa-h{font:600 11px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 7px}
+.bld .qa-h small{font:400 10px var(--font-ui);letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+.bld .qa-row{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch}
+.bld .qa-row button,.bld .qa-row select{min-height:36px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);font:12px var(--font-ui);padding:5px 9px;cursor:pointer}
+.bld .qa-row button:hover{border-color:var(--accent);color:var(--accent)}
+.bld .qa-row button small{display:block;color:var(--muted);font:10px var(--font-ui)}
+.bld .qa-row .qa-dmg{border-color:rgba(208,120,96,.5);color:#d07860}
+.bld .qa-row select{color:var(--muted);max-width:130px}
+.bld-modal .dmg-form{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bld-modal .dmg-form label{display:flex;flex-direction:column;gap:4px;font:11px var(--font-ui);color:var(--muted)}
+.bld-modal .dmg-form input{height:38px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--fg);padding:0 9px;font:14px var(--font-ui)}
+.bld-modal .dmg-preview{border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:9px 10px;font:12.5px/1.5 var(--font-ui);color:var(--fg);margin:0}
+.bld-modal .dmg-preview b{color:var(--accent)}
+@media(max-width:560px){.bld .scars{grid-template-columns:repeat(2,minmax(0,1fr))}.bld-modal .dmg-form{grid-template-columns:1fr}}
 .bld .pnotes{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
 .bld .atk .oo{font-size:.85em;color:var(--muted)}
 .home-brand{margin:0 auto 18px;width:min(360px,62vw)}
@@ -8334,12 +8348,13 @@ function playSide(p,name,si){
   const m=s.txt.match(/Получи (\d) Помрачени/); if(m) addDark(p,+m[1],'текст карты');
   if(s.k!=='Ф'&&C.wv<=-1){ p.dk=(p.dk||0)+1; if(p.dk%3===0) addDark(p,1,'каждая третья тёмная'); }
 }
-function endTurn(p){ const cc=calc(); tickStatuses(p); p.energy=cc.energy; p.mana=Math.min(cc.mana,p.mana+Math.max(0,cc.m.ether)); p.turn=(p.turn||1)+1; p.react=0; const dr=1+Math.floor(Math.random()*6), dn=dr<=3?2:3; for(let i=0;i<dn;i++) if(!drawOne(p)) break; plog(p,'Ход '+p.turn+': Энергия '+cc.energy+(cc.enB?' (+'+cc.enB+' Целостность)':'')+', мана +'+Math.max(0,cc.m.ether)+', добор d6='+dr+' → '+dn+' карт'); }
-function startFight(p){ p.energy=calc().energy; p.res=0; p.slots=['','']; p.gused={}; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.react=0; fillHand(p,3); plog(p,'Бой начат'); }
+function endTurn(p){ const cc=calc(), enPen=statusEnergyPenalty(p); tickStatuses(p); const en=Math.max(0,cc.energy-enPen); p.energy=en; p.mana=Math.min(cc.mana,p.mana+Math.max(0,cc.m.ether)); p.turn=(p.turn||1)+1; p.react=0; const dr=1+Math.floor(Math.random()*6), dn=dr<=3?2:3; for(let i=0;i<dn;i++) if(!drawOne(p)) break; plog(p,'Ход '+p.turn+': Энергия '+en+(enPen?' (−'+enPen+' Оглушение)':'')+(cc.enB?' (+'+cc.enB+' Целостность)':'')+', мана +'+Math.max(0,cc.m.ether)+', добор d6='+dr+' → '+dn+' карт'); }
+function startFight(p){ p.energy=Math.max(0,calc().energy-statusEnergyPenalty(p)); p.res=0; p.slots=['','']; p.gused={}; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.react=0; fillHand(p,3); plog(p,'Бой начат'); }
 function resMax(){ return C.cls==='knight'? 4+mod(C.stats.will) : C.cls==='rogue'? 9 : 0; }
 function PL(){ const cc=calc(), p=C.play=C.play||{}; const cl=(v,mx,d)=>v==null||isNaN(v)?d:Math.max(0,Math.min(mx,v));
-  if(p.hpMax!=null&&p.hp>=p.hpMax) p.hp=cc.hp; if(p.manaMax!=null&&p.mana>=p.manaMax) p.mana=cc.mana; p.hpMax=cc.hp; p.manaMax=cc.mana; p.energyMax=cc.energy; p.reactMax=cc.react;
-  p.hp=cl(p.hp,cc.hp,cc.hp); p.mana=cl(p.mana,cc.mana,cc.mana); p.energy=cl(p.energy,cc.energy,cc.energy); p.res=cl(p.res,Math.max(resMax(),0),0); p.stance=cl(p.stance,3,0); p.react=cl(p.react,cc.react,0); p.fav=cl(p.fav,3,0);
+  if(p.hpMax!=null&&p.hp>=p.hpMax) p.hp=cc.hp; if(p.manaMax!=null&&p.mana>=p.manaMax) p.mana=cc.mana; p.hpMax=cc.hp; p.manaMax=cc.mana; p.energyMax=Math.max(0,cc.energy-statusEnergyPenalty(p)); p.reactMax=cc.react;
+  p.hp=cl(p.hp,cc.hp,cc.hp); p.mana=cl(p.mana,cc.mana,cc.mana); p.energy=cl(p.energy,p.energyMax,p.energyMax); p.res=cl(p.res,Math.max(resMax(),0),0); p.stance=cl(p.stance,3,0); p.react=cl(p.react,cc.react,0); p.fav=cl(p.fav,3,0); p.tempHp=cl(p.tempHp,99,0);
+  if(!Array.isArray(p.undo)) p.undo=[]; p.undo=p.undo.slice(-25);
   if(!Array.isArray(p.slots)) p.slots=['','']; if(!p.out||typeof p.out!=='object') p.out={}; p.dark=cl(p.dark,6,0); if(!p.cb||!Array.isArray(p.cb.hand)) p.cb={hand:[],disc:[]}; p.marks=Math.max(0,+p.marks||0); p.vekha=!!p.vekha; if(!Array.isArray(C.gifts)) C.gifts=[]; C.gifts=C.gifts.filter(n=>GIFTS.some(g=>g.g===n)); if(!Array.isArray(p.carry)) p.carry=[]; p.carry=p.carry.filter(n=>C.gifts.includes(n)).slice(0,3); if(!p.gused||typeof p.gused!=='object') p.gused={}; p.locked=!!p.locked&&p.carry.length>0; if(typeof p.notes!=='string') p.notes=''; if(!Array.isArray(p.statuses)) p.statuses=[];
   p.statuses=p.statuses.filter(s=>s&&s.n).map(s=>({n:String(s.n).slice(0,40),turns:Math.max(1,Math.min(9,+s.turns||1))}));
   if(typeof p.scars==='number') p.scars=Array(Math.min(3,p.scars)).fill('Иное');
@@ -8355,7 +8370,7 @@ function applyHero(d){
     Object.assign(C,d,keep,{lvl:lv}); if(!WEAPONS[C.weapon]) C.weapon='wand'; if(C.armor==='cloth') C.armor='light'; if(!ARMORS[C.armor]) C.armor='none';
     for(const k in SN){ C.stats[k]=Math.max(0,Math.min(40,+C.stats[k]||0)); } if(Array.isArray(d.pas)&&d.pas.length===15) savePas(C.cls,d.pas.map(x=>x>=0&&x<3?x:0));
     fixArmor(); fixWeapon(); derive(); fixBr(); fixDeck(); PL(); return true; }catch(e){ return false; } }
-function saveHero(){ try{ const d={...C}; delete d.tab; delete d.step; LS.set(HK,JSON.stringify(d)); }catch(e){} try{ if(window.GGAcc&&GGAcc.onHeroChange) GGAcc.onHeroChange(); }catch(e){} }
+function saveHero(){ try{ const d={...C}; if(d.play){ d.play=Object.assign({},d.play); delete d.play.undo; } delete d.tab; delete d.step; LS.set(HK,JSON.stringify(d)); }catch(e){} try{ if(window.GGAcc&&GGAcc.onHeroChange) GGAcc.onHeroChange(); }catch(e){} }
 function loadHero(){ try{ applyHero(JSON.parse(LS.get(HK)||'null')); }catch(e){} }
 function coreCards(){ const n=CLASSES[C.cls].name; return CARDS.filter(c=>c.cls===n && c.st==='Ядро'); }
 function bcard(c,n){
@@ -8564,15 +8579,17 @@ function resBlock(p){
 }
 function totalBlock(p,cc,dc){
   const hitStat=cc.W[5]==='e'?'Эфир':'Проворство';
-  const hitMod=cc.W[5]==='e'?cc.m.ether:cc.m.agility;
+  const hitPen=statusHitPenalty(p), defPen=statusDefensePenalty(p);
+  const hitMod=(cc.W[5]==='e'?cc.m.ether:cc.m.agility)-hitPen;
   const stanceDef=(C.cls==='warrior'&&p.stance===1)?-2:(C.cls==='warrior'&&p.stance===2)?3:0;
+  const defense=cc.ac+stanceDef-defPen;
   const stanceCube=(C.cls==='warrior'&&p.stance===1)?1:0;
   const wd=(((WPROG[C.weapon]||[])[cc.ti-1]||cc.W[3])+'');
   const mm=wd.match(/(\d*)d(\d+)/);
   const n=(mm?(mm[1]?+mm[1]:1):0)+(cc.thr||0)+stanceCube; // множитель оружия действует на результат броска, не на число кубов
   const crit=(C.cls==='warrior'&&p.stance===1)?'19–20':'20';
   const stNote=(C.cls==='warrior'&&p.stance===1)?'Натиск: +1 куб урона, Защита −2':(C.cls==='warrior'&&p.stance===2)?'Гарда: Защита +3, +1 куб Блока':(C.cls==='warrior'&&p.stance===3)?'Хватка: опрокидывание':'без стойки';
-  return '<div class="sec"><h3>Итого в бою <small>'+esc(stNote)+'</small></h3><div class="kv"><div><span>Попадание</span><b>d20 '+sg(hitMod+(cc.acc||0))+' <small>('+hitStat+(cc.acc?' +'+cc.acc+' Точность':'')+')</small></b></div><div><span>Урон</span><b>'+n+' куб. d'+(mm?mm[2]:'')+(cc.wm!==1?' ×'+String(cc.wm).replace('.',','):'')+' + '+cc.wmod+' Мод'+(cc.qw?' + '+cc.qw+' кач.':'')+'</b></div><div><span>Защита</span><b>'+(cc.ac+stanceDef)+(stanceDef?' <small>('+cc.ac+sg(stanceDef)+' стойка)</small>':'')+'</b></div><div><span>Маг. защита</span><b>'+cc.mac+'</b></div><div><span>Крит</span><b>'+crit+'</b></div><div><span>Реакций за раунд</span><b>'+cc.react+'</b></div><div><span>Инициатива</span><b>d20 + '+C.lvl+'</b></div><div><span>Восст. маны</span><b>'+sg(cc.m.ether)+' / ход</b></div><div><span>Рука</span><b>до 5 карт (6 при Целостности 45)</b></div><div><span>Сложность социальных (С)</span><b>'+dc+'</b></div></div>'+
+  return '<div class="sec"><h3>Итого в бою <small>'+esc(stNote)+'</small></h3><div class="kv"><div><span>Попадание</span><b>d20 '+sg(hitMod+(cc.acc||0))+' <small>('+hitStat+(cc.acc?' +'+cc.acc+' Точность':'')+(hitPen?' −'+hitPen+' статус':'')+')</small></b></div><div><span>Урон</span><b>'+n+' куб. d'+(mm?mm[2]:'')+(cc.wm!==1?' ×'+String(cc.wm).replace('.',','):'')+' + '+cc.wmod+' Мод'+(cc.qw?' + '+cc.qw+' кач.':'')+'</b></div><div><span>Защита</span><b>'+defense+(stanceDef||defPen?' <small>('+cc.ac+sg(stanceDef)+(defPen?' −'+defPen+' статус':'')+')</small>':'')+'</b></div><div><span>Маг. защита</span><b>'+cc.mac+'</b></div><div><span>Крит</span><b>'+crit+'</b></div><div><span>Реакций за раунд</span><b>'+cc.react+'</b></div><div><span>Инициатива</span><b>d20 + '+C.lvl+'</b></div><div><span>Восст. маны</span><b>'+sg(cc.m.ether)+' / ход</b></div><div><span>Рука</span><b>до 5 карт (6 при Целостности 45)</b></div><div><span>Сложность социальных (С)</span><b>'+dc+'</b></div></div>'+
   '<div class="roller noprint"><input id="dice-in" type="text" placeholder="2d8+1d6+3 или 3к6" autocomplete="off"><button type="button" class="btn pri" data-act="roll">Бросить</button><em>кубикатор: d или к, «+3» — постоянный бонус</em></div></div>';
 }
 function cps(p,key,title,inner){
@@ -8659,6 +8676,7 @@ function zeroBlock(p){
 }
 function addScar(type){
   const p=PL(); if(p.dead) return;
+  pushUndo(p);
   const t=type||'Иное';
   p.scars.push(t); plog(p,'Шрам: '+t);
   if(p.scars.length>=4){ p.dead=true; p.hp=0; plog(p,'4-й Шрам — смерть'); }
@@ -8682,6 +8700,84 @@ function pushTable(){
     if(st&&st.cur&&st.cur.charId&&window.GGTable&&GGTable.syncPlay) GGTable.syncPlay(st.cur.charId,C.play);
   }catch(e){}
 }
+function statusHitPenalty(p){ const st=Array.isArray(p&&p.statuses)?p.statuses:[]; return (st.some(s=>s.n==='Яд')?2:0)+st.filter(s=>s.n==='Страх').length*2; }
+function statusDefensePenalty(p){ return (Array.isArray(p&&p.statuses)?p.statuses:[]).some(s=>s.n==='Опрокинут')?2:0; }
+function statusEnergyPenalty(p){ return (Array.isArray(p&&p.statuses)?p.statuses:[]).some(s=>s.n==='Оглушение')?1:0; }
+function clonePlay(p){ const d=JSON.parse(JSON.stringify(p||{})); delete d.undo; return d; }
+function pushUndo(p){ p=p||PL(); if(!Array.isArray(p.undo)) p.undo=[]; p.undo.push(clonePlay(p)); if(p.undo.length>25) p.undo.shift(); }
+function undoPlay(){
+  const p=PL(); if(!p.undo||!p.undo.length){ bldToast('Нечего отменять',true); return; }
+  const prev=p.undo.pop(), stack=p.undo;
+  C.play=Object.assign({},prev,{undo:stack}); PL(); plog(C.play,'Отмена последнего действия'); render(); pushTable();
+}
+function quickActions(p,cc){
+  const hitPen=statusHitPenalty(p), defPen=statusDefensePenalty(p);
+  const hit=(cc.W[5]==='e'?cc.m.ether:cc.m.agility)+(cc.acc||0)-hitPen;
+  const def=cc.ac+((C.cls==='warrior'&&p.stance===1)?-2:(C.cls==='warrior'&&p.stance===2)?3:0)-defPen;
+  const undoN=(p.undo&&p.undo.length)||0;
+  return '<div class="quick-actions noprint"><div class="qa-h">Быстрые броски <small>'+esc(C.name||'герой')+' · Защита '+def+(hitPen?' · штраф к попаданию −'+hitPen:'')+'</small></div><div class="qa-row">'+
+    '<button type="button" data-act="roll-attack">Атака <small>d20 '+sg(hit)+'</small></button>'+
+    '<button type="button" data-act="roll-damage">Урон</button>'+
+    '<button type="button" data-act="roll-block">Блок</button>'+
+    '<select id="save-stat" aria-label="Характеристика спасброска">'+Object.keys(SN).map(k=>'<option value="'+k+'"'+(k==='vitality'?' selected':'')+'>'+SN[k]+'</option>').join('')+'</select>'+
+    '<button type="button" data-act="roll-save">Спасбросок</button>'+
+    '<button type="button" class="qa-dmg" data-act="damage">Получить урон</button>'+
+    '<button type="button" data-act="undo"'+(undoN?'':' disabled')+'>Отменить'+(undoN?' ('+undoN+')':'')+'</button>'+
+  '</div></div>';
+}
+function damageDice(cc,p){
+  const wd=(((WPROG[C.weapon]||[])[cc.ti-1]||cc.W[3])+'');
+  const mm=wd.match(/(\d*)d(\d+)/); if(!mm) return '';
+  const n=(mm[1]?+mm[1]:1)+(cc.thr||0)+((C.cls==='warrior'&&p.stance===1)?1:0);
+  return n+'d'+mm[2]+(cc.wmod?sg(cc.wmod):'');
+}
+function doBlock(p){
+  const cc=calc();
+  const r1=1+Math.floor(Math.random()*6);
+  const sh=C.shield?1+Math.floor(Math.random()*6):0;
+  const md=Math.max(0,cc.m.vitality);
+  const sum=r1+sh+md;
+  plog(p,'Блок: d6='+r1+(C.shield?' + щит d6='+sh:'')+(md?' + Мод Стойкости '+md:'')+' → сними '+sum+' урона (1 Э из следующего хода, не больше 1 Блока за раунд)');
+}
+let dmgModal;
+function openDamage(){
+  const p=PL(), cc=calc();
+  if(!dmgModal){
+    dmgModal=document.createElement('div'); dmgModal.className='bld-modal'; dmgModal.hidden=true;
+    dmgModal.innerHTML='<div class="box" role="dialog" aria-modal="true"><h3>Получить урон</h3><div class="dmg-form">'+
+      '<label>Входящий урон<input id="dmg-raw" type="number" min="0" step="1" value="0"></label>'+
+      '<label>Срез<input id="dmg-cut" type="number" min="0" step="1" value="0"></label>'+
+      '<label>Щит / Блок<input id="dmg-shield" type="number" min="0" step="1" value="0"></label>'+
+      '<label>Временные HP<input id="dmg-temp" type="number" min="0" step="1" value="0"></label></div>'+
+      '<p class="dmg-preview" id="dmg-preview"></p><div class="row"><button type="button" class="btn" data-m="cancel">Отмена</button><button type="button" class="btn pri" data-m="apply">Применить</button></div></div>';
+    document.body.appendChild(dmgModal);
+    dmgModal.addEventListener('input',updateDamagePreview);
+    dmgModal.addEventListener('click',function(e){
+      const m=e.target.closest('[data-m]'); if(e.target===dmgModal||(m&&m.dataset.m==='cancel')){ dmgModal.hidden=true; return; }
+      if(m&&m.dataset.m==='apply') applyDamage();
+    });
+  }
+  $('#dmg-raw').value=0; $('#dmg-cut').value=cc.srez; $('#dmg-shield').value=0; $('#dmg-temp').value=p.tempHp||0;
+  dmgModal.hidden=false; updateDamagePreview();
+}
+function damageCalc(){
+  const raw=Math.max(0,+$('#dmg-raw').value||0), cut=Math.max(0,+$('#dmg-cut').value||0);
+  const shield=Math.max(0,+$('#dmg-shield').value||0), temp=Math.max(0,+$('#dmg-temp').value||0);
+  const after=Math.max(0,raw-cut-shield), absorbed=Math.min(temp,after), hpLoss=after-absorbed;
+  return {raw,cut,shield,temp,after,absorbed,hpLoss,tempLeft:temp-absorbed};
+}
+function updateDamagePreview(){
+  if(!dmgModal||dmgModal.hidden) return;
+  const d=damageCalc(), el=$('#dmg-preview'); if(!el) return;
+  el.innerHTML='<b>'+d.raw+'</b> − Срез '+d.cut+' − щит '+d.shield+' = <b>'+d.after+'</b>'+(d.absorbed?' · временные HP −'+d.absorbed:'')+' → <b>HP −'+d.hpLoss+'</b>'+(d.tempLeft?' · остаток врем. HP '+d.tempLeft:'');
+}
+function applyDamage(){
+  const p=PL(), d=damageCalc();
+  pushUndo(p);
+  p.tempHp=d.tempLeft; p.hp=Math.max(0,p.hp-d.hpLoss);
+  plog(p,'Урон: '+d.raw+' − '+d.cut+' Срез − '+d.shield+' щит'+(d.absorbed?' − '+d.absorbed+' врем. HP':'')+' → HP −'+d.hpLoss);
+  dmgModal.hidden=true; render(); pushTable();
+}
 function sheet(){
   const cc=calc(), o=ORIGINS[C.origin], sub=o.subs[C.sub], cl=CLASSES[C.cls], left=budget()-spent(), p=PL();
   const dmg = ((WPROG[C.weapon]||[])[cc.ti-1]||cc.W[3])+(cc.wm!==1?' ×'+String(cc.wm).replace('.',','):'')+(cc.thr?' + '+cc.thr+' куб. порога':'')+' '+sg(cc.wmod);
@@ -8693,8 +8789,8 @@ function sheet(){
   '<div class="noprint shbtn"><button type="button" class="btn" data-act="rest" title="HP и Мана полные, карты возвращаются в колоду">Привал</button><button type="button" class="btn pri" data-act="print">Печать / PDF</button></div></div>'+
   (left>0?'<p class="note noprint"><b>Не распределено очков: '+left+'.</b> Распредели их прямо здесь — кнопки +/− в блоке «Характеристики» ниже.</p>':'')+
   zeroBlock(p)+
-  '<div class="vit">'+trk('hp','HP',p.hp,cc.hp,[-5,-1,1,5])+trk('mana','Мана',p.mana,cc.mana,[-2,-1,1,2])+trk('energy','Энергия хода',p.energy,cc.energy,[-1,1])+trk('react','Реакции',p.react||0,cc.react,[1])+trk('dark','Помрачение',p.dark,6,[-1,1])+(C.cls==='knight'&&C.ar==='Паладин'?trk('fav','Благоволение',p.fav||0,3,[-1,1]):'')+resBlock(p)+'</div>'+
-  statusBlock(p)+scarBlock(p)+  cps(p,'prog','Возвышение '+C.lvl+' · пассивки <small class="noprint">разверни: путь к следующему Возвышению и выбор пассивок а/б/в</small>', progInner(p)+pasChips()+'<div class="bc pasc">'+passList().map(q=>'<p><b>Возв. '+q[0]+'. '+esc(q[1])+'.</b> '+esc(q[2])+'</p>').join('')+'</div>')+
+  '<div class="vit">'+trk('hp','HP',p.hp,cc.hp,[-5,-1,1,5])+(p.tempHp?trk('tempHp','Временные HP',p.tempHp,99,[-1,1]):'')+trk('mana','Мана',p.mana,cc.mana,[-2,-1,1,2])+trk('energy','Энергия хода',p.energy,p.energyMax||cc.energy,[-1,1])+trk('react','Реакции',p.react||0,cc.react,[1])+trk('dark','Помрачение',p.dark,6,[-1,1])+(C.cls==='knight'&&C.ar==='Паладин'?trk('fav','Благоволение',p.fav||0,3,[-1,1]):'')+resBlock(p)+'</div>'+
+  statusBlock(p)+scarBlock(p)+quickActions(p,cc)+  cps(p,'prog','Возвышение '+C.lvl+' · пассивки <small class="noprint">разверни: путь к следующему Возвышению и выбор пассивок а/б/в</small>', progInner(p)+pasChips()+'<div class="bc pasc">'+passList().map(q=>'<p><b>Возв. '+q[0]+'. '+esc(q[1])+'.</b> '+esc(q[2])+'</p>').join('')+'</div>')+
   totalBlock(p,cc,dc)+
   (C.cls?coreCard(p):'')+
   combatPanel(p)+
@@ -8794,7 +8890,7 @@ function showExport(title,text,fname,mime){
   $('h3',modal).textContent=title; $('textarea',modal).value=text; modal._f=fname; modal._mime=mime; modal.hidden=false;
 }
 root.addEventListener('click',e=>{
-  const dc=e.target.closest('[data-out]'); if(dc){ const p=PL(), n=dc.dataset.out; if(p.out[n]) delete p.out[n]; else p.out[n]=1; dc.classList.toggle('out',!!p.out[n]); saveHero(); return; }
+  const dc=e.target.closest('[data-out]'); if(dc){ const p=PL(), n=dc.dataset.out; pushUndo(p); if(p.out[n]) delete p.out[n]; else p.out[n]=1; dc.classList.toggle('out',!!p.out[n]); saveHero(); pushTable(); return; }
   const t=e.target.closest('button'); if(!t) return; const d=t.dataset;
   if(d.tab){ C.tab=d.tab; render(); }
   else if(d.gf!==undefined){ const n=GIFTS[+d.gf].g, i=C.gifts.indexOf(n); if(i>=0) C.gifts.splice(i,1); else C.gifts.push(n); PL(); render(); }
@@ -8802,24 +8898,30 @@ root.addEventListener('click',e=>{
   else if(d.gu!==undefined){ const p=PL(), g=GIFTS[+d.gu], n=g.g; if(p.gused[n]) delete p.gused[n]; else { p.gused[n]=1; plog(p,'Дар «'+n+'» сыгран'); if(g.cost) addDark(p,1,'Дар Тенемара'); } render(); }
   else if(d.act==='gstart'){ const p=PL(); if(p.carry.length){ p.locked=true; p.gused={}; } render(); }
   else if(d.act==='gend'){ const p=PL(); p.locked=false; p.carry=[]; p.gused={}; render(); }
-  else if(d.tr){ const p=PL(), mx={hp:calc().hp,mana:calc().mana,energy:calc().energy,res:resMax(),dark:6,marks:99,react:calc().react,fav:3}[d.tr]; p[d.tr]=Math.max(0,Math.min(mx,p[d.tr]+(+d.d))); render(); pushTable(); return; }
-  else if(d.stn!==undefined){ PL().stance=+d.stn; render(); return; }
-  else if(d.act==='fight'){ const p=PL(); if(p.dead||p.hp<=0){ bldToast('Герой без сознания или мёртв',true); return; } startFight(p); render(); return; }
-  else if(d.act==='draw'){ const p=PL(); drawOne(p); render(); return; }
-  else if(d.act==='block'){ const p=PL(), cc=calc(); const r1=1+Math.floor(Math.random()*6); const sh=C.shield?1+Math.floor(Math.random()*6):0; const mod=Math.max(0,cc.m.vitality); const sum=r1+sh+mod; plog(p,'Блок: d6='+r1+(C.shield?' + щит d6='+sh:'')+(mod?' + Мод Стойкости '+mod:'')+' → сними '+sum+' урона (1 Э из следующего хода, не больше 1 Блока за раунд)'); render(); return; }
-  else if(d.act==='endturn'){ const p=PL(); if(p.dead) return; endTurn(p); render(); pushTable(); return; }
-  else if(d.act==='vekha'){ const p=PL(); p.vekha=!p.vekha; render(); return; }
-  else if(d.act==='lvlup'){ const p=PL(); if(p.dead) return; const nx=C.lvl+1, need=nx<=8?3:4; if(C.lvl<15&&p.marks>=need&&(nx%3!==0||p.vekha)){ p.marks-=need; p.vekha=false; C.lvl=nx; fixDeck(); PL(); plog(p,'Возвышение '+nx+'!'); } render(); return; }
-  else if(d.act==='ccard'){ const p=PL(), c=ccard(); if(c&&p.energy>=c.en){ p.energy-=c.en; plog(p,'Карта класса «'+c.nm+'»: −'+c.en+' Эн.'); const B=C.lvl>=9?2:1; if(C.cls==='knight'){ p.res=Math.min(resMax(),p.res+2); const l=Math.min(4,2*B); p.hp=Math.max(0,p.hp-l); plog(p,'Бремя +2, HP −'+l); } } render(); return; }
+  else if(d.tr){ const p=PL(), mx={hp:calc().hp,mana:calc().mana,energy:calc().energy,tempHp:99,res:resMax(),dark:6,marks:99,react:calc().react,fav:3}[d.tr]; pushUndo(p); p[d.tr]=Math.max(0,Math.min(mx,p[d.tr]+(+d.d))); render(); pushTable(); return; }
+  else if(d.stn!==undefined){ const p=PL(); pushUndo(p); p.stance=+d.stn; render(); pushTable(); return; }
+  else if(d.act==='fight'){ const p=PL(); if(p.dead||p.hp<=0){ bldToast('Герой без сознания или мёртв',true); return; } pushUndo(p); startFight(p); render(); pushTable(); return; }
+  else if(d.act==='draw'){ const p=PL(); pushUndo(p); drawOne(p); render(); return; }
+  else if(d.act==='block'){ const p=PL(); pushUndo(p); doBlock(p); render(); return; }
+  else if(d.act==='endturn'){ const p=PL(); if(p.dead) return; pushUndo(p); endTurn(p); render(); pushTable(); return; }
+  else if(d.act==='vekha'){ const p=PL(); pushUndo(p); p.vekha=!p.vekha; render(); return; }
+  else if(d.act==='lvlup'){ const p=PL(); if(p.dead) return; const nx=C.lvl+1, need=nx<=8?3:4; if(C.lvl<15&&p.marks>=need&&(nx%3!==0||p.vekha)){ pushUndo(p); p.marks-=need; p.vekha=false; C.lvl=nx; fixDeck(); PL(); plog(p,'Возвышение '+nx+'!'); } render(); return; }
+  else if(d.act==='ccard'){ const p=PL(), c=ccard(); if(c&&p.energy>=c.en){ pushUndo(p); p.energy-=c.en; plog(p,'Карта класса «'+c.nm+'»: −'+c.en+' Эн.'); const B=C.lvl>=9?2:1; if(C.cls==='knight'){ p.res=Math.min(resMax(),p.res+2); const l=Math.min(4,2*B); p.hp=Math.max(0,p.hp-l); plog(p,'Бремя +2, HP −'+l); } } render(); pushTable(); return; }
   else if(d.cps!==undefined){ const p=PL(); p.ui=p.ui||{}; p.ui[d.cps]=!p.ui[d.cps]; render(); return; }
-  else if(d.ps!==undefined){ const [n,i]=d.ps.split('|'); playSide(PL(),n,+i); render(); return; }
+  else if(d.ps!==undefined){ const [n,i]=d.ps.split('|'), p=PL(); pushUndo(p); playSide(p,n,+i); render(); pushTable(); return; }
   else if(d.act==='roll'){ const p=PL(), inp=$('#dice-in',root); const v=inp?inp.value:''; const r=rollStr(v); if(r) plog(p,'Бросок '+v+': итого '+r.total+'  ('+r.det+')'); render(); return; }
-  else if(d.pd!==undefined){ const p=PL(); p.cb.hand=p.cb.hand.filter(n=>n!==d.pd); p.cb.disc.push(d.pd); plog(p,'«'+d.pd+'» в сброс'); render(); return; }
-  else if(d.sts!==undefined){ const p=PL(), parts=d.sts.split('|'), idx=+parts[0], op=parts[1], s=p.statuses[idx]; if(!s) return; if(op==='x'){ p.statuses.splice(idx,1); plog(p,'Снят статус: '+s.n); } else { const rule=STATUS_RULES.find(x=>x.n===s.n); s.turns=Math.max(0,Math.min(rule?rule.max:9,(+s.turns||1)+(op==='1'?1:-1))); if(s.turns<=0){ p.statuses.splice(idx,1); plog(p,'Статус закончился: '+s.n); } else plog(p,'Статус '+s.n+': '+s.turns); } render(); pushTable(); return; }
-  else if(d.addst!==undefined){ const p=PL(), n=d.addst, rule=STATUS_RULES.find(x=>x.n===n), ex=p.statuses.find(s=>s.n===n); if(ex) ex.turns=Math.min(rule?rule.max:9,(+ex.turns||1)+1); else p.statuses.push({n:n,turns:1}); plog(p,'Статус: '+n); render(); pushTable(); return; }
+  else if(d.pd!==undefined){ const p=PL(); pushUndo(p); p.cb.hand=p.cb.hand.filter(n=>n!==d.pd); p.cb.disc.push(d.pd); plog(p,'«'+d.pd+'» в сброс'); render(); pushTable(); return; }
+  else if(d.sts!==undefined){ const p=PL(), parts=d.sts.split('|'), idx=+parts[0], op=parts[1], s=p.statuses[idx]; if(!s) return; pushUndo(p); if(op==='x'){ p.statuses.splice(idx,1); plog(p,'Снят статус: '+s.n); } else { const rule=STATUS_RULES.find(x=>x.n===s.n); s.turns=Math.max(0,Math.min(rule?rule.max:9,(+s.turns||1)+(op==='1'?1:-1))); if(s.turns<=0){ p.statuses.splice(idx,1); plog(p,'Статус закончился: '+s.n); } else plog(p,'Статус '+s.n+': '+s.turns); } render(); pushTable(); return; }
+  else if(d.addst!==undefined){ const p=PL(), n=d.addst, rule=STATUS_RULES.find(x=>x.n===n), ex=p.statuses.find(s=>s.n===n); pushUndo(p); if(ex) ex.turns=Math.min(rule?rule.max:9,(+ex.turns||1)+1); else p.statuses.push({n:n,turns:1}); plog(p,'Статус: '+n); render(); pushTable(); return; }
+  else if(d.act==='roll-attack'){ const p=PL(), cc=calc(); const pen=statusHitPenalty(p), m=(cc.W[5]==='e'?cc.m.ether:cc.m.agility)+(cc.acc||0)-pen; const r=rollStr('1d20'+sg(m)); if(r) plog(p,'Атака: d20'+sg(m)+' = '+r.total+' ('+r.det+')'+(pen?' · штраф статусов −'+pen:'')); render(); pushTable(); return; }
+  else if(d.act==='roll-damage'){ const p=PL(), cc=calc(), str=damageDice(cc,p), r=str?rollStr(str):null; if(r){ const total=cc.wm!==1?Math.floor(r.total*cc.wm):r.total; plog(p,'Урон: '+str+' = '+r.total+(cc.wm!==1?' ×'+String(cc.wm).replace('.',',')+' = '+total:'')+' ('+r.det+')'); } render(); pushTable(); return; }
+  else if(d.act==='roll-block'){ const p=PL(); pushUndo(p); doBlock(p); render(); return; }
+  else if(d.act==='roll-save'){ const p=PL(), sel=$('#save-stat'), k=sel?sel.value:'vitality', m=mod(C.stats[k]||0), r=rollStr('1d20'+sg(m)); if(r) plog(p,'Спасбросок '+SN[k]+': d20'+sg(m)+' = '+r.total+' ('+r.det+')'); render(); pushTable(); return; }
+  else if(d.act==='damage'){ openDamage(); return; }
+  else if(d.act==='undo'){ undoPlay(); return; }
   else if(d.act==='addscar'){ const sel=$('#scar-type',root); addScar(sel?sel.value:'Иное'); return; }
-  else if(d.act==='stabilize'){ const p=PL(); if(p.dead) return; p.scars.push('Иное'); plog(p,'Стабилизация: Шрам'); if(p.scars.length>=4){ p.dead=true; p.hp=0; plog(p,'4-й Шрам — смерть'); } else { p.hp=1; addDark(p,1,'стабилизация'); } render(); pushTable(); return; }
-  else if(d.act==='rest'){ const p=PL(); if(p.dead){ bldToast('Герой мёртв — Привал не поднимет его',true); return; } if(!confirm('Привал восстановит HP, ману и Энергию, снимет один Шрам, уберёт статусы и вернёт карты. Продолжить?')) return; const cc=calc(); if(p.scars.length){ p.scars.pop(); plog(p,'Привал: снят Шрам'); } p.statuses=[]; p.hp=cc.hp; p.mana=cc.mana; p.energy=cc.energy; p.react=0; if(C.cls==='knight'&&C.ar==='Паладин') p.fav=1; p.res=0; p.slots=['','']; p.out={}; p.stance=0; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.gused={}; plog(p,'Привал'); render(); pushTable(); return; }
+  else if(d.act==='stabilize'){ const p=PL(); if(p.dead) return; pushUndo(p); p.scars.push('Иное'); plog(p,'Стабилизация: Шрам'); if(p.scars.length>=4){ p.dead=true; p.hp=0; plog(p,'4-й Шрам — смерть'); } else { p.hp=1; addDark(p,1,'стабилизация'); } render(); pushTable(); return; }
+  else if(d.act==='rest'){ const p=PL(); if(p.dead){ bldToast('Герой мёртв — Привал не поднимет его',true); return; } if(!confirm('Привал восстановит HP, ману и Энергию, снимет один Шрам, уберёт статусы и вернёт карты. Продолжить?')) return; pushUndo(p); const cc=calc(); if(p.scars.length){ p.scars.pop(); plog(p,'Привал: снят Шрам'); } p.statuses=[]; p.tempHp=0; p.hp=cc.hp; p.mana=cc.mana; p.energy=cc.energy; p.react=0; if(C.cls==='knight'&&C.ar==='Паладин') p.fav=1; p.res=0; p.slots=['','']; p.out={}; p.stance=0; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.gused={}; plog(p,'Привал'); render(); pushTable(); return; }
   else if(d.act==='print'){ window.print(); return; }
   else if(d.act==='import'){ let f=$('#impf'); if(!f){ f=document.createElement('input'); f.type='file'; f.accept='.json,application/json'; f.id='impf'; f.hidden=true; document.body.appendChild(f); f.onchange=()=>{ const r=new FileReader(); r.onload=()=>{ let ok=false; try{ ok=applyHero(JSON.parse(r.result)); }catch(x){} if(ok){ C.tab='sheet'; render(); } else alert('Не удалось прочитать файл героя.'); }; if(f.files[0]) r.readAsText(f.files[0]); f.value=''; }; } f.click(); return; }
   else if(d.qpreset){ if(window.GGAcc&&GGAcc.startPreset) GGAcc.startPreset(d.qpreset); else if(window.GGHero) GGHero.preset(d.qpreset); }
@@ -8835,7 +8937,7 @@ root.addEventListener('click',e=>{
   else if(d.act==='pasrec') setPasPath(REC_PAS[C.cls]);
   else if(d.act==='paspath') setPasPath(d.p);
   else if(d.act==='shuffle') shuffle();
-  else if(d.act==='json'){ const data={...C}; delete data.tab; delete data.step; data.pas=loadPas(C.cls); showExport('JSON героя',JSON.stringify(data,null,2),(C.name||'hero')+'_godgrave.json','application/json'); }
+  else if(d.act==='json'){ const data={...C}; delete data.tab; delete data.step; if(data.play) delete data.play.undo; data.pas=loadPas(C.cls); showExport('JSON героя',JSON.stringify(data,null,2),(C.name||'hero')+'_godgrave.json','application/json'); }
   else if(d.act==='scroll') showExport('Свиток героя',report(),(C.name||'hero')+'_godgrave.txt','text/plain');
   else if(d.o){ const prev=C.origin; C.origin=d.o; if(prev==='krytrim'&&d.o!=='krytrim'){ C.stats.will=0; C.stats.gift=0; C.stats.ether=0; } C.sub=Object.keys(ORIGINS[d.o].subs)[0]; fixArmor(); fixWeapon(); derive(); render(); }
   else if(d.sub){ C.sub=d.sub; render(); }
@@ -8870,6 +8972,7 @@ const HERO_PRESETS = {
 function heroSnapshot(){
   const d=JSON.parse(JSON.stringify(C));
   delete d.tab; delete d.step;
+  if(d.play) delete d.play.undo;
   d.pas=loadPas(C.cls);
   return d;
 }
@@ -10030,6 +10133,7 @@ body.acc-open{overflow:hidden}
 .tbl-roombar input{height:34px;width:150px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--fg);padding:0 9px;font:13px var(--font-ui);text-transform:uppercase}
 .tbl-roombar .btn{min-height:34px;padding:6px 10px;font-size:12px}
 .tbl-members{flex:1 1 240px;min-width:140px}
+.tbl-temp{color:#8fbf7a;font:600 12px var(--font-ui);margin-left:4px}
 .gtp{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 13px;margin:0 0 16px}
 #gen-table-panel{scroll-margin-top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 12px)}
 .gtp.empty{color:var(--muted);font:12px var(--font-ui)}
@@ -10238,7 +10342,7 @@ body.acc-open{overflow:hidden}
       '<div class="tbl-head"><div><b>'+esc(c.name)+'</b><small>'+
         (isHero?('Герой · '+esc(c.clsName||CLS[c.cls]||'')+' · Возвышение '+esc(c.lvl||1)+(c.ownerLogin?' · @'+esc(c.ownerLogin):'')+(c.scars&&c.scars.length?' · Шрамы '+c.scars.length:'')):('Враг · '+esc(c.tier||'')+' · '+esc(c.role||'')))+
       '</small></div>'+(cur?'<span class="tbl-cur">ходит</span>':'')+'</div>'+
-      '<div class="tbl-hp"><small>HP</small><input type="number" data-hp="'+c.id+'" value="'+num(c.hp,0)+'" min="0" max="'+num(c.hpMax,1)+'"><span>/ '+num(c.hpMax,1)+'</span>'+
+      '<div class="tbl-hp"><small>HP</small><input type="number" data-hp="'+c.id+'" value="'+num(c.hp,0)+'" min="0" max="'+num(c.hpMax,1)+'"><span>/ '+num(c.hpMax,1)+'</span>'+(num(c.tempHp,0)?'<span class="tbl-temp">+'+num(c.tempHp,0)+'</span>':'')+
         '<span class="tbl-dmg">'+
           '<button type="button" data-dmg="'+c.id+'|-1">−1</button>'+
           '<button type="button" data-dmg="'+c.id+'|-5">−5</button>'+
@@ -10380,7 +10484,7 @@ body.acc-open{overflow:hidden}
       if(!me||me.login!==c.ownerLogin) return;
     }
     c.data=c.data||{};
-    c.data.play=Object.assign({},c.data.play||{},{hp:c.hp,hpMax:c.hpMax,mana:c.mana,manaMax:c.manaMax,energy:c.energy,energyMax:c.energyMax,dark:num(c.dark,0),marks:num(c.marks,0),statuses:c.statuses||[],scars:c.scars||[]});
+    c.data.play=Object.assign({},c.data.play||{},{hp:c.hp,hpMax:c.hpMax,mana:c.mana,manaMax:c.manaMax,energy:c.energy,energyMax:c.energyMax,dark:num(c.dark,0),marks:num(c.marks,0),tempHp:num(c.tempHp,0),statuses:c.statuses||[],scars:c.scars||[]});
     clearTimeout(syncTimers[c.charId]);
     syncTimers[c.charId]=setTimeout(function(){
       GGAcc.saveCharacter(c.charId,c.data).catch(function(){});
@@ -10388,15 +10492,16 @@ body.acc-open{overflow:hidden}
   }
   function syncPlay(charId, play){
     if(!play) return;
+    const clean=Object.assign({},play); delete clean.undo;
     T.combatants.forEach(function(c){
       if(c.kind==='hero'&&String(c.charId)===String(charId)){
         c.hp=num(play.hp,c.hp); c.hpMax=num(play.hpMax,c.hpMax);
         c.mana=num(play.mana,c.mana); c.manaMax=num(play.manaMax,c.manaMax);
         c.energy=num(play.energy,c.energy); c.energyMax=num(play.energyMax,c.energyMax);
-        c.dark=num(play.dark,0); c.marks=num(play.marks,0);
+        c.dark=num(play.dark,0); c.marks=num(play.marks,0); c.tempHp=num(play.tempHp,0);
         c.scars=Array.isArray(play.scars)?play.scars.slice(0,4):[];
         c.statuses=Array.isArray(play.statuses)?play.statuses.map(function(s){ return {n:s.n,turns:s.turns}; }):[];
-        c.data=c.data||{}; c.data.play=Object.assign({},c.data.play||{},play);
+        c.data=c.data||{}; c.data.play=Object.assign({},c.data.play||{},clean);
       }
     });
     save(); render();
@@ -10476,7 +10581,7 @@ body.acc-open{overflow:hidden}
     var energy=num(play.energy,4), energyMax=num(play.energyMax,Math.max(4,energy));
     var c={id:uid('h'),kind:'hero',charId:charId==null?null:+charId,name:name||data.name||'Герой',cls:data.cls,clsName:CLS[data.cls]||'',lvl:num(data.lvl,1),
       ownerLogin:owner,
-      init:0,hp:hp,hpMax:hpMax,mana:mana,manaMax:manaMax,energy:energy,energyMax:energyMax,dark:num(play.dark,0),marks:num(play.marks,0),scars:Array.isArray(play.scars)?play.scars.slice(0,4):[],
+      init:0,hp:hp,hpMax:hpMax,mana:mana,manaMax:manaMax,energy:energy,energyMax:energyMax,dark:num(play.dark,0),marks:num(play.marks,0),tempHp:num(play.tempHp,0),scars:Array.isArray(play.scars)?play.scars.slice(0,4):[],
       statuses:Array.isArray(play.statuses)?play.statuses.map(function(s){ return {n:s.n,turns:s.turns}; }):[],data:data};
     c.init=rollInit(c);
     T.combatants.push(c);
