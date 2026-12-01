@@ -7929,7 +7929,7 @@ function wCard(w){
   '<div class="cx-stats">'+stat('Урон',esc(w.dice))+stat('Среднее',w.avg)+stat('Точность','+'+w.acc)+stat('Аффиксов',w.aff)+'</div>'+
   '<p class="cx-line"><b>Требование:</b> '+esc(w.req)+'</p>'+
   (w.props?'<p class="cx-line"><b>Свойства:</b> '+esc(w.props)+'</p>':'')+
-  (w.prop?'<p class="cx-special"><b>Особое:</b> '+esc(w.prop)+'</p><p class="cx-lore">'+esc(w.origin)+'</p>':'')+
+  (w.prop?'<p class="cx-special"><b>Особое:</b> '+esc(w.prop.replace(/^Особое:\s*/,''))+'</p><p class="cx-lore">'+esc(w.origin)+'</p>':'')+
   '<footer>'+esc(w.q)+' · '+(w.price==='—'?'не продаётся':esc(w.price)+' Праха')+'</footer></article>';
 }
 function aCard(a){
