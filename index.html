@@ -346,6 +346,8 @@ blockquote.note p{margin:.3em 0}
 .bld .scar b{display:block;color:var(--accent);font:600 10px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
 .bld .scar small{display:block;color:var(--fg);font:11.5px/1.35 var(--font-ui)}
 .bld .scar em{display:block;color:#d07860;font:10.5px/1.35 var(--font-ui);font-style:normal;margin-top:2px}
+.bld .scar button{float:right;margin-top:-18px;width:20px;height:20px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--muted);cursor:pointer;padding:0;font:12px/1 var(--font-ui)}
+.bld .scar button:hover{border-color:#d07860;color:#d07860}
 .bld .scar-ctl{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .bld .scar-ctl select{min-height:32px;background:var(--bg);border:1px solid var(--line);border-radius:5px;color:var(--fg);font:12px var(--font-ui);padding:0 6px}
 .bld .zero-banner,.bld .death-banner{border:1px solid rgba(208,120,96,.55);background:rgba(208,120,96,.08);border-radius:8px;padding:10px 12px;margin:0 0 12px;font:12.5px/1.5 var(--font-ui);color:var(--fg)}
@@ -8728,7 +8730,7 @@ function statusBlock(p){
 function scarBlock(p){
   const s=p.scars||[];
   return '<div class="scar-block"><h3>Шрамы <small>'+s.length+' / 4 · четвёртый — смерть</small></h3><div class="scars">'+
-    [0,1,2,3].map(i=>'<div class="scar'+(s[i]?' full':'')+'"><b>Шрам '+(i+1)+'</b>'+(s[i]?esc(s[i].type)+'<small>'+esc(s[i].n||'эффект не выбран')+'</small><em>'+esc(s[i].t||'')+'</em>':'пусто')+'</div>').join('')+'</div>'+
+    [0,1,2,3].map(i=>'<div class="scar'+(s[i]?' full':'')+'"><b>Шрам '+(i+1)+'</b>'+(s[i]?esc(s[i].type)+'<small>'+esc(s[i].n||'эффект не выбран')+'</small><em>'+esc(s[i].t||'')+'</em><button type="button" class="noprint" data-removescar="'+i+'" aria-label="Убрать Шрам">×</button>':'пусто')+'</div>').join('')+'</div>'+
     (p.dead?'<p class="note">Герой мёртв. Четвёртый Шрам.</p>':'<div class="scar-ctl noprint"><select id="scar-type" aria-label="Тип Шрама">'+SCAR_TYPES.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('')+'</select><select id="scar-effect" aria-label="Эффект Шрама">'+scarOptions(SCAR_TYPES[0],-1)+'</select><button type="button" class="btn" data-act="addscar">Получить Шрам</button><span class="acc-hint">d6 выбирает эффект; Привал снимает один.</span></div>')+'</div>';
 }
 function zeroBlock(p){
@@ -8993,6 +8995,7 @@ root.addEventListener('click',e=>{
   else if(d.act==='roll-save'){ const p=PL(), sel=$('#save-stat'), k=sel?sel.value:'vitality', m=eCheck(k), r=rollStr('1d20'+sg(m)); if(r) plog(p,'Спасбросок '+SN[k]+': d20'+sg(m)+' = '+r.total+' ('+r.det+')'); render(); pushTable(); return; }
   else if(d.act==='damage'){ openDamage(); return; }
   else if(d.act==='undo'){ undoPlay(); return; }
+  else if(d.removescar!==undefined){ const p=PL(), i=+d.removescar; if(!p.scars[i]) return; pushUndo(p); const s=p.scars.splice(i,1)[0]; if(p.dead&&p.scars.length<4){ p.dead=false; p.hp=Math.max(1,p.hp); } plog(p,'Убран Шрам: '+s.n+' — '+s.t); render(); pushTable(); return; }
   else if(d.act==='addscar'){ const ts=$('#scar-type',root), es=$('#scar-effect',root); addScar(ts?ts.value:'Иное',es?+es.value:-1); return; }
   else if(d.act==='stabilize'){ const p=PL(); if(p.dead) return; pushUndo(p); const rec=makeScar('Иное',-1); p.scars.push(rec); plog(p,'Стабилизация: Шрам '+rec.n+' — '+rec.t); if(p.scars.length>=4){ p.dead=true; p.hp=0; plog(p,'4-й Шрам — смерть'); } else { p.hp=1; addDark(p,1,'стабилизация'); } render(); pushTable(); return; }
   else if(d.act==='rest'){ const p=PL(); if(p.dead){ bldToast('Герой мёртв — Привал не поднимет его',true); return; } if(!confirm('Привал восстановит HP, ману и Энергию, снимет один Шрам, уберёт статусы и вернёт карты. Продолжить?')) return; pushUndo(p); if(p.scars.length){ p.scars.pop(); plog(p,'Привал: снят Шрам'); } const cc=playCalc(); p.statuses=[]; p.tempHp=0; p.hp=cc.hp; p.mana=cc.mana; p.energy=cc.energy; p.react=0; if(C.cls==='knight'&&C.ar==='Паладин') p.fav=1; p.res=0; p.slots=['','']; p.out={}; p.stance=0; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.gused={}; plog(p,'Привал'); render(); pushTable(); return; }
