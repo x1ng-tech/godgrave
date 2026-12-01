@@ -7986,11 +7986,14 @@ function wCard(w){
   if(props.indexOf('Мана') >= 0 && props.some(function(s){return /^Мана \+/.test(s);})) props = props.filter(function(s){return s !== 'Мана';});
   const isFocus = w.cat === 'Фокус';
   const rng = (w.rng==='—'||w.rng==='-') ? 'вплотную' : 'дальность '+esc(w.rng);
+  const ranged = props.indexOf('Дальнобойное') >= 0 || props.indexOf('Метательное') >= 0;
+  const cells = function(n){ var v=String(n); return /^[234]$/.test(v) ? v+' клетки' : v+' клеток'; };
   const summary = isFocus
     ? (w.dice==='d6'
         ? 'Колдуешь через него: кубики Д-сторон — d6, как и без фокуса, но дальше фокус их усиливает.'
         : 'Колдуешь через него: кубики Д-сторон берут его кубик ('+esc(w.dice)+') вместо d6.')
-    : (w.rng && w.rng!=='—' && w.rng!=='1' ? 'Стреляет на '+esc(w.rng)+' клеток. ' : '')
+    : (ranged && w.rng && w.rng!=='—' ? 'Стреляет на '+cells(w.rng)+'. '
+       : (!ranged && w.rng && !/^(—|-|1)$/.test(w.rng) ? 'Достаёт на '+cells(w.rng)+'. ' : ''))
       + 'Бьёт '+esc(w.dice)+', в среднем '+w.avg+', попадание +'+w.acc+'.';
   return '<article class="cx'+(w.tier==='Т5'?' t5':'')+'">'+
   (w.img?'<div class="wx-art"><img src="'+esc(w.img)+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>':'')+
