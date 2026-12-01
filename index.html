@@ -366,6 +366,7 @@ blockquote.note p{margin:.3em 0}
 .bld-modal .dmg-form{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .bld-modal .dmg-form label{display:flex;flex-direction:column;gap:4px;font:11px var(--font-ui);color:var(--muted)}
 .bld-modal .dmg-form input{height:38px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--fg);padding:0 9px;font:14px var(--font-ui)}
+.bld-modal .dmg-form select{height:38px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--fg);padding:0 8px;font:13px var(--font-ui)}
 .bld-modal .dmg-preview{border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:9px 10px;font:12.5px/1.5 var(--font-ui);color:var(--fg);margin:0}
 .bld-modal .dmg-preview b{color:var(--accent)}
 @media(max-width:560px){.bld .scars{grid-template-columns:repeat(2,minmax(0,1fr))}.bld-modal .dmg-form{grid-template-columns:1fr}}
@@ -8396,7 +8397,7 @@ function startFight(p){ p.energy=Math.max(0,playCalc().energy-statusEnergyPenalt
 function resMax(){ return C.cls==='knight'? 4+mod(C.stats.will) : C.cls==='rogue'? 9 : 0; }
 function PL(){ const cc=playCalc(), p=C.play=C.play||{}; const cl=(v,mx,d)=>v==null||isNaN(v)?d:Math.max(0,Math.min(mx,v));
   if(p.hpMax!=null&&p.hp>=p.hpMax) p.hp=cc.hp; if(p.manaMax!=null&&p.mana>=p.manaMax) p.mana=cc.mana; p.hpMax=cc.hp; p.manaMax=cc.mana; p.energyMax=Math.max(0,cc.energy-statusEnergyPenalty(p)); p.reactMax=cc.react;
-  p.hp=cl(p.hp,cc.hp,cc.hp); p.mana=cl(p.mana,cc.mana,cc.mana); p.energy=cl(p.energy,p.energyMax,p.energyMax); p.res=cl(p.res,Math.max(resMax(),0),0); p.stance=cl(p.stance,3,0); p.react=cl(p.react,cc.react,0); p.fav=cl(p.fav,3,0); p.tempHp=cl(p.tempHp,99,0);
+  p.hp=cl(p.hp,cc.hp,cc.hp); p.mana=cl(p.mana,cc.mana,cc.mana); p.energy=cl(p.energy,p.energyMax,p.energyMax); p.res=cl(p.res,Math.max(resMax(),0),0); p.stance=cl(p.stance,3,0); p.react=cl(p.react,cc.react,0); p.fav=cl(p.fav,3,0); p.tempHp=cl(p.tempHp,99,0); if(typeof p.lastDamageType!=='string') p.lastDamageType='';
   if(!Array.isArray(p.undo)) p.undo=[]; p.undo=p.undo.slice(-25);
   if(!Array.isArray(p.slots)) p.slots=['','']; if(!p.out||typeof p.out!=='object') p.out={}; p.dark=cl(p.dark,6,0); if(!p.cb||!Array.isArray(p.cb.hand)) p.cb={hand:[],disc:[]}; p.marks=Math.max(0,+p.marks||0); p.vekha=!!p.vekha; if(!Array.isArray(C.gifts)) C.gifts=[]; C.gifts=C.gifts.filter(n=>GIFTS.some(g=>g.g===n)); if(!Array.isArray(p.carry)) p.carry=[]; p.carry=p.carry.filter(n=>C.gifts.includes(n)).slice(0,3); if(!p.gused||typeof p.gused!=='object') p.gused={}; p.locked=!!p.locked&&p.carry.length>0; if(typeof p.notes!=='string') p.notes=''; if(!Array.isArray(p.statuses)) p.statuses=[];
   p.statuses=p.statuses.filter(s=>s&&s.n).map(s=>({n:String(s.n).slice(0,40),turns:Math.max(1,Math.min(9,+s.turns||1))}));
@@ -8728,15 +8729,15 @@ function statusBlock(p){
     '<details class="sts-help"><summary>Что делают статусы</summary>'+STATUS_RULES.map(s=>'<p><b>'+esc(s.n)+'.</b> '+esc(s.h)+'</p>').join('')+'</details></div>';
 }
 function scarBlock(p){
-  const s=p.scars||[];
+  const s=p.scars||[], dt=SCAR_TYPES.includes(p.lastDamageType)?p.lastDamageType:'Плоть';
   return '<div class="scar-block"><h3>Шрамы <small>'+s.length+' / 4 · четвёртый — смерть</small></h3><div class="scars">'+
     [0,1,2,3].map(i=>'<div class="scar'+(s[i]?' full':'')+'"><b>Шрам '+(i+1)+'</b>'+(s[i]?esc(s[i].type)+'<small>'+esc(s[i].n||'эффект не выбран')+'</small><em>'+esc(s[i].t||'')+'</em><button type="button" class="noprint" data-removescar="'+i+'" aria-label="Убрать Шрам">×</button>':'пусто')+'</div>').join('')+'</div>'+
-    (p.dead?'<p class="note">Герой мёртв. Четвёртый Шрам.</p>':'<div class="scar-ctl noprint"><select id="scar-type" aria-label="Тип Шрама">'+SCAR_TYPES.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('')+'</select><select id="scar-effect" aria-label="Эффект Шрама">'+scarOptions(SCAR_TYPES[0],-1)+'</select><button type="button" class="btn" data-act="addscar">Получить Шрам</button><span class="acc-hint">d6 выбирает эффект; Привал снимает один.</span></div>')+'</div>';
+    (p.dead?'<p class="note">Герой мёртв. Четвёртый Шрам.</p>':'<div class="scar-ctl noprint"><select id="scar-type" aria-label="Тип Шрама">'+SCAR_TYPES.map(t=>'<option value="'+esc(t)+'"'+(t===dt?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select><select id="scar-effect" aria-label="Эффект Шрама">'+scarOptions(dt,-1)+'</select><button type="button" class="btn" data-act="addscar">Добавить Шрам</button><span class="acc-hint">По правилам тип — по последнему урону, эффект — d6; кнопка — ручная правка.</span></div>')+'</div>';
 }
 function zeroBlock(p){
   if(p.dead) return '<div class="death-banner"><b>Мёртв.</b> Четвёртый Шрам. Герой выбывает из игры; вернуть его может только ритуал возвращения.</div>';
   if((+p.hp||0)>0) return '';
-  return '<div class="zero-banner"><b>Без сознания.</b> HP 0. Союзник в 2 клетках может стабилизировать: 1 HP, Шрам и +1 Помрачение. <button type="button" class="btn" data-act="stabilize">Стабилизировать</button></div>';
+  return '<div class="zero-banner"><b>Без сознания.</b> HP 0. Помощь союзника: 1 HP, Шрам и +1 Помрачение. Или свой бросок Стойкости против 10. <button type="button" class="btn" data-act="stabilize">Помощь союзника</button><button type="button" class="btn" data-act="deathsave">Свой бросок</button></div>';
 }
 function scarOptions(type,selected){
   const list=SCAR_TABLE[type]||SCAR_TABLE['Иное'];
@@ -8761,8 +8762,8 @@ function tickStatuses(p){
   const arr=p.statuses||[], notes=[], cold=arr.some(s=>s.n==='Холод');
   for(let i=arr.length-1;i>=0;i--){
     const s=arr[i];
-    if(s.n==='Кровотечение'&&!cold){ const d=2*Math.max(1,+s.turns||1); p.hp=Math.max(0,p.hp-d); notes.push('Кровотечение −'+d+' HP'); }
-    else if(s.n==='Горение'){ p.hp=Math.max(0,p.hp-3); s.turns=(+s.turns||1)-1; notes.push('Горение −3 HP'); if(s.turns<=0) arr.splice(i,1); }
+    if(s.n==='Кровотечение'&&!cold){ const d=2*Math.max(1,+s.turns||1); p.hp=Math.max(0,p.hp-d); p.lastDamageType='Плоть'; notes.push('Кровотечение −'+d+' HP'); }
+    else if(s.n==='Горение'){ p.hp=Math.max(0,p.hp-3); p.lastDamageType='Стихия'; s.turns=(+s.turns||1)-1; notes.push('Горение −3 HP'); if(s.turns<=0) arr.splice(i,1); }
     else if(['Яд','Страх','Оглушение','Сон'].includes(s.n)){ s.turns=(+s.turns||1)-1; if(s.turns<=0) arr.splice(i,1); }
   }
   if(notes.length) plog(p,'Конец хода: '+notes.join(' · '));
@@ -8822,7 +8823,8 @@ function openDamage(){
       '<label>Входящий урон<input id="dmg-raw" type="number" min="0" step="1" value="0"></label>'+
       '<label>Срез<input id="dmg-cut" type="number" min="0" step="1" value="0"></label>'+
       '<label>Щит / Блок<input id="dmg-shield" type="number" min="0" step="1" value="0"></label>'+
-      '<label>Временные HP<input id="dmg-temp" type="number" min="0" step="1" value="0"></label></div>'+
+      '<label>Временные HP<input id="dmg-temp" type="number" min="0" step="1" value="0"></label>'+
+      '<label>Тип урона<select id="dmg-type">'+['Плоть','Стихия','Яд и болезнь','Дух'].map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('')+'</select></label></div>'+
       '<p class="dmg-preview" id="dmg-preview"></p><div class="row"><button type="button" class="btn" data-m="cancel">Отмена</button><button type="button" class="btn pri" data-m="apply">Применить</button></div></div>';
     document.body.appendChild(dmgModal);
     dmgModal.addEventListener('input',updateDamagePreview);
@@ -8832,6 +8834,7 @@ function openDamage(){
     });
   }
   $('#dmg-raw').value=0; $('#dmg-cut').value=cc.srez; $('#dmg-shield').value=0; $('#dmg-temp').value=p.tempHp||0;
+  var dt=$('#dmg-type'); if(dt) dt.value=p.lastDamageType||'Плоть';
   dmgModal.hidden=false; updateDamagePreview();
 }
 function damageCalc(){
@@ -8846,10 +8849,11 @@ function updateDamagePreview(){
   el.innerHTML='<b>'+d.raw+'</b> − Срез '+d.cut+' − щит '+d.shield+' = <b>'+d.after+'</b>'+(d.absorbed?' · временные HP −'+d.absorbed:'')+' → <b>HP −'+d.hpLoss+'</b>'+(d.tempLeft?' · остаток врем. HP '+d.tempLeft:'');
 }
 function applyDamage(){
-  const p=PL(), d=damageCalc();
+  const p=PL(), d=damageCalc(), type=$('#dmg-type')?$('#dmg-type').value:'Плоть';
   pushUndo(p);
+  if(d.raw>0) p.lastDamageType=type;
   p.tempHp=d.tempLeft; p.hp=Math.max(0,p.hp-d.hpLoss);
-  plog(p,'Урон: '+d.raw+' − '+d.cut+' Срез − '+d.shield+' щит'+(d.absorbed?' − '+d.absorbed+' врем. HP':'')+' → HP −'+d.hpLoss);
+  plog(p,'Урон ('+type+'): '+d.raw+' − '+d.cut+' Срез − '+d.shield+' щит'+(d.absorbed?' − '+d.absorbed+' врем. HP':'')+' → HP −'+d.hpLoss);
   dmgModal.hidden=true; render(); pushTable();
 }
 function sheet(){
@@ -8995,9 +8999,10 @@ root.addEventListener('click',e=>{
   else if(d.act==='roll-save'){ const p=PL(), sel=$('#save-stat'), k=sel?sel.value:'vitality', m=eCheck(k), r=rollStr('1d20'+sg(m)); if(r) plog(p,'Спасбросок '+SN[k]+': d20'+sg(m)+' = '+r.total+' ('+r.det+')'); render(); pushTable(); return; }
   else if(d.act==='damage'){ openDamage(); return; }
   else if(d.act==='undo'){ undoPlay(); return; }
-  else if(d.removescar!==undefined){ const p=PL(), i=+d.removescar; if(!p.scars[i]) return; pushUndo(p); const s=p.scars.splice(i,1)[0]; if(p.dead&&p.scars.length<4){ p.dead=false; p.hp=Math.max(1,p.hp); } plog(p,'Убран Шрам: '+s.n+' — '+s.t); render(); pushTable(); return; }
+  else if(d.removescar!==undefined){ const p=PL(), i=+d.removescar; if(!p.scars[i]) return; if(!confirm('Убрать Шрам вручную? По правилам Шрам снимается только на Привале, один за Привал.')) return; pushUndo(p); const s=p.scars.splice(i,1)[0]; if(p.dead&&p.scars.length<4){ p.dead=false; p.hp=Math.max(1,p.hp); } plog(p,'Убран Шрам (правка): '+s.n+' — '+s.t); render(); pushTable(); return; }
   else if(d.act==='addscar'){ const ts=$('#scar-type',root), es=$('#scar-effect',root); addScar(ts?ts.value:'Иное',es?+es.value:-1); return; }
-  else if(d.act==='stabilize'){ const p=PL(); if(p.dead) return; pushUndo(p); const rec=makeScar('Иное',-1); p.scars.push(rec); plog(p,'Стабилизация: Шрам '+rec.n+' — '+rec.t); if(p.scars.length>=4){ p.dead=true; p.hp=0; plog(p,'4-й Шрам — смерть'); } else { p.hp=1; addDark(p,1,'стабилизация'); } render(); pushTable(); return; }
+  else if(d.act==='stabilize'){ const p=PL(); if(p.dead||p.hp>0) return; pushUndo(p); const rec=makeScar(p.lastDamageType||'Плоть',-1); p.scars.push(rec); plog(p,'Стабилизация: Шрам '+rec.type+' — '+rec.n+' — '+rec.t); if(p.scars.length>=4){ p.dead=true; p.hp=0; plog(p,'4-й Шрам — смерть'); } else { p.hp=1; addDark(p,1,'стабилизация'); } render(); pushTable(); return; }
+  else if(d.act==='deathsave'){ const p=PL(); if(p.dead||p.hp>0) return; pushUndo(p); const m=eMod('vitality'), r=rollStr('1d20'+sg(m)); if(!r) return; if(r.total>=10){ const rec=makeScar(p.lastDamageType||'Плоть',-1); p.scars.push(rec); plog(p,'Стойкость '+r.total+' ≥ 10: стабилизация, Шрам '+rec.type+' — '+rec.n); if(p.scars.length>=4){ p.dead=true; p.hp=0; plog(p,'4-й Шрам — смерть'); } else { p.hp=1; addDark(p,1,'стабилизация'); } } else { p.dead=true; p.hp=0; plog(p,'Стойкость '+r.total+' < 10: смерть'); } render(); pushTable(); return; }
   else if(d.act==='rest'){ const p=PL(); if(p.dead){ bldToast('Герой мёртв — Привал не поднимет его',true); return; } if(!confirm('Привал восстановит HP, ману и Энергию, снимет один Шрам, уберёт статусы и вернёт карты. Продолжить?')) return; pushUndo(p); if(p.scars.length){ p.scars.pop(); plog(p,'Привал: снят Шрам'); } const cc=playCalc(); p.statuses=[]; p.tempHp=0; p.hp=cc.hp; p.mana=cc.mana; p.energy=cc.energy; p.react=0; if(C.cls==='knight'&&C.ar==='Паладин') p.fav=1; p.res=0; p.slots=['','']; p.out={}; p.stance=0; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.gused={}; plog(p,'Привал'); render(); pushTable(); return; }
   else if(d.act==='print'){ window.print(); return; }
   else if(d.act==='import'){ let f=$('#impf'); if(!f){ f=document.createElement('input'); f.type='file'; f.accept='.json,application/json'; f.id='impf'; f.hidden=true; document.body.appendChild(f); f.onchange=()=>{ const r=new FileReader(); r.onload=()=>{ let ok=false; try{ ok=applyHero(JSON.parse(r.result)); }catch(x){} if(ok){ C.tab='sheet'; render(); } else alert('Не удалось прочитать файл героя.'); }; if(f.files[0]) r.readAsText(f.files[0]); f.value=''; }; } f.click(); return; }
