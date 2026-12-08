@@ -644,6 +644,20 @@ nav.pn a.next{text-align:right}
 
 .lvctl{display:flex;align-items:center;gap:6px}.lvnum{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
 .pasl{display:grid;gap:10px;max-height:620px;overflow:auto;padding-right:4px;scrollbar-width:thin}.prow{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start}.prow>b{padding-top:8px;color:var(--muted,#999);font-size:.85em}
+.pasgroup{border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:rgba(20,17,24,.25)}
+.pasgroup summary{cursor:pointer;font:600 11px var(--font-ui);letter-spacing:.06em;color:var(--accent);padding:2px 0}
+.pasgroup summary small{font:400 10px var(--font-ui);letter-spacing:0;color:var(--muted);margin-left:6px}
+.pasgroup-body{display:grid;gap:10px;padding-top:8px}
+.deck-tools{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 8px}
+.deck-tools .btn{min-height:30px;padding:4px 9px;font-size:11px}
+.bld .gear-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;border:1px solid rgba(212,175,106,.35);background:var(--accent-soft);border-radius:8px;padding:9px 11px;margin:0 0 10px}
+.bld .gear-bar span{color:var(--muted);font:11.5px var(--font-ui)}
+.bld .gear-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.bld .gear-card{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:9px 10px}
+.bld .gear-card small{display:block;color:var(--muted);font:9px var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
+.bld .gear-card b{display:block;color:var(--fg);font:600 14px/1.3 var(--font-ui);margin:2px 0 3px}
+.bld .gear-card p{margin:0;color:var(--muted);font:11.5px/1.4 var(--font-body)}
+@media(max-width:560px){.bld .gear-cards{grid-template-columns:1fr}}
 .prow .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
 .reel{margin-top:14px}
 .reelstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 12px;-webkit-overflow-scrolling:touch}
@@ -887,7 +901,7 @@ nav.pn a.next{text-align:right}
 <h3 id="mir-8">Рукотворные</h3>
 <p>Восемь видов: <strong>колбовые</strong> (выращены в Артели, по закону имущество), <strong>гомункулы</strong> (малые, из чанов), <strong>химеры</strong> (сшиты из людей и зверей), <strong>шлаковые</strong> (брак со свалок Искровки), <strong>заводные</strong> (механизмы с искрой), <strong>сшитые</strong> (поднятая мёртвая плоть), <strong>хрустальные</strong> (кристаллические разумы из Бельма), <strong>безголосые</strong> (созданные в местах нулевого Наложения). Права у них свои в каждой земле: имущество, народ в становлении или «опыт», как говорит Круг.</p>
 <h3 id="mir-9">Восемь земель Тела</h3>
-<p>Обитаемый мир это несколько областей на теле Бога, каждая размером с созвездие. В каждой тысячи миров. Космос не кончается, и Мастер вправе поселить в области любой мир, какой ему нужен.</p>
+<div class="land-grid"><div class="land-card"><img src="images/lands/l1.jpg" alt="Горн" loading="lazy"><b>Горн</b><span>Сердце, планета-очаг</span></div><div class="land-card"><img src="images/lands/l2.jpg" alt="Бельмо" loading="lazy"><b>Бельмо</b><span>Око, планета-линза</span></div><div class="land-card"><img src="images/lands/l3.jpg" alt="Становая Гряда" loading="lazy"><b>Становая Гряда</b><span>Хребет, горная цепь</span></div><div class="land-card"><img src="images/lands/l4.jpg" alt="Нижние Копи" loading="lazy"><b>Нижние Копи</b><span>Печень, рудный край</span></div><div class="land-card"><img src="images/lands/l5.jpg" alt="Выдох" loading="lazy"><b>Выдох</b><span>Лёгкие, пепельная степь</span></div><div class="land-card"><img src="images/lands/l6.jpg" alt="Жилы" loading="lazy"><b>Жилы</b><span>Вены, речной край</span></div><div class="land-card"><img src="images/lands/l7.jpg" alt="Чело" loading="lazy"><b>Чело</b><span>Череп, плато-крепость</span></div><div class="land-card"><img src="images/lands/l8.jpg" alt="Разлом" loading="lazy"><b>Разлом</b><span>Граница Тела и Души</span></div></div><p>Обитаемый мир это несколько областей на теле Бога, каждая размером с созвездие. В каждой тысячи миров. Космос не кончается, и Мастер вправе поселить в области любой мир, какой ему нужен.</p>
 <div class="tw"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -6787,6 +6801,19 @@ font:12px var(--font-ui);color:var(--fg);background:rgba(255,255,255,.04);cursor
 .cx-gloss[open] summary::before{content:'▾ '}
 .cx-gloss .glist{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font:13px/1.5 var(--font-body);color:var(--muted)}
 .cx-gloss .glist b{color:var(--fg)}
+.land-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin:18px 0}
+.land-card{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.land-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.land-card b{display:block;padding:8px 10px 2px;font:16px var(--font-display);color:var(--fg)}
+.land-card span{display:block;padding:0 10px 10px;font:13px var(--font-body);color:var(--muted)}
+.tl-card{overflow:hidden}
+.tl-img{width:100%;aspect-ratio:16/6;object-fit:cover;display:block;border-radius:8px;margin-bottom:8px;opacity:.9}
+.card-art{aspect-ratio:16/5;object-fit:cover;display:block;border-radius:8px 8px 0 0;margin:-10px -10px 8px;width:calc(100% + 20px)}
+.hc{position:relative}
+.hc-art{width:100%;aspect-ratio:16/5;object-fit:cover;display:block;border-radius:6px 6px 0 0;margin-bottom:6px;opacity:.92}
+.gf-art{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:8px;margin-bottom:10px}
+.atlas-map{width:100%;max-width:900px;display:block;margin:18px auto;border:1px solid var(--line);border-radius:12px}
+
 
 .bx-art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,13,0) 45%,rgba(11,10,13,.75) 100%);pointer-events:none}
 .cx-look{color:var(--fg);opacity:.92;font:14.5px/1.5 var(--font-body);margin:6px 0 10px}
@@ -7004,7 +7031,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
     <div class="tl-item" onclick="showEpoch('epoch0')">
       <div class="tl-dot" style="background:#d4af6a"></div>
       <div class="tl-card">
-        <div class="tl-era">Эпоха I</div>
+        <img class="tl-img" src="images/epochs/e1.jpg" alt="Остывание" loading="lazy"><div class="tl-era">Эпоха I</div>
         <h3>Остывание</h3>
         <p>Сначала тишина. Тепло уцелело только в сердце, печени и мозге. Народов ещё нет.</p>
       </div>
@@ -7012,7 +7039,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
     <div class="tl-item" onclick="showEpoch('epoch1')">
       <div class="tl-dot" style="background:#7a90b8"></div>
       <div class="tl-card">
-        <div class="tl-era">Эпоха II</div>
+        <img class="tl-img" src="images/epochs/e2.jpg" alt="Первое тепло" loading="lazy"><div class="tl-era">Эпоха II</div>
         <h3>Первое тепло</h3>
         <p>Люди селятся у тёплых камней, расходятся по землям и перестают быть похожи.</p>
       </div>
@@ -7020,7 +7047,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
     <div class="tl-item" onclick="showEpoch('epoch2')">
       <div class="tl-dot" style="background:#8aa060"></div>
       <div class="tl-card">
-        <div class="tl-era">Эпоха III</div>
+        <img class="tl-img" src="images/epochs/e3.jpg" alt="Трещины" loading="lazy"><div class="tl-era">Эпоха III</div>
         <h3>Трещины</h3>
         <p>Через Швы просачиваются Спириты. Первый Сосуд.</p>
       </div>
@@ -7028,7 +7055,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
     <div class="tl-item" onclick="showEpoch('epoch3')">
       <div class="tl-dot" style="background:#d07860"></div>
       <div class="tl-card">
-        <div class="tl-era">Эпоха IV</div>
+        <img class="tl-img" src="images/epochs/e4.jpg" alt="Сосуды" loading="lazy"><div class="tl-era">Эпоха IV</div>
         <h3>Сосуды</h3>
         <p>Спириты в мёртвых телах: договоры, войны и вопрос зодчих.</p>
       </div>
@@ -7036,7 +7063,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
     <div class="tl-item" onclick="showEpoch('epoch4')">
       <div class="tl-dot" style="background:#c898ac"></div>
       <div class="tl-card">
-        <div class="tl-era">Эпоха V</div>
+        <img class="tl-img" src="images/epochs/e5.jpg" alt="Кузни" loading="lazy"><div class="tl-era">Эпоха V</div>
         <h3>Кузни</h3>
         <p>Артель ставит рукотворных на поток. В Искровке появляется первая искра.</p>
       </div>
@@ -7044,7 +7071,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
     <div class="tl-item" onclick="showEpoch('epoch5')">
       <div class="tl-dot" style="background:#a89098"></div>
       <div class="tl-card">
-        <div class="tl-era">Эпоха VI</div>
+        <img class="tl-img" src="images/epochs/e6.jpg" alt="Три голоса" loading="lazy"><div class="tl-era">Эпоха VI</div>
         <h3>Три голоса</h3>
         <p>Люмары и Тенемары занимают полюса, Туамари остаются в точке нуля. Первые паладины.</p>
       </div>
@@ -7052,7 +7079,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
     <div class="tl-item" onclick="showEpoch('epoch6')">
       <div class="tl-dot" style="background:#e8d4a0"></div>
       <div class="tl-card">
-        <div class="tl-era">Эпоха VII</div>
+        <img class="tl-img" src="images/epochs/e7.jpg" alt="Раскол" loading="lazy"><div class="tl-era">Эпоха VII</div>
         <h3>Раскол</h3>
         <p>Война чужими руками. Битва у Разлома, из которой не вернулся почти никто.</p>
       </div>
@@ -7214,7 +7241,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
     const box = document.getElementById('epoch-detail');
     let h = '<div class="epoch-detail">';
     h += '<button class="back" onclick="closeEpoch()">← Назад к таймлайну</button>';
-    h += '<div class="tl-era">' + esc(e.era) + '</div>';
+    h += '<img class="tl-img" src="images/epochs/e8.jpg" alt="Тихие годы" loading="lazy"><div class="tl-era">' + esc(e.era) + '</div>';
     h += '<h2>' + esc(e.title) + '</h2>';
     h += '<p style="color:var(--muted);font:14px var(--font-ui);margin:-6px 0 14px">' + esc(e.years) + '</p>';
     h += '<p>' + esc(e.desc) + '</p>';
@@ -7254,7 +7281,7 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
       <p style="max-width:700px;color:var(--fg);font:16px var(--font-body);margin:0">Наведите курсор на регион тела Бога, чтобы узнать его название. Нажмите, чтобы открыть полную информацию.</p>
     </div>
   </div>
-</header>
+</header><figure class="wide"><img class="atlas-map" src="images/atlas_world.jpg" alt="Атлас Тела" loading="lazy"></figure>
 <nav class="crumbs" style="max-width:1100px;margin:14px auto 0;padding:0 18px" aria-label="Путь"><a href="#mir">Мир</a><span>›</span><b>Тело Бога</b><span>›</span><b>Атлас</b></nav>
 
 <style>
@@ -7734,10 +7761,20 @@ function cardRole(c){
   if(T.includes('Манёвр')) return 'Позиция';
   return 'Поддержка';
 }
+const CARDART = {"Воин · Берсерк":"images/cards/k1.jpg","Воин · Мастер Оружия":"images/cards/k2.jpg","Воин · Монах":"images/cards/k3.jpg","Мастер · Бард":"images/cards/k4.jpg","Мастер · Инженер":"images/cards/k5.jpg","Мастер · Торговец":"images/cards/k6.jpg","Разбойник · Вор-Ассасин":"images/cards/k7.jpg","Разбойник · Лучник":"images/cards/k8.jpg","Разбойник · Рейнджер":"images/cards/k9.jpg","Рыцарь · Бастион":"images/cards/k10.jpg","Рыцарь · Паладин":"images/cards/k11.jpg","Рыцарь · Титан":"images/cards/k12.jpg","Воин · Берсерк · Аватар":"images/cards/k13.jpg","Воин · Берсерк · Одержимый":"images/cards/k14.jpg","Воин · Берсерк · Пожиратель":"images/cards/k15.jpg","Воин · Мастер Оружия · Дуэлянт":"images/cards/k16.jpg","Воин · Мастер Оружия · Жнец":"images/cards/k17.jpg","Воин · Мастер Оружия · Изверг":"images/cards/k18.jpg","Воин · Монах · Инок":"images/cards/k19.jpg","Воин · Монах · Исповедник":"images/cards/k20.jpg","Воин · Монах · Пилигрим":"images/cards/k21.jpg","Мастер · Бард · Виртуоз":"images/cards/k22.jpg","Мастер · Бард · Мастер Труппы":"images/cards/k23.jpg","Мастер · Бард · Маэстро":"images/cards/k24.jpg","Мастер · Инженер · Боевой Инженер":"images/cards/k25.jpg","Мастер · Инженер · Магический Инженер":"images/cards/k26.jpg","Мастер · Инженер · Мастер на Все Руки":"images/cards/k27.jpg","Мастер · Торговец · Арканный Брокер":"images/cards/k28.jpg","Мастер · Торговец · Великий Негоциант":"images/cards/k29.jpg","Мастер · Торговец · Оружейный Магнат":"images/cards/k30.jpg","Разбойник · Вор-Ассасин · Безродный":"images/cards/k31.jpg","Разбойник · Вор-Ассасин · Паяц":"images/cards/k32.jpg","Разбойник · Вор-Ассасин · Тень":"images/cards/k33.jpg","Разбойник · Лучник · Астральный Стрелок":"images/cards/k34.jpg","Разбойник · Лучник · Мёртвый Глаз":"images/cards/k35.jpg","Разбойник · Лучник · Спринтер":"images/cards/k36.jpg","Разбойник · Рейнджер · Коллектор":"images/cards/k37.jpg","Разбойник · Рейнджер · Преследователь":"images/cards/k38.jpg","Разбойник · Рейнджер · Связующий":"images/cards/k39.jpg","Рыцарь · Бастион · Оплот":"images/cards/k40.jpg","Рыцарь · Бастион · Тактик":"images/cards/k41.jpg","Рыцарь · Бастион · Эгида":"images/cards/k42.jpg","Рыцарь · Паладин · Инквизитор":"images/cards/k43.jpg","Рыцарь · Паладин · Рыцарь Порядка":"images/cards/k44.jpg","Рыцарь · Паладин · Хранитель Веры":"images/cards/k45.jpg","Рыцарь · Титан · Разрушитель Брони":"images/cards/k46.jpg","Рыцарь · Титан · Сотрясатель Мира":"images/cards/k47.jpg","Рыцарь · Титан · Центр Тяжести":"images/cards/k48.jpg"};
+const GIFTART = {"Эйлис Несгоревшая":"images/gifts/g1.jpg","Тайра Закрывшая Шов":"images/gifts/g2.jpg","Мейрен Свидетельница":"images/gifts/g3.jpg","Оларан Путеводный":"images/gifts/g4.jpg","Седа Очаговая":"images/gifts/g5.jpg","Бран Колокол":"images/gifts/g6.jpg","Леда Вторая Заря":"images/gifts/g7.jpg","Хорем Каменный Рассвет":"images/gifts/g8.jpg","Ворх Довершитель":"images/gifts/g9.jpg","Нила Тихая Жатва":"images/gifts/g10.jpg","Скарт Безымянный":"images/gifts/g11.jpg","Вейра Вдова":"images/gifts/g12.jpg","Мор Сумеречный":"images/gifts/g13.jpg","Азм Безвременный":"images/gifts/g14.jpg","Кай Последняя Ночь":"images/gifts/g15.jpg","Умбра Ожидающая":"images/gifts/g16.jpg","Ноэма Судья":"images/gifts/g17.jpg","Орин Землемер":"images/gifts/g18.jpg","Сиа Тишайшая":"images/gifts/g19.jpg","Тарн Перекрёсток":"images/gifts/g20.jpg","Мэ Вечное Мгновение":"images/gifts/g21.jpg","Уэрн Сводящий Счёты":"images/gifts/g22.jpg","Эйтан Безымянный":"images/gifts/g23.jpg","Ихра Равная":"images/gifts/g24.jpg"};
+function cardArtOf(c){
+  if(!c) return '';
+  if(c.st==='Подкласс') return CARDART[c.cls+' · '+c.ar+' · '+c.br] || CARDART[c.cls+' · '+c.br] || '';
+  if(c.st==='Архетип') return CARDART[c.cls+' · '+c.br] || '';
+  const clsArt = (typeof CIMG!=='undefined') && CIMG[c.cls];
+  return clsArt ? ('images/'+clsArt+'.jpg') : '';
+}
 function cardEl(c){
   const el = document.createElement('article'); el.className='card'; el.dataset.name=c.nm;
   const cv = `var(${CLSVAR[c.cls]})`;
   el.innerHTML =
+    (cardArtOf(c)?'<img class="card-art" src="'+esc(cardArtOf(c))+'" alt="" loading="lazy">':'')+
     '<div class="ch"><h4>'+esc(c.nm)+(c.star?'<span class="star" title="Социальная замена">★</span>':'')+'</h4>'+
     '<div class="cm"><span class="cdot" style="background:'+cv+'" title="'+esc(c.cls)+'"></span><span>'+esc(c.cls)+'</span><span class="tp">'+esc(c.tp)+'</span><span class="en" title="Энергия">'+c.en+'</span></div></div>'+
     '<div class="ctags"><span class="role">'+esc(cardRole(c))+'</span>'+cardTags(c).filter(x=>x!==cardRole(c)).slice(0,4).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+
@@ -8186,7 +8223,7 @@ if(rgf){
     const w=document.createElement('div'); w.className='cx-grid';
     GIFTS.filter(x=>GS.k==='Все'||x.k===GS.k).forEach(x=>{
       const d=document.createElement('article'); d.className='cx gf-'+x.k;
-      d.innerHTML='<h3>'+esc(x.g)+'</h3><p class="gfm">'+esc(x.nm)+', '+esc(x.ttl)+' · порог '+esc(x.thr.replace(/\.$/,''))+(x.cost?' · '+esc(x.cost):'')+'</p><p>'+esc(x.txt)+'</p><details><summary>История и поступок</summary><p>'+esc(x.lore)+'</p><p><b>Поступок:</b> '+esc(x.deed)+'</p></details>';
+      d.innerHTML=(GIFTART[x.nm]?'<img class="gf-art" src="'+esc(GIFTART[x.nm])+'" alt="" loading="lazy">':'')+'<h3>'+esc(x.g)+'</h3><p class="gfm">'+esc(x.nm)+', '+esc(x.ttl)+' · порог '+esc(x.thr.replace(/\.$/,''))+(x.cost?' · '+esc(x.cost):'')+'</p><p>'+esc(x.txt)+'</p><details><summary>История и поступок</summary><p>'+esc(x.lore)+'</p><p><b>Поступок:</b> '+esc(x.deed)+'</p></details>';
       w.appendChild(d);
     });
     rgf.replaceChildren(f,lead,w);
@@ -8359,7 +8396,7 @@ const BRANCHES = [
   ['Ветвь Духа','Эфир','--ryc',[['gift','Урон и лечение заклинаний.'],['ether','Запас маны, восстановление.'],['will','Магическая защита, ментальные спасброски.']]],
   ['Ветвь Разума','Интеллект','--mast',[['insight','Ремёсла, анализ, добор карт.'],['sense','Восприятие, число реакций за раунд.'],['presence','Социальные проверки и Сложность социальных строк карт.']]]
 ];
-const STEPS = ['Исток','Народ / Род','Статы','Класс','Снаряжение','Мировоззрение','Судьба','Проверка'];
+const STEPS = ['Исток','Народ / Род','Класс','Статы','Снаряжение','Мировоззрение','Судьба','Проверка'];
 const STATUS_RULES = [
   {n:'Кровотечение', max:3, h:'2 урона за стак в начале хода, до 3 стаков. Бинт — 1 Э.'},
   {n:'Яд', max:9, h:'−2 ко всем броскам, 3 хода.'},
@@ -8417,7 +8454,12 @@ const TWI = [
 const budget = ()=>30+10*(C.lvl-1), cap = ()=>Math.min(40,12+2*C.lvl);
 const root = document.getElementById('bld'); if(!root) return;
 const zero = ()=>({strength:0,agility:0,vitality:0,gift:0,ether:0,will:0,insight:0,sense:0,presence:0});
-const C = {lvl:1,ar:'',subc:'',gifts:[],learn:[],deck:[],play:{},tab:'builder',step:1,origin:'humanoid',sub:'kostari',cls:'warrior',wv:0,tier:0,qw:0,qa:0,name:'',look:'',bg:'',stats:zero(),weapon:'sword_1h',armor:'medium',shield:false,craft:'Кузнечное дело'};
+const C = {lvl:1,ar:'',subc:'',gifts:[],learn:[],deck:[],play:{},tab:'builder',step:1,origin:'humanoid',sub:'kostari',cls:'warrior',wv:0,tier:0,qw:0,qa:0,name:'',look:'',bg:'',stats:zero(),weapon:'sword_1h',armor:'medium',shield:false,craft:'Кузнечное дело',pas:Array(15).fill(0),draft:false};
+function getPas(){
+  if(!Array.isArray(C.pas)||C.pas.length!==15) C.pas=loadPas(C.cls);
+  return C.pas.map(x=>x>=0&&x<3?x:0);
+}
+function setPas(a){ C.pas=(Array.isArray(a)?a.slice(0,15):[]).map(x=>x>=0&&x<3?x:0); while(C.pas.length<15) C.pas.push(0); }
 const DER = ['will','gift','ether'];
 const BODY = ['strength','agility','vitality'];
 const locked = k => (C.origin==='krytrim' && DER.includes(k)) || (C.origin==='spirit' && BODY.includes(k));
@@ -8529,7 +8571,7 @@ function applyHero(d){
   try{ if(!d||!ORIGINS[d.origin]||!CLASSES[d.cls]||!d.stats||!ORIGINS[d.origin].subs[d.sub]) return false;
     const keep={tab:C.tab,step:C.step}; const lv=Math.max(1,Math.min(15,+d.lvl||1));
     Object.assign(C,d,keep,{lvl:lv}); if(!WEAPONS[C.weapon]) C.weapon='wand'; if(C.armor==='cloth') C.armor='light'; if(!ARMORS[C.armor]) C.armor='none';
-    for(const k in SN){ C.stats[k]=Math.max(0,Math.min(40,+C.stats[k]||0)); } if(Array.isArray(d.pas)&&d.pas.length===15) savePas(C.cls,d.pas.map(x=>x>=0&&x<3?x:0));
+    for(const k in SN){ C.stats[k]=Math.max(0,Math.min(40,+C.stats[k]||0)); } setPas(Array.isArray(d.pas)&&d.pas.length===15?d.pas:loadPas(C.cls));
     fixArmor(); fixWeapon(); derive(); fixBr(); fixDeck(); PL(); return true; }catch(e){ return false; } }
 function saveHero(){ try{ const d={...C}; if(d.play){ d.play=Object.assign({},d.play); delete d.play.undo; } delete d.tab; delete d.step; LS.set(HK,JSON.stringify(d)); }catch(e){} try{ if(window.GGAcc&&GGAcc.onHeroChange) GGAcc.onHeroChange(); }catch(e){} }
 function loadHero(){ try{ applyHero(JSON.parse(LS.get(HK)||'null')); }catch(e){} }
@@ -8559,7 +8601,7 @@ function s2(){
 function s3(){
   const left=budget()-spent(), cc=calc();
   const state = left>0 ? ('Осталось распределить <b>'+left+'</b> из '+budget()+'.') : left<0 ? ('Перебор на <b>'+(-left)+'</b> очков.') : ('Все <b>'+budget()+'</b> очков распределены.');
-  return '<div class="bar"><div><p class="step-no">Шаг третий</p><h2>Распределение характеристик</h2><p class="lead" style="margin:0">'+budget()+' очков, по одному за единицу стата. Потолок на Возвышении '+C.lvl+': '+cap()+'. '+state+'</p></div>'+
+  return '<div class="bar"><div><p class="step-no">Шаг четвёртый</p><h2>Распределение характеристик</h2><p class="lead" style="margin:0">'+budget()+' очков, по одному за единицу стата. Потолок на Возвышении '+C.lvl+': '+cap()+'. '+state+'</p></div>'+
   '<div class="counter'+(left>0?'':'')+'">Осталось <b id="left">'+left+'</b> / '+budget()+'</div></div>'+
   '<div class="stat-tools"><span>Быстро:</span><button type="button" class="btn pri" data-act="autostats">Распределить под '+esc(CLASSES[C.cls].name)+'</button><button type="button" class="btn" data-act="clearstats">Очистить</button><span class="muted">Можно поправить вручную.</span></div><div class="branches">'+
   BRANCHES.map(b=>'<div class="br"><h3 style="color:var('+b[2]+')"><span>'+b[0]+'</span><small>'+b[1]+'</small></h3>'+b[3].map(([k,h])=>{
@@ -8572,11 +8614,15 @@ function s3(){
   '<div class="calc"><div><small>HP</small><b>'+cc.hp+'</b></div><div><small>Мана</small><b>'+cc.mana+'</b></div><div><small>Защита</small><b>'+cc.ac+'</b></div><div><small>Маг. защита</small><b>'+cc.mac+'</b></div><div><small>Реакций</small><b>'+cc.react+'</b></div><div><small>Энергия</small><b>'+cc.energy+'</b></div></div>';
 }
 function passRows(){
-  const sel=loadPas(C.cls); let h='';
-  for(let L=1;L<=C.lvl;L++) h+='<div class="prow"><b>Возв. '+L+'</b><div class="opts">'+PASSIVES[C.cls][L-1].map((p,i)=>opt(sel[L-1]===i,'data-pl="'+L+'-'+i+'"','<h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p>')).join('')+'</div></div>';
+  const sel=getPas(); let h='';
+  for(let start=1; start<=C.lvl; start+=5){
+    const end=Math.min(start+4,C.lvl); let inner='';
+    for(let L=start; L<=end; L++) inner+='<div class="prow"><b>Возв. '+L+'</b><div class="opts">'+PASSIVES[C.cls][L-1].map((p,i)=>opt(sel[L-1]===i,'data-pl="'+L+'-'+i+'"','<h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p>')).join('')+'</div></div>';
+    h+='<details class="pasgroup"'+(start===1?' open':'')+'><summary>Возвышения '+start+'–'+end+' <small>'+((end-start+1)*3)+' варианта</small></summary><div class="pasgroup-body">'+inner+'</div></details>';
+  }
   return h;
 }
-function passList(){ const sel=loadPas(C.cls); const o=[]; for(let L=1;L<=C.lvl;L++){ const p=PASSIVES[C.cls][L-1][sel[L-1]]; o.push([L,p[0],p[1]]); } return o; }
+function passList(){ const sel=getPas(); const o=[]; for(let L=1;L<=C.lvl;L++){ const p=PASSIVES[C.cls][L-1][sel[L-1]]; o.push([L,p[0],p[1]]); } return o; }
 function trim(){ let g=0; while((spent()>budget()||Object.values(C.stats).some(v=>v>cap()))&&g++<400){ const ks=Object.keys(C.stats).filter(k=>!locked(k)&&C.stats[k]>0).sort((x,y)=>C.stats[y]-C.stats[x]); if(!ks.length) break; C.stats[ks[0]]--; } derive(); }
 const STAT_PLAN={
   warrior:[['strength',4],['vitality',3],['agility',2],['will',1],['sense',1],['presence',1],['insight',1],['gift',1],['ether',1]],
@@ -8584,8 +8630,8 @@ const STAT_PLAN={
   rogue:[['agility',5],['sense',3],['vitality',2],['presence',1],['strength',1],['insight',1],['will',1],['gift',1],['ether',1]],
   master:[['insight',5],['sense',3],['presence',2],['agility',2],['vitality',1],['will',1],['strength',1],['gift',1],['ether',1]]
 };
-function autoStats(){
-  if(spent()>0 && !confirm('Заменить текущее распределение характеристик?')) return;
+function autoStats(silent){
+  if(!silent && spent()>0 && !confirm('Заменить текущее распределение характеристик?')) return;
   C.stats=zero();
   const plan=STAT_PLAN[C.cls]||STAT_PLAN.warrior;
   let left=budget(), guard=0;
@@ -8609,23 +8655,28 @@ function clearStats(){
 const REC_PAS={warrior:0,knight:0,rogue:1,master:2};
 function setPasPath(i){
   const a=Array(15).fill(Math.max(0,Math.min(2,+i||0)));
-  savePas(C.cls,a); render();
+  setPas(a); render();
 }
 function s4(){
-  return '<p class="step-no">Шаг четвёртый</p><h2>Класс и двигатель</h2><p class="lead">Класс задаёт стиль боя и ядро из шести стартовых карт.</p><div class="opts">'+
+  return '<p class="step-no">Шаг третий</p><h2>Класс и двигатель</h2><p class="lead">Класс задаёт стиль боя и ядро из шести стартовых карт.</p><div class="opts">'+
   Object.entries(CLASSES).map(([k,c])=>opt(C.cls===k,'data-c="'+k+'"','<h4 style="color:var('+({warrior:'--voin',knight:'--ryc',rogue:'--razb',master:'--mast'})[k]+')">'+c.name+'</h4><p>'+esc(c.blurb)+'</p><div class="buff"><b>Двигатель: '+c.eng+'</b>'+c.engine+'</div>')).join('')+'</div>'+
   '<div class="stat-tools"><span>Пассивки:</span><button type="button" class="btn pri" data-act="pasrec">Рекомендуемый путь</button><button type="button" class="btn" data-act="paspath" data-p="0">A</button><button type="button" class="btn" data-act="paspath" data-p="1">B</button><button type="button" class="btn" data-act="paspath" data-p="2">C</button><span class="muted">Заполнит все 15 уровней, потом можно поправить.</span></div>'+
   '<div class="sec"><h3>Пассивные умения: по одному на каждое Возвышение</h3><p class="lead">Выбери одно из трёх на каждом уровне от 1-го до '+C.lvl+'-го. Выбор общий с вкладкой «Карты».</p><div class="pasl">'+passRows()+'</div></div>'+
   (C.lvl>=3?'<div class="sec"><h3>Архетип (с 3-го Возвышения)</h3><div class="chips">'+archsL(CLASSES[C.cls].name).map(a=>'<button type="button" class="chip" aria-pressed="'+(C.ar===a)+'" data-ar="'+esc(a)+'">'+esc(a)+'</button>').join('')+'</div></div>':'')+
   (C.lvl>=9?'<div class="sec"><h3>Подкласс (с 9-го Возвышения)</h3><div class="chips">'+subsL(CLASSES[C.cls].name,C.ar).map(a=>'<button type="button" class="chip" aria-pressed="'+(C.subc===a)+'" data-sc="'+esc(a)+'">'+esc(a)+'</button>').join('')+'</div></div>':'')+
   '<div class="sec"><h3>Изученные карты: '+C.learn.length+' из '+learnedN()+'</h3><p class="lead">Изучаются только карты своей ветви: ядро, свой архетип (с 3-го Возвышения) и свой подкласс (с 9-го). +1 карта на каждом Возвышении. Нажми на карту, чтобы добавить или убрать.</p><div class="chips">'+allCls().map((c,i)=>'<button type="button" class="chip" aria-pressed="'+C.learn.includes(c.nm)+'" data-lr="'+i+'" title="'+esc(c.st+(c.br&&c.st!=='Ядро'?' · '+c.br:''))+'">'+esc(c.nm)+'</button>').join('')+'</div></div>'+
-  '<div class="sec"><h3>Колода в бою: '+C.deck.length+' из '+deckN()+'</h3><p class="lead">В колоде не больше 12 карт: так на неё всегда хватает одного d12. Колода собирается свободно: любые 12 из изученных, в любом сочетании. Менять её можно на Привале, а не между сценами.</p><div class="chips">'+allCls().map((c,i)=>C.learn.includes(c.nm)?'<button type="button" class="chip" aria-pressed="'+C.deck.includes(c.nm)+'" data-dk="'+i+'">'+esc(c.nm)+'</button>':'').join('')+'</div><div class="deck">'+deckList().map((c,i)=>bcard(c,i+1)).join('')+'</div></div>';
+  '<div class="sec"><h3>Колода в бою: '+C.deck.length+' из '+deckN()+'</h3><p class="lead">В колоде не больше 12 карт: так на неё всегда хватает одного d12. Колода собирается свободно: любые 12 из изученных, в любом сочетании. Менять её можно на Привале, а не между сценами.</p><div class="deck-tools noprint"><button type="button" class="btn" data-act="deckrec">Рекомендованная колода</button></div><div class="chips">'+allCls().map((c,i)=>C.learn.includes(c.nm)?'<button type="button" class="chip" aria-pressed="'+C.deck.includes(c.nm)+'" data-dk="'+i+'">'+esc(c.nm)+'</button>':'').join('')+'</div><div class="deck">'+deckList().map((c,i)=>bcard(c,i+1)).join('')+'</div></div>';
 }
 function wdesc(cc){ const W=cc.W; return '<div class="note"><b>'+W[0]+'</b> ('+W[4]+')<br>Руки: '+W[2]+' · Кубик Т'+cc.ti+': '+((WPROG[C.weapon]||[])[cc.ti-1]||W[3])+'<br>Управляет: '+SN[W[1]]+', Требование 5. Сейчас стат '+cc.wv+', множитель ×'+String(cc.wm).replace('.',',')+'.</div>'; }
 function adesc(cc){ const A=cc.A; return '<div class="note"><b>'+A[0]+'</b><br>Защита +'+cc.ab+(A[1]!==cc.ab?' (из '+A[1]+')':'')+' · Срез '+cc.srez+'<br>'+A[4]+(A[3]?'<br>Требование: '+SN[A[3]]+' 5, множитель ×'+String(mult(C.stats[A[3]],5)).replace('.',',')+'.':'')+'</div>'; }
 function s5(){
   const cc=calc();
-  return '<p class="step-no">Шаг пятый</p><h2>Снаряжение</h2><p class="lead">Тир вещи задаёт требование к стату: Т1 — 5, Т2 — 15, Т3 — 25, Т4 — 30, Т5 — 35. Множитель: стат на 5 и меньше требования — ×0,5, от требования−4 до требования+4 — ×1, на 5 и больше — ×1,5; ниже требования на 10 вещь не работает. Множитель действует на урон оружия, Защиту и Срез брони. Авто — ожидаемый тир по Возвышению; вручную можно поставить вещь, найденную или сделанную раньше.</p><div class="two">'+
+  return '<p class="step-no">Шаг пятый</p><h2>Снаряжение</h2><p class="lead">Тир вещи задаёт требование к стату: Т1 — 5, Т2 — 15, Т3 — 25, Т4 — 30, Т5 — 35. Множитель: стат на 5 и меньше требования — ×0,5, от требования−4 до требования+4 — ×1, на 5 и больше — ×1,5; ниже требования на 10 вещь не работает. Множитель действует на урон оружия, Защиту и Срез брони. Авто — ожидаемый тир по Возвышению; вручную можно поставить вещь, найденную или сделанную раньше.</p>'+
+  '<div class="gear-bar"><button type="button" class="btn pri" data-act="kit">Стандартный набор '+esc(CLASSES[C.cls].name)+'</button><span>Оружие, броня и щит по роли класса.</span></div>'+
+  '<div class="gear-cards"><div class="gear-card"><small>Оружие</small><b>'+esc(cc.W[0])+'</b><p>Урон '+esc(((WPROG[C.weapon]||[])[cc.ti-1]||cc.W[3]))+' · множитель ×'+String(cc.wm).replace('.',',')+' · '+esc(SN[cc.W[1]])+'</p></div>'+
+  '<div class="gear-card"><small>Броня</small><b>'+esc(cc.A[0])+'</b><p>Защита +'+cc.ab+' · Срез '+cc.srez+' · Т'+cc.ti+'</p></div>'+
+  '<div class="gear-card"><small>Щит</small><b>'+(C.shield?'Есть':'Нет')+'</b><p>'+(C.shield?('Защита +'+cc.shb+' · +1 кубик Блока'):'Без щита')+'</p></div></div>'+
+  '<div class="two">'+
   '<div><h3>Оружие</h3><label class="field"><span>Оружие</span><select id="wsel">'+WGROUPS.filter(g=>g[1].split(',').some(weaponOk)).map(g=>'<optgroup label="'+g[0]+'">'+g[1].split(',').filter(weaponOk).map(k=>'<option value="'+k+'"'+(C.weapon===k?' selected':'')+'>'+WEAPONS[k][0]+' ('+SN[WEAPONS[k][1]]+', '+WEAPONS[k][3]+')</option>').join('')+'</optgroup>').join('')+'</select></label><label class="field"><span>Тир снаряжения</span><select id="tsel">'+[0,1,2,3,4,5].map(v=>'<option value="'+v+'"'+(C.tier===v?' selected':'')+'>'+(v?('Т'+v):('Авто по Возвышению — Т'+TI()))+'</option>').join('')+'</select></label><label class="field"><span>Качество оружия</span><select id="qwsel">'+Array.from({length:cc.qmax+1},(_,i)=>'<option value="'+i+'"'+(cc.qw===i?' selected':'')+'>'+(i?('+'+i):'обычное')+'</option>').join('')+'</select></label><label class="field"><span>Качество брони</span><select id="qasel">'+Array.from({length:cc.qmax+1},(_,i)=>'<option value="'+i+'"'+(cc.qa===i?' selected':'')+'>'+(i?('+'+i):'обычная')+'</option>').join('')+'</select></label><div id="wd">'+wdesc(cc)+'</div></div>'+
   '<div><h3>Броня и щит</h3><label class="field"><span>Броня</span><select id="asel">'+Object.keys(ARMORS).filter(armorOk).map(k=>'<option value="'+k+'"'+(C.armor===k?' selected':'')+'>'+ARMORS[k][0]+(ARMORS[k][1]?' (Защита +'+ARMORS[k][1]+')':'')+'</option>').join('')+'</select></label>'+
   '<label class="chk"><input type="checkbox" id="shsel"'+(C.shield?' checked':'')+'> Баклер или щит (Мощь 5, Защита +2, +1 кубик Блока)</label><div id="ad">'+adesc(cc)+'</div></div></div>'+
@@ -8645,14 +8696,14 @@ function issues(){
   const nm=(C.name||'').trim();
   if(!nm) errors.push({t:'Не указано имя героя',step:1});
   const left=budget()-spent();
-  if(left>0) errors.push({t:'Не распределено '+left+' очков характеристик',step:3});
-  else if(left<0) errors.push({t:'Распределено на '+(-left)+' очков больше бюджета',step:3});
+  if(left>0) errors.push({t:'Не распределено '+left+' очков характеристик',step:4});
+  else if(left<0) errors.push({t:'Распределено на '+(-left)+' очков больше бюджета',step:4});
   const over=Object.keys(SN).filter(k=>!locked(k)&&C.stats[k]>cap());
-  if(over.length) errors.push({t:'Выше потолка: '+over.map(k=>SN[k]).join(', '),step:3});
-  if(!C.learn.length) errors.push({t:'Не изучено ни одной карты',step:4});
-  if(!C.deck.length) errors.push({t:'Колода пуста',step:4});
-  if(C.deck.length<deckN()) warnings.push({t:'В колоде '+C.deck.length+' из '+deckN()+' карт',step:4});
-  if(C.learn.length<learnedN()) warnings.push({t:'Изучено '+C.learn.length+' из '+learnedN()+' карт',step:4});
+  if(over.length) errors.push({t:'Выше потолка: '+over.map(k=>SN[k]).join(', '),step:4});
+  if(!C.learn.length) errors.push({t:'Не изучено ни одной карты',step:3});
+  if(!C.deck.length) errors.push({t:'Колода пуста',step:3});
+  if(C.deck.length<deckN()) warnings.push({t:'В колоде '+C.deck.length+' из '+deckN()+' карт',step:3});
+  if(C.learn.length<learnedN()) warnings.push({t:'Изучено '+C.learn.length+' из '+learnedN()+' карт',step:3});
   if(!(C.bg||'').trim()) warnings.push({t:'Не заполнена предыстория',step:7});
   if(!(C.look||'').trim()) warnings.push({t:'Не описан внешний вид',step:7});
   const bad=C.gifts.filter(n=>{ const g=GIFTS.find(x=>x.g===n); return g&&!giftOk(g); });
@@ -8667,12 +8718,15 @@ function bldToast(text,err){
 function finishHero(){
   const q=issues();
   if(q.errors.length){ bldToast(q.errors[0].t,true); C.tab='builder'; C.step=q.errors[0].step||8; render(); return; }
+  C.draft=false; saveHero();
+  if(window.GGAcc&&GGAcc.onHeroChange) GGAcc.onHeroChange();
   C.tab='sheet'; render(); window.scrollTo({top:0,behavior:'smooth'});
 }
 function saveAccount(){
   if(!window.GGAcc||!GGAcc.isLogged()){ bldToast('Войдите в аккаунт, чтобы сохранить героя',true); return; }
   var st=GGAcc.state?GGAcc.state():{};
   if(st.cur&&st.cur.charId){
+    C.draft=false; saveHero();
     if(GGAcc.onHeroChange) GGAcc.onHeroChange();
     bldToast('Изменения сохранены в аккаунт');
     return;
@@ -8700,10 +8754,10 @@ function combatPanel(p){
   const open=!!(p.ui&&p.ui.fight);
   return '<div class="sec cps noprint'+(open?' open':'')+'"><button type="button" class="cpst" data-cps="fight" aria-expanded="'+open+'"><h3>Бой <small>ход '+(p.turn||1)+' · колода '+pile+' · сброс '+cb.disc.length+' · выбыло '+Object.keys(p.out).length+'</small></h3><span class="car" aria-hidden="true">▾</span></button><div class="cpb">'+
   '<div class="shbtn"><button type="button" class="btn pri" data-act="fight">Начать бой</button><button type="button" class="btn" data-act="draw"'+(cb.hand.length>=5+(calc().enB>=3?1:0)?' disabled':'')+'>Взять карту (бросок d'+dieFor(N)+')</button><button type="button" class="btn" data-act="block" title="1 Э из следующего хода, не больше 1 Блока за раунд">Блок</button><button type="button" class="btn" data-act="endturn">Конец хода</button></div>'+
-  '<div class="hand">'+(hand.length?hand.map(c=>'<div class="hc"><h4><span>'+num(c)+'. '+esc(c.nm)+'</span><small>'+esc(c.tp)+' · '+c.en+' Эн.</small></h4>'+c.sides.map(s=>'<p><span class="kind k-'+s.k+'">'+s.k+'</span><b>'+esc(s.stat)+'</b>'+(s.mana?' · '+mana(s.mana):'')+': '+fmt(s.txt)+'</p>').join('')+'<div class="shbtn">'+sideBtns(c,p)+'<button type="button" class="btn" data-pd="'+esc(c.nm)+'" title="Плата, Рана или скинуть вручную">В сброс</button></div></div>').join(''):'<p class="note">Рука пуста. Нажми «Начать бой» или «Взять карту».</p>')+'</div>'+
+  '<div class="hand">'+(hand.length?hand.map(c=>'<div class="hc">'+(cardArtOf(c)?'<img class="hc-art" src="'+esc(cardArtOf(c))+'" alt="" loading="lazy">':'')+'<h4><span>'+num(c)+'. '+esc(c.nm)+'</span><small>'+esc(c.tp)+' · '+c.en+' Эн.</small></h4>'+c.sides.map(s=>'<p><span class="kind k-'+s.k+'">'+s.k+'</span><b>'+esc(s.stat)+'</b>'+(s.mana?' · '+mana(s.mana):'')+': '+fmt(s.txt)+'</p>').join('')+'<div class="shbtn">'+sideBtns(c,p)+'<button type="button" class="btn" data-pd="'+esc(c.nm)+'" title="Плата, Рана или скинуть вручную">В сброс</button></div></div>').join(''):'<p class="note">Рука пуста. Нажми «Начать бой» или «Взять карту».</p>')+'</div>'+
   '<div class="plog">'+(p.log||[]).map(x=>'<div>'+esc(x)+'</div>').join('')+'</div></div></div></div>';
 }
-const STEPFN=[null,s1,s2,s3,s4,s5,s6,s7,s8];
+const STEPFN=[null,s1,s2,s4,s3,s5,s6,s7,s8];
 function s7(){
   return '<p class="step-no">Шаг седьмой</p><h2>Судьба, имя и облик</h2><p class="lead">Что движет вами в остывающем мире мёртвого Бога?</p>'+
   '<label class="field"><span>Имя героя</span><input id="fn" type="text" maxlength="60" value="'+esc(C.name).replace(/"/g,'&quot;')+'" placeholder="Как вас зовут?" autocomplete="off"></label>'+
@@ -8726,6 +8780,7 @@ function s8(){
     '<div class="rv-block"><h4>Дары</h4><p>'+gifts+'</p></div>'+
   '</div><div class="review-side">'+
     '<h3>Готовность</h3>'+
+    '<div class="rv-edit"><label>Имя<input id="rv-name" type="text" maxlength="60" value="'+esc(C.name).replace(/"/g,'&quot;')+'"></label><label>Мотивация<textarea id="rv-bg" rows="3">'+esc(C.bg)+'</textarea></label></div>'+
     (q.errors.length?'<div class="rv-issue err"><b>Нужно исправить</b>'+q.errors.map(x=>'<p>'+esc(x.t)+' <button type="button" class="btn" data-step="'+x.step+'">Исправить</button></p>').join('')+'</div>':'<div class="rv-issue ok"><b>Можно играть</b><p>Обязательные пункты закрыты.</p></div>')+
     (q.warnings.length?'<div class="rv-issue warn"><b>Рекомендации</b>'+q.warnings.map(x=>'<p>'+esc(x.t)+' <button type="button" class="btn" data-step="'+x.step+'">Перейти</button></p>').join('')+'</div>':'')+
     '<div class="rv-actions"><button type="button" class="btn pri" data-act="finish"'+(ok?'':' disabled')+'>Играть</button><button type="button" class="btn" data-act="saveacc">Сохранить в аккаунт</button><button type="button" class="btn" data-act="print">Печать</button><button type="button" class="btn" data-act="prev">Назад</button></div>'+
@@ -8806,7 +8861,7 @@ function coreCard(p){
   return '<div class="sec"><h3>Ядро класса <small class="noprint">основная механика ('+esc(c.nm)+') всегда под рукой, вне колоды</small></h3><div class="hc"><h4><span>'+esc(c.nm)+'</span><small>'+esc(c.tp)+' · '+c.en+' Эн.</small></h4><p><span class="kind k-'+s.k+'">'+s.k+'</span><b>'+esc(s.stat)+'</b>: '+fmt(s.txt)+'</p><p class="oo"><b>Вне боя · '+esc(c.oob.t)+'</b> ('+esc(c.oob.stat)+', +'+c.oob.b+') '+esc(c.oob.txt)+'</p>'+(p?'<div class="shbtn noprint"><button type="button" class="btn" data-act="ccard"'+(ok?'':' disabled')+'>Сыграть · '+c.en+' Эн.</button></div>':'')+'</div></div>';
 }
 function pasChips(){
-  const sel=loadPas(C.cls); let h='<div class="pasmin noprint">';
+  const sel=getPas(); let h='<div class="pasmin noprint">';
   for(let L=1;L<=C.lvl;L++) h+='<span class="plv"><b title="Возвышение '+L+'">'+L+'</b>'+PASSIVES[C.cls][L-1].map((p,i)=>'<button type="button" class="pc" data-pl="'+L+'-'+i+'" aria-pressed="'+(sel[L-1]===i)+'" title="'+esc(p[0])+'. '+esc(p[1])+'">'+'абв'[i]+'</button>').join('')+'</span>';
   return h+'</div>';
 }
@@ -8996,7 +9051,7 @@ function render(){
   const b=C.tab==='builder';
   let h='<div class="bar"><div class="grp"><button type="button" class="btn" data-tab="builder" aria-pressed="'+b+'">Конструктор</button><button type="button" class="btn" data-tab="sheet" aria-pressed="'+!b+'">Лист героя</button></div>'+
    '<div class="grp lvctl"><span class="flab">Возвышение</span><button type="button" class="btn" data-lv="-1" aria-label="Возвышение меньше"'+(C.lvl<=1?' disabled':'')+'>−</button><b class="lvnum">'+C.lvl+'</b><button type="button" class="btn" data-lv="1" aria-label="Возвышение больше"'+(C.lvl>=15?' disabled':'')+'>+</button></div>'+
-   '<div class="grp"><button type="button" class="btn" data-act="shuffle"'+(b&&C.step<8?'':' disabled')+' title="Случайный выбор только на этом шаге. Остальное, имя и предыстория не меняются">Перемешать шаг</button><button type="button" class="btn" data-act="json">JSON</button><button type="button" class="btn" data-act="import">Загрузить JSON</button><button type="button" class="btn pri" data-act="scroll">Свиток</button></div></div>';
+   '<div class="grp"><button type="button" class="btn" data-act="shuffle"'+(b&&C.step<8?'':' disabled')+' title="Случайный выбор только на этом шаге. Остальное, имя и предыстория не меняются">Перемешать шаг</button><button type="button" class="btn" data-act="build-undo"'+(buildUndo?'':' disabled')+'>Отменить</button><button type="button" class="btn" data-act="reset">Сброс</button><button type="button" class="btn" data-act="json">JSON</button><button type="button" class="btn" data-act="import">Загрузить JSON</button><button type="button" class="btn pri" data-act="scroll">Свиток</button></div></div>';
   if(b){
     h+=builderSummary();
     h+='<div class="stepper" role="tablist">'+STEPS.map((t,i)=>'<button type="button" class="stp'+(i+1<C.step?' done':'')+'" data-step="'+(i+1)+'"'+(i+1===C.step?' aria-current="step"':'')+'><i>'+(i+1)+'</i>'+t+'</button>').join('')+'</div>';
@@ -9015,12 +9070,28 @@ function render(){
   const pn=$('#pn',root); if(pn) pn.oninput=()=>{ C.play.notes=pn.value; saveHero(); };
   const stSel=$('#scar-type',root), efSel=$('#scar-effect',root);
   if(stSel&&efSel) stSel.onchange=()=>{ efSel.innerHTML=scarOptions(stSel.value,-1); };
+  const rn=$('#rv-name',root), rb=$('#rv-bg',root);
+  if(rn) rn.oninput=()=>{ C.name=rn.value; const h=$('.rv-name h3',root); if(h) h.textContent=rn.value.trim()||'Безымянный'; const f=$('[data-act="finish"]',root); if(f) f.disabled=issues().errors.length>0; saveHero(); };
+  if(rb) rb.oninput=()=>{ C.bg=rb.value; saveHero(); };
   const di=$('#dice-in',root); if(di) di.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$('[data-act=\'roll\']',root); if(b) b.click(); } };
   $$('.slotin',root).forEach(e=>e.oninput=()=>{ C.play.slots[+e.dataset.si]=e.value; saveHero(); });
   saveHero();
-  [['#fn','name'],['#fl','look'],['#fb','bg']].forEach(([q,k])=>{ const e=$(q,root); if(e) e.oninput=()=>{ C[k]=e.value; if(k==='name'){ const b=$('.bld-sum div:first-child b',root); if(b) b.textContent=e.value.trim()||'Безымянный'; } }; });
+  [['#fn','name'],['#fl','look'],['#fb','bg']].forEach(([q,k])=>{ const e=$(q,root); if(e) e.oninput=()=>{ C[k]=e.value; if(k==='name'){ const b=$('.bld-sum div:first-child b',root); if(b) b.textContent=e.value.trim()||'Безымянный'; saveHero(); } }; });
 }
 function go(step){ C.step=Math.max(1,Math.min(8,step)); render(); const t=$('#bld'); if(t && t.getBoundingClientRect().top<0) t.scrollIntoView({block:'start'}); }
+let buildUndo=null;
+function rememberBuild(){ try{ const d=JSON.parse(JSON.stringify(C)); if(d.play) delete d.play.undo; buildUndo=d; }catch(e){} }
+function undoBuild(){
+  if(!buildUndo){ bldToast('Нечего отменять',true); return; }
+  const d=buildUndo; buildUndo=null;
+  Object.keys(C).forEach(k=>delete C[k]); Object.assign(C,d);
+  fixArmor(); fixWeapon(); derive(); fixBr(); fixDeck(); PL(); render(); saveHero();
+}
+function resetBuild(){
+  if(!confirm('Сбросить героя и начать с нуля? Это не удалит сохранённого героя в аккаунте.')) return;
+  if(window.GGAcc&&GGAcc.setCurrent) GGAcc.setCurrent(null);
+  buildUndo=null; resetHero({tab:'builder',step:1});
+}
 function shuffle(){
   /* перемешивается только текущий шаг; остальные не трогаем */
   const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -9028,9 +9099,9 @@ function shuffle(){
   switch(C.step){
     case 1: { const prev=C.origin; C.origin=pick(Object.keys(ORIGINS)); if(prev==='krytrim'&&C.origin!=='krytrim'){ C.stats.will=0; C.stats.gift=0; C.stats.ether=0; } C.sub=pick(Object.keys(ORIGINS[C.origin].subs)); fixArmor(); fixWeapon(); derive(); break; }
     case 2: C.sub=pick(Object.keys(ORIGINS[C.origin].subs)); break;
-    case 3: { C.stats=zero(); const keys=Object.keys(C.stats).filter(k=>!locked(k));
+    case 3: C.cls=pick(Object.keys(CLASSES)); { const a=[]; for(let i=0;i<15;i++) a.push(Math.floor(Math.random()*3)); C.pas=a; fixBr(); C.learn=[]; C.deck=[]; fixDeck(); C.play={}; } break;
+    case 4: { C.stats=zero(); const keys=Object.keys(C.stats).filter(k=>!locked(k));
       let p=budget(); while(p>0){ const k=pick(keys); if(C.stats[k]<cap()){ C.stats[k]++; p--; } } derive(); break; }
-    case 4: C.cls=pick(Object.keys(CLASSES)); { const a=[]; for(let i=0;i<15;i++) a.push(Math.floor(Math.random()*3)); savePas(C.cls,a); } break;
     case 5: C.weapon=pick(Object.keys(WEAPONS).filter(weaponOk)); C.armor=pick(Object.keys(ARMORS).filter(armorOk)); C.shield=Math.random()>.5; break;
     case 6: C.wv=pick([-2,-1,0,1,2]); break;
     default: return;
@@ -9068,6 +9139,10 @@ function showExport(title,text,fname,mime){
 root.addEventListener('click',e=>{
   const dc=e.target.closest('[data-out]'); if(dc){ const p=PL(), n=dc.dataset.out; pushUndo(p); if(p.out[n]) delete p.out[n]; else p.out[n]=1; dc.classList.toggle('out',!!p.out[n]); saveHero(); pushTable(); return; }
   const t=e.target.closest('button'); if(!t) return; const d=t.dataset;
+  if(d.act==='build-undo'){ undoBuild(); return; }
+  if(d.act==='reset'){ resetBuild(); return; }
+  const isBuild=!!(d.o||d.sub||d.c||d.ar||d.sc||d.lr!==undefined||d.dk!==undefined||d.pl||d.lv||d.wv!==undefined||d.st||['autostats','clearstats','pasrec','paspath','kit','deckrec','shuffle'].includes(d.act));
+  if(isBuild) rememberBuild();
   if(d.tab){ C.tab=d.tab; render(); }
   else if(d.gf!==undefined){ const n=GIFTS[+d.gf].g, i=C.gifts.indexOf(n); if(i>=0) C.gifts.splice(i,1); else C.gifts.push(n); PL(); render(); }
   else if(d.gc!==undefined){ const p=PL(), n=GIFTS[+d.gc].g, i=p.carry.indexOf(n); if(i>=0) p.carry.splice(i,1); else if(p.carry.length<3) p.carry.push(n); render(); }
@@ -9115,16 +9190,18 @@ root.addEventListener('click',e=>{
   else if(d.act==='pasrec') setPasPath(REC_PAS[C.cls]);
   else if(d.act==='paspath') setPasPath(d.p);
   else if(d.act==='shuffle') shuffle();
-  else if(d.act==='json'){ const data={...C}; delete data.tab; delete data.step; if(data.play) delete data.play.undo; data.pas=loadPas(C.cls); showExport('JSON героя',JSON.stringify(data,null,2),(C.name||'hero')+'_godgrave.json','application/json'); }
+  else if(d.act==='deckrec'){ C.deck=[]; fixDeck(); render(); }
+  else if(d.act==='kit'){ applyKit(); return; }
+  else if(d.act==='json'){ const data={...C}; delete data.tab; delete data.step; if(data.play) delete data.play.undo; data.pas=getPas(); showExport('JSON героя',JSON.stringify(data,null,2),(C.name||'hero')+'_godgrave.json','application/json'); }
   else if(d.act==='scroll') showExport('Свиток героя',report(),(C.name||'hero')+'_godgrave.txt','text/plain');
   else if(d.o){ const prev=C.origin; C.origin=d.o; if(prev==='krytrim'&&d.o!=='krytrim'){ C.stats.will=0; C.stats.gift=0; C.stats.ether=0; } C.sub=Object.keys(ORIGINS[d.o].subs)[0]; fixArmor(); fixWeapon(); derive(); render(); }
   else if(d.sub){ C.sub=d.sub; render(); }
-  else if(d.c){ C.cls=d.c; fixBr(); C.learn=[]; C.deck=[]; fixDeck(); C.play={}; render(); }
+  else if(d.c){ C.cls=d.c; setPas(Array(15).fill(0)); fixBr(); C.learn=[]; C.deck=[]; fixDeck(); C.play={}; render(); }
   else if(d.ar){ C.ar=d.ar; fixBr(); C.learn=[]; C.deck=[]; fixDeck(); render(); }
   else if(d.sc){ C.subc=d.sc; C.learn=[]; C.deck=[]; fixDeck(); render(); }
   else if(d.lr!==undefined){ const n=allCls()[+d.lr].nm, i=C.learn.indexOf(n); if(i>=0){ C.learn.splice(i,1); const j=C.deck.indexOf(n); if(j>=0) C.deck.splice(j,1); } else if(C.learn.length<learnedN()) C.learn.push(n); fixDeck(true); render(); }
   else if(d.dk!==undefined){ const n=allCls()[+d.dk].nm, i=C.deck.indexOf(n); if(i>=0) C.deck.splice(i,1); else if(C.learn.includes(n)&&C.deck.length<deckN()) C.deck.push(n); render(); }
-  else if(d.pl){ const [L,i]=d.pl.split('-').map(Number); const a=loadPas(C.cls); a[L-1]=i; savePas(C.cls,a); render(); }
+  else if(d.pl){ const [L,i]=d.pl.split('-').map(Number); const a=getPas(); a[L-1]=i; setPas(a); render(); }
   else if(d.lv){ C.lvl=Math.max(1,Math.min(15,C.lvl+(+d.lv))); trim(); fixBr(); fixDeck(); PL(); render(); }
   else if(d.wv!==undefined && d.wv!==''){ C.wv=Math.max(-5,Math.min(5,+d.wv)); render(); }
   else if(d.tier!==undefined){ C.tier=Math.max(0,Math.min(5,+d.tier)); render(); }
@@ -9133,6 +9210,17 @@ root.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && modal && !modal.hidden) modal.hidden=true; });
 fixArmor(); fixWeapon(); derive(); fixBr(); fixDeck(); loadHero(); fixDeck(); render();
 /* --- мост для личного кабинета --- */
+const KITS={
+  warrior:{weapon:'sword_1h',armor:'medium',shield:true,craft:'Кузнечное дело'},
+  knight:{weapon:'mace_1h',armor:'heavy',shield:true,craft:'Кузнечное дело'},
+  rogue:{weapon:'dagger',armor:'light',shield:false,craft:'Стежка'},
+  master:{weapon:'crossbow_light',armor:'light',shield:false,craft:'Механика'}
+};
+function applyKit(){
+  const k=KITS[C.cls]||KITS.warrior;
+  C.weapon=k.weapon; C.armor=k.armor; C.shield=k.shield; C.craft=k.craft;
+  fixArmor(); fixWeapon(); render();
+}
 const HERO_PRESETS = {
   warrior:{cls:'warrior',origin:'humanoid',sub:'ugar',wv:1,
     stats:{strength:8,agility:5,vitality:8,gift:0,ether:0,will:3,insight:2,sense:3,presence:1},
@@ -9151,7 +9239,7 @@ function heroSnapshot(){
   const d=JSON.parse(JSON.stringify(C));
   delete d.tab; delete d.step;
   if(d.play) delete d.play.undo;
-  d.pas=loadPas(C.cls);
+  d.pas=getPas();
   return d;
 }
 function resetHero(opts){
@@ -9163,10 +9251,10 @@ function resetHero(opts){
   C.origin='humanoid'; C.sub='kostari'; C.cls='warrior'; C.wv=0; C.tier=0; C.qw=0; C.qa=0;
   C.name=''; C.look=''; C.bg=''; C.stats=zero();
   C.weapon='sword_1h'; C.armor='medium'; C.shield=false; C.craft='Кузнечное дело';
-  delete C.pas;
+  C.draft=false;
   Object.assign(C,over);
   if(over.stats) C.stats=Object.assign(zero(),over.stats);
-  savePas(C.cls,pas);
+  setPas(pas);
   fixArmor(); fixWeapon(); derive(); fixBr(); fixDeck(); PL();
   C.tab=(opts.tab||'builder'); C.step=(opts.step||1);
   render(); saveHero();
@@ -9186,10 +9274,11 @@ window.GGHero={
   snapshot:heroSnapshot,
   load:loadHeroData,
   blank:function(){ resetHero({tab:'builder',step:1}); },
-  preset:function(key){ const p=HERO_PRESETS[key]; if(!p) return false; resetHero(Object.assign({tab:'builder',step:8},p)); return true; },
+  preset:function(key,lvl){ const p=HERO_PRESETS[key]; if(!p) return false; resetHero(Object.assign({tab:'builder',step:8,lvl:lvl||1},p)); if((+lvl||1)>1){ C.stats=zero(); autoStats(true); fixDeck(); } return true; },
   random:randomHero,
   edit:function(){ C.tab='builder'; C.step=1; render(); },
   setName:function(n){ C.name=n; render(); saveHero(); },
+  setDraft:function(v){ C.draft=!!v; saveHero(); },
   setIdentity:function(n,b){ C.name=n||''; C.bg=b||''; render(); saveHero(); },
   summary:function(){ const cc=playCalc(), p=PL(); return {name:C.name,cls:C.cls,clsName:CLASSES[C.cls].name,origin:C.origin,originName:ORIGINS[C.origin].name,lvl:C.lvl,hp:p.hp,hpMax:cc.hp,ac:cc.ac,wv:C.wv,marks:p.marks}; },
   render:function(){ render(); }
@@ -9511,6 +9600,7 @@ route();
 .acc-emblem.has-art{color:transparent;text-shadow:none;box-shadow:inset 0 0 0 200px rgba(10,8,12,.08),0 0 12px rgba(0,0,0,.35)}
 .acc-char-title{min-width:0}
 .acc-char-title h4{margin:0;font:400 20px/1.2 var(--font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-draft{display:inline-block;vertical-align:middle;margin-left:6px;border:1px solid rgba(212,175,106,.5);border-radius:4px;padding:1px 5px;color:var(--accent);font:600 9px var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
 .acc-char-title p{margin:2px 0 0;color:var(--muted);font:12px var(--font-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acc-char-stats{display:flex;gap:14px;margin:12px 0 6px;flex-wrap:wrap}
 .acc-char-stats span{display:flex;flex-direction:column;gap:1px}
@@ -9577,6 +9667,10 @@ route();
 .rv-list{max-height:220px;overflow:auto;padding-right:4px}
 .review-side{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 15px;position:sticky;top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 12px)}
 .review-side h3{font:600 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 9px}
+.rv-edit{display:grid;gap:7px;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+.rv-edit label{display:flex;flex-direction:column;gap:3px;font:10px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rv-edit input,.rv-edit textarea{background:var(--bg);border:1px solid var(--line);border-radius:5px;color:var(--fg);font:12.5px var(--font-body);padding:6px 8px;resize:vertical}
+.rv-edit input:focus,.rv-edit textarea:focus{outline:none;border-color:var(--accent)}
 .rv-issue{border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:0 0 9px}
 .rv-issue.err{border-color:rgba(208,120,96,.5);background:rgba(208,120,96,.07)}
 .rv-issue.warn{border-color:rgba(212,175,106,.4);background:rgba(212,175,106,.06)}
@@ -9589,6 +9683,14 @@ route();
 .rv-actions .btn{width:100%}
 @media(max-width:800px){.review{grid-template-columns:1fr}.review-side{position:static}.rv-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.bld-sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+  #v-konstruktor .vhead{display:none !important}
+  .bld .nav{position:sticky;bottom:0;z-index:32;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin:10px 0 0;border-top:1px solid var(--line)}
+  .bld .nav .btn{flex:1;min-height:44px}
+  .bld .bar{gap:6px}
+  .bld .bar .grp{gap:4px}
+  .bld .bar .btn{min-height:34px;padding:5px 8px;font-size:11px}
+}
 
 .acc-modal{position:fixed;inset:0;z-index:220;background:rgba(6,5,8,.76);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
 .acc-modal[hidden]{display:none}
@@ -9836,7 +9938,7 @@ body.acc-open{overflow:hidden}
     var ss=charSessions(c.id), lastS=ss[0];
     var lastText=lastS?('Последняя: '+esc(lastS.title)+' · '+esc(fmtDate(lastS.created))+(lastS.note?' — '+esc(lastS.note.slice(0,90)):'')):'Сессий пока нет';
     return '<article class="acc-char" style="--c:'+color+'">'+
-      '<div class="acc-char-top"><span class="acc-emblem'+(art?' has-art':'')+'"'+(art?' style="background-image:url('+art+')"':'')+'>'+letter+'</span><div class="acc-char-title"><h4>'+esc(c.name)+'</h4><p>'+esc(c.originName||'')+' · '+esc(c.clsName||'')+' · Возвышение '+c.lvl+'</p></div></div>'+
+      '<div class="acc-char-top"><span class="acc-emblem'+(art?' has-art':'')+'"'+(art?' style="background-image:url('+art+')"':'')+'>'+letter+'</span><div class="acc-char-title"><h4>'+esc(c.name)+(c.draft?' <span class="acc-draft">Черновик</span>':'')+'</h4><p>'+esc(c.originName||'')+' · '+esc(c.clsName||'')+' · Возвышение '+c.lvl+'</p></div></div>'+
       '<div class="acc-char-stats">'+
         '<span><small>HP</small><b>'+(c.hp==null?'—':c.hp)+'</b></span>'+
         '<span><small>Мировоззрение</small><b>'+(c.wv>0?'+':'')+c.wv+'</b></span>'+
@@ -9844,7 +9946,7 @@ body.acc-open{overflow:hidden}
       '</div>'+
       '<p class="acc-char-last">'+lastText+'</p>'+
       '<div class="acc-char-actions">'+
-        '<button type="button" class="btn pri" data-play="'+c.id+'">Играть</button>'+
+        '<button type="button" class="btn pri" data-play="'+c.id+'">'+(c.draft?'Продолжить':'Играть')+'</button>'+
         '<button type="button" class="btn" data-edit="'+c.id+'">Изменить</button>'+
         '<button type="button" class="btn" data-sess="'+c.id+'">+ Сессия</button>'+
         '<button type="button" class="btn acc-icon" data-rename="'+c.id+'" title="Переименовать" aria-label="Переименовать">✎</button>'+
@@ -9920,12 +10022,13 @@ body.acc-open{overflow:hidden}
     (async function(){
       if(cur&&cur.charId&&!cur.snapshot){ await flushSave(); }
       if(saveState==='error'){ toast('Не удалось сохранить текущего героя. Проверьте соединение.',true); return; }
-      if(window.GGHero && GGHero.summary().lvl>1 && !confirm('Текущий герой будет заменён героем 1-го Возвышения (пресет). Продолжить?')) return;
+      if(window.GGHero && GGHero.summary().lvl>1 && !confirm('Текущий герой будет заменён пресетом на текущем Возвышении ('+GGHero.summary().lvl+'). Статы распределятся автоматически. Продолжить?')) return;
+      var presetLvl=window.GGHero?GGHero.summary().lvl:1;
       closeModal();
       var preset=PRESETS.filter(function(p){ return p.key===key; })[0];
       identityModal(preset?preset.name:'',function(name,bg){
         writeCur(null); saveState='new';
-        if(window.GGHero){ GGHero.preset(key); GGHero.setIdentity(name,bg); } else { toast('Конструктор не загрузился',true); return; }
+        if(window.GGHero){ GGHero.preset(key,presetLvl); GGHero.setIdentity(name,bg); } else { toast('Конструктор не загрузился',true); return; }
         if(location.hash!=='#konstruktor') location.hash='#konstruktor';
         renderBar();
       });
@@ -9980,12 +10083,36 @@ body.acc-open{overflow:hidden}
       GGHero.setName(name);
     }
     try{
-      var j=await api('/api/characters',{method:'POST',body:JSON.stringify({name:name,data:GGHero.snapshot()})});
+      snap.draft=false;
+      var j=await api('/api/characters',{method:'POST',body:JSON.stringify({name:name,data:snap})});
       writeCur({charId:j.id,name:j.name}); saveState='saved'; renderBar();
       toast('Герой сохранён в аккаунт');
       await reload();
       return j.id;
     }catch(e){ toast(e.message,true); return null; }
+  }
+
+  var draftTimer=null, draftBusy=false;
+  function scheduleDraft(){
+    if(!token()||!window.GGHero) return;
+    clearTimeout(draftTimer);
+    draftTimer=setTimeout(ensureDraft,900);
+  }
+  async function ensureDraft(){
+    if(draftBusy||!token()||!window.GGHero) return;
+    if(cur&&cur.charId) return;
+    var snap=GGHero.snapshot();
+    var name=(snap.name||'').trim();
+    if(!name) return;
+    draftBusy=true;
+    try{
+      snap.draft=true;
+      var j=await api('/api/characters',{method:'POST',body:JSON.stringify({name:name,data:snap})});
+      writeCur({charId:j.id,name:j.name}); saveState='saved'; renderBar();
+      await reload();
+    }catch(e){
+      if(e.status!==401) toast(e.message,true);
+    }finally{ draftBusy=false; }
   }
 
   function queueSave(){
@@ -10271,7 +10398,8 @@ body.acc-open{overflow:hidden}
 
   window.GGAcc={
     onShow:onShow,
-    onHeroChange:queueSave,
+    onHeroChange:function(){ queueSave(); scheduleDraft(); },
+    ensureDraft:ensureDraft,
     refresh:function(){ if(token()) reload(); },
     setCurrent:writeCur,
     startPreset:startPreset,
