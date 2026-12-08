@@ -655,10 +655,20 @@ nav.pn a.next{text-align:right}
 .bld .gear-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .bld .gear-card{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:9px 10px;cursor:pointer}
 .bld .gear-card:hover{border-color:var(--accent)}
+.bld .nav .save-mobile{display:none}
 .bld .gear-card small{display:block;color:var(--muted);font:9px var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
 .bld .gear-card b{display:block;color:var(--fg);font:600 14px/1.3 var(--font-ui);margin:2px 0 3px}
 .bld .gear-card p{margin:0;color:var(--muted);font:11.5px/1.4 var(--font-body)}
 @media(max-width:560px){.bld .gear-cards{grid-template-columns:1fr}}
+.bld .gear-pick{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px;margin:0 0 10px;scrollbar-width:thin}
+.bld .gp-group{margin:0 0 9px}
+.bld .gp-group h4{margin:0 0 5px;font:600 10px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bld .pick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px}
+.bld .pick{display:block;text-align:left;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);padding:6px 8px;cursor:pointer;font:12px var(--font-ui)}
+.bld .pick:hover{border-color:var(--accent)}
+.bld .pick.on{border-color:var(--accent);background:var(--accent-soft)}
+.bld .pick b{display:block;font:600 12px/1.3 var(--font-ui);color:var(--fg);margin:0 0 2px}
+.bld .pick small{display:block;color:var(--muted);font:10px var(--font-ui)}
 .prow .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
 .reel{margin-top:14px}
 .reelstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 12px;-webkit-overflow-scrolling:touch}
@@ -8696,9 +8706,9 @@ function s5(){
   '<div class="gear-card" data-gear="armor"><small>Броня</small><b>'+esc(cc.A[0])+'</b><p>Защита +'+cc.ab+' · Срез '+cc.srez+' · Т'+cc.ti+'</p></div>'+
   '<div class="gear-card" data-gear="shield"><small>Щит</small><b>'+(C.shield?'Есть':'Нет')+'</b><p>'+(C.shield?('Защита +'+cc.shb+' · +1 кубик Блока'):'Без щита')+'</p></div></div>'+
   '<div class="two">'+
-  '<div><h3>Оружие</h3><label class="field"><span>Оружие</span><select id="wsel">'+WGROUPS.filter(g=>g[1].split(',').some(weaponOk)).map(g=>'<optgroup label="'+g[0]+'">'+g[1].split(',').filter(weaponOk).map(k=>'<option value="'+k+'"'+(C.weapon===k?' selected':'')+'>'+WEAPONS[k][0]+' ('+SN[WEAPONS[k][1]]+', '+WEAPONS[k][3]+')</option>').join('')+'</optgroup>').join('')+'</select></label><label class="field"><span>Тир снаряжения</span><select id="tsel">'+[0,1,2,3,4,5].map(v=>'<option value="'+v+'"'+(C.tier===v?' selected':'')+'>'+(v?('Т'+v):('Авто по Возвышению — Т'+TI()))+'</option>').join('')+'</select></label><label class="field"><span>Качество оружия</span><select id="qwsel">'+Array.from({length:cc.qmax+1},(_,i)=>'<option value="'+i+'"'+(cc.qw===i?' selected':'')+'>'+(i?('+'+i):'обычное')+'</option>').join('')+'</select></label><label class="field"><span>Качество брони</span><select id="qasel">'+Array.from({length:cc.qmax+1},(_,i)=>'<option value="'+i+'"'+(cc.qa===i?' selected':'')+'>'+(i?('+'+i):'обычная')+'</option>').join('')+'</select></label><div id="wd">'+wdesc(cc)+'</div></div>'+
-  '<div><h3>Броня и щит</h3><label class="field"><span>Броня</span><select id="asel">'+Object.keys(ARMORS).filter(armorOk).map(k=>'<option value="'+k+'"'+(C.armor===k?' selected':'')+'>'+ARMORS[k][0]+(ARMORS[k][1]?' (Защита +'+ARMORS[k][1]+')':'')+'</option>').join('')+'</select></label>'+
-  '<label class="chk"><input type="checkbox" id="shsel"'+(C.shield?' checked':'')+'> Баклер или щит (Мощь 5, Защита +2, +1 кубик Блока)</label><div id="ad">'+adesc(cc)+'</div></div></div>'+
+  '<div><h3>Оружие</h3><div class="gear-pick" id="gear-weapons">'+WGROUPS.map(g=>'<div class="gp-group"><h4>'+g[0]+'</h4><div class="pick-grid">'+g[1].split(',').filter(weaponOk).map(k=>'<button type="button" class="pick'+(C.weapon===k?' on':'')+'" data-w="'+k+'"><b>'+WEAPONS[k][0]+'</b><small>'+SN[WEAPONS[k][1]]+' · '+WEAPONS[k][3]+'</small></button>').join('')+'</div></div>').join('')+'</div><label class="field"><span>Тир снаряжения</span><select id="tsel">'+[0,1,2,3,4,5].map(v=>'<option value="'+v+'"'+(C.tier===v?' selected':'')+'>'+(v?('Т'+v):('Авто по Возвышению — Т'+TI()))+'</option>').join('')+'</select></label><label class="field"><span>Качество оружия</span><select id="qwsel">'+Array.from({length:cc.qmax+1},(_,i)=>'<option value="'+i+'"'+(cc.qw===i?' selected':'')+'>'+(i?('+'+i):'обычное')+'</option>').join('')+'</select></label><label class="field"><span>Качество брони</span><select id="qasel">'+Array.from({length:cc.qmax+1},(_,i)=>'<option value="'+i+'"'+(cc.qa===i?' selected':'')+'>'+(i?('+'+i):'обычная')+'</option>').join('')+'</select></label><div id="wd">'+wdesc(cc)+'</div></div>'+
+  '<div><h3>Броня и щит</h3><div class="gear-pick" id="gear-armor"><div class="pick-grid">'+Object.keys(ARMORS).filter(armorOk).map(k=>'<button type="button" class="pick'+(C.armor===k?' on':'')+'" data-a="'+k+'"><b>'+ARMORS[k][0]+'</b><small>'+(ARMORS[k][1]?'Защита +'+ARMORS[k][1]:'без Защиты')+'</small></button>').join('')+'</div></div>'+
+  '<div id="gear-shield"><label class="chk"><input type="checkbox" id="shsel"'+(C.shield?' checked':'')+'> Баклер или щит (Мощь 5, Защита +2, +1 кубик Блока)</label></div><div id="ad">'+adesc(cc)+'</div></div></div>'+
   '<div class="sec"><h3>Ремесло</h3><p class="lead">Выбери одно ремесло при создании героя. Проверка: d20 + Мод указанного стата. Ещё ремёсла можно изучить в игре.</p><label class="field"><span>Первое ремесло</span><select id="crsel">'+[['Кузнечное дело','Мощь'],['Стежка','Проворство'],['Алхимия','Чутьё'],['Рунное дело','Дар'],['Механика','Постижение'],['Костерез','Стойкость']].map(r=>'<option value="'+r[0]+'"'+(C.craft===r[0]?' selected':'')+'>'+r[0]+' — '+r[1]+'</option>').join('')+'</select></label></div>';
 }
 function s6(){
@@ -8783,6 +8793,10 @@ function s7(){
   '<label class="field"><span>Внешний вид и облик</span><textarea id="fl" rows="3" placeholder="Шрамы, одежда, особенности Сосуда...">'+esc(C.look)+'</textarea></label>'+
   '<label class="field"><span>Мотивация и осколок памяти</span><textarea id="fb" rows="5" placeholder="Ваша цель в мире...">'+esc(C.bg)+'</textarea></label>'+giftPick();
 }
+function reviewStatus(q){
+  return (q.errors.length?'<div class="rv-issue err"><b>Нужно исправить</b>'+q.errors.map(x=>'<p>'+esc(x.t)+' <button type="button" class="btn" data-step="'+x.step+'">Исправить</button></p>').join('')+'</div>':'<div class="rv-issue ok"><b>Можно играть</b><p>Обязательные пункты закрыты.</p></div>')+
+    (q.warnings.length?'<div class="rv-issue warn"><b>Рекомендации</b>'+q.warnings.map(x=>'<p>'+esc(x.t)+' <button type="button" class="btn" data-step="'+x.step+'">Перейти</button></p>').join('')+'</div>':'');
+}
 function s8(){
   const cc=calc(), q=issues(), ok=q.ready;
   const statLine=Object.keys(SN).map(k=>'<span><b>'+SN[k]+'</b> '+C.stats[k]+' <small>'+sg(mod(C.stats[k]))+'</small></span>').join('');
@@ -8800,8 +8814,7 @@ function s8(){
   '</div><div class="review-side">'+
     '<h3>Готовность</h3>'+
     '<div class="rv-edit"><label>Имя<input id="rv-name" type="text" maxlength="60" value="'+esc(C.name).replace(/"/g,'&quot;')+'"></label><label>Мотивация<textarea id="rv-bg" rows="3">'+esc(C.bg)+'</textarea></label></div>'+
-    (q.errors.length?'<div class="rv-issue err"><b>Нужно исправить</b>'+q.errors.map(x=>'<p>'+esc(x.t)+' <button type="button" class="btn" data-step="'+x.step+'">Исправить</button></p>').join('')+'</div>':'<div class="rv-issue ok"><b>Можно играть</b><p>Обязательные пункты закрыты.</p></div>')+
-    (q.warnings.length?'<div class="rv-issue warn"><b>Рекомендации</b>'+q.warnings.map(x=>'<p>'+esc(x.t)+' <button type="button" class="btn" data-step="'+x.step+'">Перейти</button></p>').join('')+'</div>':'')+
+    '<div id="rv-status">'+reviewStatus(q)+'</div>'+
     '<div class="rv-actions"><button type="button" class="btn pri" data-act="finish"'+(ok?'':' disabled')+'>Играть</button><button type="button" class="btn" data-act="saveacc">Сохранить в аккаунт</button><button type="button" class="btn" data-act="print">Печать</button><button type="button" class="btn" data-act="prev">Назад</button></div>'+
   '</div></div>';
 }
@@ -9070,13 +9083,13 @@ function render(){
   const b=C.tab==='builder';
   let h='<div class="bar"><div class="grp"><button type="button" class="btn" data-tab="builder" aria-pressed="'+b+'">Конструктор</button><button type="button" class="btn" data-tab="sheet" aria-pressed="'+!b+'">Лист героя</button></div>'+
    '<div class="grp lvctl"><span class="flab">Возвышение</span><button type="button" class="btn" data-lv="-1" aria-label="Возвышение меньше"'+(C.lvl<=1?' disabled':'')+'>−</button><b class="lvnum">'+C.lvl+'</b><button type="button" class="btn" data-lv="1" aria-label="Возвышение больше"'+(C.lvl>=15?' disabled':'')+'>+</button></div>'+
-   '<div class="grp"><button type="button" class="btn" data-act="shuffle"'+(b&&C.step<8?'':' disabled')+' title="Случайный выбор только на этом шаге. Остальное, имя и предыстория не меняются">Перемешать шаг</button><button type="button" class="btn" data-act="build-undo"'+(buildHistory.length?'':' disabled')+'>Отменить'+(buildHistory.length?' ('+buildHistory.length+')':'')+'</button><button type="button" class="btn" data-act="reset">Сброс</button><button type="button" class="btn" data-act="json">JSON</button><button type="button" class="btn" data-act="import">Загрузить JSON</button><button type="button" class="btn pri" data-act="scroll">Свиток</button></div></div>';
+   '<div class="grp"><button type="button" class="btn" data-act="shuffle"'+(b&&C.step<8?'':' disabled')+' title="Случайный выбор только на этом шаге. Остальное, имя и предыстория не меняются">Перемешать шаг</button><button type="button" class="btn" data-act="build-undo"'+(buildHistory.length?'':' disabled')+'>Отменить'+(buildHistory.length?' ('+buildHistory.length+')':'')+'</button><button type="button" class="btn" data-act="build-redo"'+(buildRedo.length?'':' disabled')+'>Повторить'+(buildRedo.length?' ('+buildRedo.length+')':'')+'</button><button type="button" class="btn" data-act="reset">Сброс</button><button type="button" class="btn" data-act="json">JSON</button><button type="button" class="btn" data-act="import">Загрузить JSON</button><button type="button" class="btn pri" data-act="scroll">Свиток</button></div></div>';
   if(b){
     h+=builderSummary();
     h+='<div class="stepper" role="tablist">'+STEPS.map((t,i)=>'<button type="button" class="stp'+(i+1<C.step?' done':'')+'" data-step="'+(i+1)+'"'+(i+1===C.step?' aria-current="step"':'')+'><i>'+(i+1)+'</i>'+t+'</button>').join('')+'</div>';
     h+='<div class="panel">'+STEPFN[C.step]()+'</div>';
     if(C.cls&&C.step!==8) h+=coreCard();
-    h+='<div class="nav"><button type="button" class="btn" data-act="prev"'+(C.step===1?' disabled':'')+'>Назад</button><button type="button" class="btn pri" data-act="next">'+(C.step===8?'Лист героя':C.step===7?'Проверка':'Вперёд')+'</button></div>';
+    h+='<div class="nav"><button type="button" class="btn" data-act="prev"'+(C.step===1?' disabled':'')+'>Назад</button><button type="button" class="btn save-mobile" data-act="saveacc">Сохранить</button><button type="button" class="btn pri" data-act="next">'+(C.step===8?'Лист героя':C.step===7?'Проверка':'Вперёд')+'</button></div>';
   } else h+=sheet();
   root.innerHTML=h;
   const sel=$('#wsel',root); if(sel) sel.onchange=()=>{ C.weapon=sel.value; $('#wd').innerHTML=wdesc(calc()); };
@@ -9090,26 +9103,42 @@ function render(){
   const stSel=$('#scar-type',root), efSel=$('#scar-effect',root);
   if(stSel&&efSel) stSel.onchange=()=>{ efSel.innerHTML=scarOptions(stSel.value,-1); };
   const rn=$('#rv-name',root), rb=$('#rv-bg',root);
-  if(rn) rn.oninput=()=>{ C.name=rn.value; const h=$('.rv-name h3',root); if(h) h.textContent=rn.value.trim()||'Безымянный'; const f=$('[data-act="finish"]',root); if(f) f.disabled=issues().errors.length>0; saveHero(); };
-  if(rb) rb.oninput=()=>{ C.bg=rb.value; saveHero(); };
+  if(rn) rn.oninput=()=>{ C.name=rn.value; const h=$('.rv-name h3',root); if(h) h.textContent=rn.value.trim()||'Безымянный'; const f=$('[data-act="finish"]',root); if(f) f.disabled=issues().errors.length>0; const rs=$('#rv-status',root); if(rs) rs.innerHTML=reviewStatus(issues()); saveHero(); };
+  if(rb) rb.oninput=()=>{ C.bg=rb.value; const rs=$('#rv-status',root); if(rs) rs.innerHTML=reviewStatus(issues()); saveHero(); };
   const di=$('#dice-in',root); if(di) di.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=$('[data-act=\'roll\']',root); if(b) b.click(); } };
   $$('.slotin',root).forEach(e=>e.oninput=()=>{ C.play.slots[+e.dataset.si]=e.value; saveHero(); });
   saveHero();
   [['#fn','name'],['#fl','look'],['#fb','bg']].forEach(([q,k])=>{ const e=$(q,root); if(e){ e.oninput=()=>{ C[k]=e.value; if(k==='name'){ const b=$('.bld-sum div:first-child b',root); if(b) b.textContent=e.value.trim()||'Безымянный'; saveHero(); } }; if(k==='name') e.onchange=()=>{ if(window.GGAcc&&GGAcc.ensureDraft) GGAcc.ensureDraft(); }; } });
 }
 function go(step){ C.step=Math.max(1,Math.min(8,step)); render(); const t=$('#bld'); if(t && t.getBoundingClientRect().top<0) t.scrollIntoView({block:'start'}); }
-let buildHistory=[];
-function rememberBuild(){ try{ const d=JSON.parse(JSON.stringify(C)); if(d.play) delete d.play.undo; buildHistory.push(d); if(buildHistory.length>25) buildHistory.shift(); }catch(e){} }
-function undoBuild(){
-  if(!buildHistory.length){ bldToast('Нечего отменять',true); return; }
-  const d=buildHistory.pop();
+function readBuildHistory(key){
+  try{ const a=JSON.parse(localStorage.getItem(key)||'[]'); return Array.isArray(a)?a.filter(x=>x&&typeof x==='object').slice(-25):[]; }catch(e){ return []; }
+}
+let buildHistory=readBuildHistory('gg-build-history');
+let buildRedo=readBuildHistory('gg-build-redo');
+function persistBuildHistory(){
+  try{ localStorage.setItem('gg-build-history',JSON.stringify(buildHistory)); localStorage.setItem('gg-build-redo',JSON.stringify(buildRedo)); }catch(e){}
+}
+function snapshotBuild(){ const d=JSON.parse(JSON.stringify(C)); if(d.play) delete d.play.undo; return d; }
+function restoreBuild(d){
   Object.keys(C).forEach(k=>delete C[k]); Object.assign(C,d);
   fixArmor(); fixWeapon(); derive(); fixBr(); fixDeck(); PL(); render(); saveHero();
+}
+function rememberBuild(){ try{ buildHistory.push(snapshotBuild()); if(buildHistory.length>25) buildHistory.shift(); buildRedo=[]; persistBuildHistory(); }catch(e){} }
+function undoBuild(){
+  if(!buildHistory.length){ bldToast('Нечего отменять',true); return; }
+  buildRedo.push(snapshotBuild()); if(buildRedo.length>25) buildRedo.shift();
+  restoreBuild(buildHistory.pop()); persistBuildHistory();
+}
+function redoBuild(){
+  if(!buildRedo.length){ bldToast('Нечего повторять',true); return; }
+  buildHistory.push(snapshotBuild()); if(buildHistory.length>25) buildHistory.shift();
+  restoreBuild(buildRedo.pop()); persistBuildHistory();
 }
 function resetBuild(){
   if(!confirm('Сбросить героя и начать с нуля? Это не удалит сохранённого героя в аккаунте.')) return;
   if(window.GGAcc&&GGAcc.setCurrent) GGAcc.setCurrent(null);
-  buildHistory=[]; resetHero({tab:'builder',step:1});
+  buildHistory=[]; buildRedo=[]; persistBuildHistory(); resetHero({tab:'builder',step:1});
 }
 function shuffle(){
   /* перемешивается только текущий шаг; остальные не трогаем */
@@ -9158,15 +9187,16 @@ function showExport(title,text,fname,mime){
 root.addEventListener('click',e=>{
   const gc=e.target.closest('[data-gear]');
   if(gc){
-    const map={weapon:'wsel',armor:'asel',shield:'shsel'}, el=$('#'+map[gc.dataset.gear],root);
-    if(el){ try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(x){} try{ el.focus(); }catch(x){} }
+    const map={weapon:'gear-weapons',armor:'gear-armor',shield:'gear-shield'}, el=$('#'+map[gc.dataset.gear],root);
+    if(el){ try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(x){} }
     return;
   }
   const dc=e.target.closest('[data-out]'); if(dc){ const p=PL(), n=dc.dataset.out; pushUndo(p); if(p.out[n]) delete p.out[n]; else p.out[n]=1; dc.classList.toggle('out',!!p.out[n]); saveHero(); pushTable(); return; }
   const t=e.target.closest('button'); if(!t) return; const d=t.dataset;
   if(d.act==='build-undo'){ undoBuild(); return; }
+  if(d.act==='build-redo'){ redoBuild(); return; }
   if(d.act==='reset'){ resetBuild(); return; }
-  const isBuild=!!(d.o||d.sub||d.c||d.ar||d.sc||d.lr!==undefined||d.dk!==undefined||d.pl||d.lv||d.wv!==undefined||d.st||['autostats','clearstats','pasrec','paspath','kit','deckrec','shuffle'].includes(d.act));
+  const isBuild=!!(d.o||d.sub||d.c||d.ar||d.sc||d.w||d.a||d.lr!==undefined||d.dk!==undefined||d.pl||d.lv||d.wv!==undefined||d.st||['autostats','clearstats','pasrec','paspath','kit','deckrec','shuffle'].includes(d.act));
   if(isBuild) rememberBuild();
   if(d.tab){ C.tab=d.tab; render(); }
   else if(d.gf!==undefined){ const n=GIFTS[+d.gf].g, i=C.gifts.indexOf(n); if(i>=0) C.gifts.splice(i,1); else C.gifts.push(n); PL(); render(); }
@@ -9201,7 +9231,7 @@ root.addEventListener('click',e=>{
   else if(d.act==='deathsave'){ const p=PL(); if(p.dead||p.hp>0) return; pushUndo(p); const m=eMod('vitality'), r=rollStr('1d20'+sg(m)); if(!r) return; if(r.total>=10){ const rec=makeScar(p.lastDamageType||'Плоть',-1); p.scars.push(rec); plog(p,'Стойкость '+r.total+' ≥ 10: стабилизация, Шрам '+rec.type+' — '+rec.n); if(p.scars.length>=4){ p.dead=true; p.hp=0; plog(p,'4-й Шрам — смерть'); } else { p.hp=1; addDark(p,1,'стабилизация'); } } else { p.dead=true; p.hp=0; plog(p,'Стойкость '+r.total+' < 10: смерть'); } render(); pushTable(); return; }
   else if(d.act==='rest'){ const p=PL(); if(p.dead){ bldToast('Герой мёртв — Привал не поднимет его',true); return; } if(!confirm('Привал восстановит HP, ману и Энергию, снимет один Шрам, уберёт статусы и вернёт карты. Продолжить?')) return; pushUndo(p); if(p.scars.length){ p.scars.pop(); plog(p,'Привал: снят Шрам'); } const cc=playCalc(); p.statuses=[]; p.tempHp=0; p.hp=cc.hp; p.mana=cc.mana; p.energy=cc.energy; p.react=0; if(C.cls==='knight'&&C.ar==='Паладин') p.fav=1; p.res=0; p.slots=['','']; p.out={}; p.stance=0; p.cb={hand:[],disc:[]}; p.dk=0; p.turn=1; p.log=[]; p.gused={}; plog(p,'Привал'); render(); pushTable(); return; }
   else if(d.act==='print'){ window.print(); return; }
-  else if(d.act==='import'){ let f=$('#impf'); if(!f){ f=document.createElement('input'); f.type='file'; f.accept='.json,application/json'; f.id='impf'; f.hidden=true; document.body.appendChild(f); f.onchange=()=>{ const r=new FileReader(); r.onload=()=>{ let ok=false; try{ ok=applyHero(JSON.parse(r.result)); }catch(x){} if(ok){ C.tab='sheet'; render(); } else alert('Не удалось прочитать файл героя.'); }; if(f.files[0]) r.readAsText(f.files[0]); f.value=''; }; } f.click(); return; }
+  else if(d.act==='import'){ let f=$('#impf'); if(!f){ f=document.createElement('input'); f.type='file'; f.accept='.json,application/json'; f.id='impf'; f.hidden=true; document.body.appendChild(f); f.onchange=()=>{ const r=new FileReader(); r.onload=()=>{ let ok=false; try{ ok=applyHero(JSON.parse(r.result)); }catch(x){} if(ok){ C.tab='sheet'; buildHistory=[]; buildRedo=[]; persistBuildHistory(); render(); } else alert('Не удалось прочитать файл героя.'); }; if(f.files[0]) r.readAsText(f.files[0]); f.value=''; }; } f.click(); return; }
   else if(d.qpreset){ if(window.GGAcc&&GGAcc.startPreset) GGAcc.startPreset(d.qpreset); else if(window.GGHero) GGHero.preset(d.qpreset); }
   else if(d.qrandom){ if(window.GGAcc&&GGAcc.startRandom) GGAcc.startRandom(); else if(window.GGHero) GGHero.random(); }
   else if(d.step){ go(+d.step); }
@@ -9222,6 +9252,8 @@ root.addEventListener('click',e=>{
   else if(d.o){ const prev=C.origin; C.origin=d.o; if(prev==='krytrim'&&d.o!=='krytrim'){ C.stats.will=0; C.stats.gift=0; C.stats.ether=0; } C.sub=Object.keys(ORIGINS[d.o].subs)[0]; fixArmor(); fixWeapon(); derive(); render(); }
   else if(d.sub){ C.sub=d.sub; render(); }
   else if(d.c){ C.cls=d.c; setPas(Array(15).fill(0)); fixBr(); C.learn=[]; C.deck=[]; fixDeck(); C.play={}; render(); }
+  else if(d.w){ C.weapon=d.w; fixWeapon(); render(); }
+  else if(d.a){ C.armor=d.a; fixArmor(); render(); }
   else if(d.ar){ C.ar=d.ar; fixBr(); C.learn=[]; C.deck=[]; fixDeck(); render(); }
   else if(d.sc){ C.subc=d.sc; C.learn=[]; C.deck=[]; fixDeck(); render(); }
   else if(d.lr!==undefined){ const n=allCls()[+d.lr].nm, i=C.learn.indexOf(n); if(i>=0){ C.learn.splice(i,1); const j=C.deck.indexOf(n); if(j>=0) C.deck.splice(j,1); } else if(C.learn.length<learnedN()) C.learn.push(n); fixDeck(true); render(); }
@@ -9269,6 +9301,7 @@ function heroSnapshot(){
 }
 function resetHero(opts){
   opts=opts||{};
+  buildHistory=[]; buildRedo=[]; persistBuildHistory();
   const pas=opts.pas||Array(15).fill(0);
   const over=Object.assign({},opts);
   delete over.pas; delete over.tab; delete over.step;
@@ -9286,6 +9319,7 @@ function resetHero(opts){
 }
 function loadHeroData(d){
   if(!applyHero(d)) return false;
+  buildHistory=[]; buildRedo=[]; persistBuildHistory();
   C.tab='sheet'; C.step=8; render(); return true;
 }
 function randomHero(lvl){
@@ -9714,7 +9748,9 @@ route();
   #v-konstruktor .acc-bar-sub{display:none}
   #v-konstruktor .acc-bar .btn{min-height:30px;padding:4px 7px;font-size:11px}
   #v-konstruktor .acc-bar b{font-size:12px}
+  body.acc-logged #v-konstruktor #acc-bar{display:none}
   .bld .nav{position:sticky;bottom:0;z-index:32;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin:10px 0 0;border-top:1px solid var(--line)}
+  .bld .nav .save-mobile{display:inline-block}
   .bld .nav .btn{flex:1;min-height:44px}
   .bld .bar{gap:6px}
   .bld .bar .grp{gap:4px}
@@ -9870,6 +9906,7 @@ body.acc-open{overflow:hidden}
   }
 
   function renderBar(){
+    document.body.classList.toggle('acc-logged',!!me);
     if(!barEl) return;
     var h='';
     if(!token()){
