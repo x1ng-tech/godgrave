@@ -9787,7 +9787,7 @@ function buildIndex(){
   blocks=[];
   $$('.view').forEach(v=>{
     if(v.dataset.view==='karty'||v.dataset.view==='start') return;
-    const vi=ORDER.find(x=>x.id===v.dataset.view); let head=vi.title;
+    const vi=ORDER.find(x=>x.id===v.dataset.view)||EXTRA[v.dataset.view]||{title:''}; let head=vi.title||'';
     $$('h2,h3,h4,p,li,td',v).forEach(el=>{
       if(el.tagName==='H2') head=el.textContent;
       if(el.closest('.tiles')) return;
