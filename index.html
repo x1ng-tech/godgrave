@@ -529,8 +529,8 @@ a.btn{text-decoration:none}
 .lvinfo b{font:400 22px var(--font-display);display:block;margin-bottom:2px}
 .lvinfo small{display:block;margin-top:6px;color:var(--muted);font-size:12.5px}
 .stage{margin-top:26px}
-.stage>h3{margin:0 0 2px;font:400 28px/1.15 var(--font-display);text-transform:none;letter-spacing:.01em;color:var(--fg)}
-.stage>h3 small{display:block;font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.stage>h3{display:flex;align-items:center;gap:10px;margin:0 0 2px;font:400 28px/1.15 var(--font-display);text-transform:none;letter-spacing:.01em;color:var(--fg)}
+.semb{width:36px;height:36px;flex:none;object-fit:contain;opacity:.92} .stage>h3>span{min-width:0} .stage>h3 small{display:block;font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 .stage>p{margin:0 0 12px;font:400 14.5px/1.45 var(--font-ui);color:var(--muted)}
 .stage.locked>h3{opacity:.5}
 .stage .lockmsg{font:400 14px var(--font-ui);color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:12px 14px}
@@ -685,6 +685,16 @@ nav.pn a.next{text-align:right}
 .rp{text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--line,#444);border-radius:8px;padding:8px;cursor:pointer}
 .rp h4{margin:0 0 4px;font-size:.92em}.rp p{margin:0;font-size:.8em;line-height:1.35}
 .rp[aria-pressed=true]{border-color:var(--accent,#c9a45c);background:rgba(201,164,92,.14)}
+.pasbox{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
+.pashead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.pas-emb{width:34px;height:34px;object-fit:contain;opacity:.9}
+.pashint{font:600 11px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.pastabs{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+.pastab{min-width:32px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--muted);font:600 12px var(--font-ui);cursor:pointer}
+.pastab.cur{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
+.pastab.lock{opacity:.3;cursor:not-allowed}
+.pasopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+@media (max-width:560px){.prow{grid-template-columns:1fr}.pasopts{grid-template-columns:1fr}}
 @media (max-width:560px){.prow{grid-template-columns:1fr}.rcol{flex-basis:78vw}}
 
 .cx.gf-lum{border-top:3px solid #e0c675}.cx.gf-ten{border-top:3px solid #8b4a5c}.cx.gf-tua{border-top:3px solid #7f8a92}
@@ -784,7 +794,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой 2.69</h2>
+        <section><h2>Проверки и бой 2.70</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -7494,7 +7504,15 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.69</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.70</p><h1>Что изменилось</h1></header>
+<h2>2.70 — картинки и пассивки</h2>
+<ul class="wide" style="max-width:78ch">
+<li><b>Дары:</b> портреты больше не обрезаются — целиком, по центру, в едином кадре 4:5.</li>
+<li><b>Карты и умения:</b> картинки вписаны в кадр 16:9 без обрезки голов и оружия.</li>
+<li><b>Пассивки:</b> вместо 45 карточек — 15 кнопок-Возвышений и три варианта выбранного уровня.</li>
+<li><b>Эмблемы:</b> иконки класса, архетипа и подкласса стоят в заголовках стадий каталога и у блока пассивок.</li>
+</ul>
+
 <h2>2.69 — быстрые правки</h2>
 <ul class="wide" style="max-width:78ch">
 <li><b>Ссылка на ветвь:</b> в каталоге появилась кнопка «Поделиться ветвью» — класс, архетип и подкласс открываются у получателя сразу.</li>
@@ -8342,10 +8360,10 @@ font:12px var(--font-ui);color:var(--fg);background:rgba(255,255,255,.04);cursor
 .land-card span{display:block;padding:0 10px 10px;font:13px var(--font-body);color:var(--muted)}
 .tl-card{overflow:hidden}
 .tl-img{width:100%;aspect-ratio:16/6;object-fit:cover;display:block;border-radius:8px;margin-bottom:8px;opacity:.9}
-.card-art{aspect-ratio:16/5;object-fit:cover;display:block;border-radius:8px 8px 0 0;margin:-10px -10px 8px;width:calc(100% + 20px)}
+.card-art{aspect-ratio:16/9;object-fit:contain;background:radial-gradient(circle at 50% 30%,#1b151d,#0e0b10);display:block;border-radius:8px 8px 0 0;margin:-10px -10px 8px;width:calc(100% + 20px)}
 .hc{position:relative}
-.hc-art{width:100%;aspect-ratio:16/5;object-fit:cover;display:block;border-radius:6px 6px 0 0;margin-bottom:6px;opacity:.92}
-.gf-art{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:8px;margin-bottom:10px}
+.hc-art{width:100%;aspect-ratio:16/9;object-fit:contain;background:radial-gradient(circle at 50% 30%,#1b151d,#0e0b10);display:block;border-radius:6px 6px 0 0;margin-bottom:6px;opacity:.95}
+.gf-art{width:100%;aspect-ratio:4/5;object-fit:contain;background:linear-gradient(180deg,#1a141b,#0e0b10);padding:6px;display:block;border-radius:8px;margin-bottom:10px}
 .atlas-map{width:100%;max-width:900px;display:block;margin:18px auto;border:1px solid var(--line);border-radius:12px}
 
 
@@ -9139,7 +9157,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.69"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},"stol":{title:"Боевой стол",eyebrow:"Стол"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.70"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},"stol":{title:"Боевой стол",eyebrow:"Стол"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["akkaunt","stol","konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -9449,10 +9467,10 @@ function modeBar(){
   const h=document.createElement('span'); h.className='hint'; h.textContent=F.mode==='branch'?'Только карты одного подкласса, от 1-го до 15-го Возвышения':'Все 408 карт с фильтрами'; d.appendChild(h);
   return d;
 }
-function stage(root,no,title,sub,desc,cards,unlock){
+function stage(root,no,title,sub,desc,cards,unlock,emb){
   const open=B.lv>=unlock;
   const s=document.createElement('section'); s.className='stage'+(open?'':' locked');
-  s.innerHTML='<h3><small>Возвышение '+no+(unlock>1?' и выше':'')+' · '+cards.length+(cards.length>=5?' карт':' карты')+'</small>'+esc(title)+'</h3>'+(desc?'<p>'+esc(desc)+'</p>':'');
+  s.innerHTML='<h3>'+(emb?'<img class="semb" src="'+esc(emb)+'" alt="">':'')+'<span><small>Возвышение '+no+(unlock>1?' и выше':'')+' · '+cards.length+(cards.length>=5?' карт':' карты')+'</small>'+esc(title)+'</span></h3>'+(desc?'<p>'+esc(desc)+'</p>':'');
   if(open){ const g=document.createElement('div'); g.className='grid'; cards.forEach(c=>g.appendChild(cardEl(c))); s.appendChild(g); }
   else { const m=document.createElement('p'); m.className='lockmsg'; m.textContent='Откроется на Возвышении '+unlock+'. Выберите ячейку '+unlock+' или выше.'; s.appendChild(m); }
   root.appendChild(s);
@@ -9490,30 +9508,39 @@ function renderBranch(root){
     (B.lv>=12?'<small>В ветви 22 карты, к 15-му Возвышению изучено 20, а в колоду входит не больше 12.</small>':'');
   lw.appendChild(info); wrap.appendChild(lw);
   const pk=PASKEY[B.cls], sel=loadPas(pk);
-  const rw=document.createElement('div'); rw.className='reel';
-  rw.innerHTML='<span class="flab">Пассивные умения: по одному из трёх на каждом Возвышении</span>';
-  const rs=document.createElement('div'); rs.className='reelstrip';
-  for(let L=1;L<=15;L++){
-    const col=document.createElement('div'); col.className='rcol'+(L>B.lv?' lock':'')+(L===B.lv?' cur':'');
-    col.innerHTML='<b>Возв. '+L+'</b>';
-    pasAt(pk,B.ar,B.sub,L).forEach((p,i)=>{
-      const x=document.createElement('button'); x.type='button'; x.className='rp'; x.setAttribute('aria-pressed',sel[L-1]===i);
+  const rw=document.createElement('div'); rw.className='pasbox';
+  rw.innerHTML='<div class="pashead"><span class="flab">Пассивные умения: по одному из трёх на каждом Возвышении</span>'+(embUrl(EMB_SUB[B.cls+'|'+B.ar+'|'+B.sub])?'<img class="pas-emb" src="'+esc(embUrl(EMB_SUB[B.cls+'|'+B.ar+'|'+B.sub]))+'" alt="">':'')+'</div>';
+  const tabs=document.createElement('div'); tabs.className='pastabs';
+  const panel=document.createElement('div'); panel.className='pasopts';
+  let active=Math.min(15,Math.max(1,B.lv));
+  function paintPas(){
+    tabs.replaceChildren();
+    for(let L=1;L<=15;L++){
+      const b=document.createElement('button'); b.type='button';
+      b.className='pastab'+(L>B.lv?' lock':'')+(L===active?' cur':'');
+      b.setAttribute('aria-pressed',L===active?'true':'false'); b.disabled=L>B.lv; b.textContent=String(L);
+      b.addEventListener('click',()=>{ active=L; paintPas(); });
+      tabs.appendChild(b);
+    }
+    panel.replaceChildren();
+    const ps=loadPas(pk);
+    pasAt(pk,B.ar,B.sub,active).forEach((p,i)=>{
+      const x=document.createElement('button'); x.type='button'; x.className='rp'; x.setAttribute('aria-pressed',ps[active-1]===i);
       x.innerHTML='<h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p>';
-      x.addEventListener('click',()=>{ const a=loadPas(pk); a[L-1]=i; savePas(pk,a); renderCatalog(); });
-      col.appendChild(x);
+      x.addEventListener('click',()=>{ const a=loadPas(pk); a[active-1]=i; savePas(pk,a); paintPas(); });
+      panel.appendChild(x);
     });
-    rs.appendChild(col);
   }
-  rw.appendChild(rs); wrap.appendChild(rw);
+  paintPas(); rw.appendChild(tabs); rw.appendChild(panel); wrap.appendChild(rw);
   root.appendChild(wrap);
   const core=CARDS.filter(c=>c.cls===B.cls&&c.st==='Ядро');
   const ar=CARDS.filter(c=>c.cls===B.cls&&c.st==='Архетип'&&c.br===B.ar);
   const sb=CARDS.filter(c=>c.cls===B.cls&&c.st==='Подкласс'&&c.br===B.sub);
   const dsc=(a)=>(a[0]&&a[0].desc)||'';
-  stage(root,1,'Ядро класса: '+B.cls,'',dsc(core),core,1);
-  const aS=L=>{ const part=ar.filter(c=>c.lv===L); if(part.length) stage(root,L,'Архетип: '+B.ar+(L>3?(L===6?', вторая ступень':', высшая ступень'):''),'',L===3?dsc(ar):'',part,L); };
+  stage(root,1,'Ядро класса: '+B.cls,'',dsc(core),core,1,EMB_CLASS[B.cls]?embUrl(EMB_CLASS[B.cls]):'');
+  const aS=L=>{ const part=ar.filter(c=>c.lv===L); if(part.length) stage(root,L,'Архетип: '+B.ar+(L>3?(L===6?', вторая ступень':', высшая ступень'):''),'',L===3?dsc(ar):'',part,L,embUrl(EMB_ARCH[B.cls+'|'+B.ar])); };
   aS(3); aS(6);
-  stage(root,9,'Подкласс: '+B.sub+', ступень 1','',dsc(sb),sb.filter(c=>c.lv===9),9);
+  stage(root,9,'Подкласс: '+B.sub+', ступень 1','',dsc(sb),sb.filter(c=>c.lv===9),9,embUrl(EMB_SUB[B.cls+'|'+B.ar+'|'+B.sub]));
   const high=sb.filter(c=>c.lv>=12);
   if(high.length){
     stage(root,12,'Подкласс: '+B.sub+', высшие ступени','','',high,12);
@@ -10186,15 +10213,14 @@ function s3(){
   '<div class="calc"><div><small>HP</small><b>'+cc.hp+'</b></div><div><small>Мана</small><b>'+cc.mana+'</b></div><div><small>Защита</small><b>'+cc.ac+'</b></div><div><small>Маг. защита</small><b>'+cc.mac+'</b></div><div><small>Реакций</small><b>'+cc.react+'</b></div><div><small>Энергия</small><b>'+cc.energy+'</b></div></div>';
 }
 function passRows(){
-  const sel=getPas(); let h='';
-  const groups=[[1,5],[6,11],[12,15]];
-  for(const [a,b] of groups){
-    if(a>C.lvl) continue;
-    const start=a, end=Math.min(b,C.lvl); let inner='';
-    for(let L=start; L<=end; L++) inner+='<div class="prow"><b>Возв. '+L+'</b><div class="opts">'+pasAt(C.cls,C.ar,C.subc,L).map((p,i)=>opt(sel[L-1]===i,'data-pl="'+L+'-'+i+'"','<h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p>')).join('')+'</div></div>';
-    const label = a>=12 ? ('Возвышения '+start+'–'+end+' · '+esc(C.subc)+' <small>подкласс</small>') : ('Возвышения '+start+'–'+end);
-    h+='<details class="pasgroup"'+(a===1?' open':'')+'><summary>'+label+' <small>'+((end-start+1)*3)+' '+plural((end-start+1)*3,'вариант','варианта','вариантов')+'</small></summary><div class="pasgroup-body">'+inner+'</div></details>';
-  }
+  const sel=getPas();
+  const tab=(passRows.tab&&passRows.tab<=C.lvl)?passRows.tab:Math.max(1,Math.min(15,C.lvl));
+  passRows.tab=tab;
+  let h='<div class="pasbox"><div class="pashead"><span class="flab">Пассивные умения: по одному из трёх на каждом Возвышении</span><span class="pashint">Возвышение '+tab+'</span></div><div class="pastabs">';
+  for(let L=1;L<=15;L++) h+='<button type="button" class="pastab'+(L>C.lvl?' lock':'')+(L===tab?' cur':'')+'" data-pastab="'+L+'"'+(L>C.lvl?' disabled':'')+'>'+L+'</button>';
+  h+='</div><div class="pasopts">';
+  h+=pasAt(C.cls,C.ar,C.subc,tab).map((p,i)=>opt(sel[tab-1]===i,'data-pl="'+tab+'-'+i+'"','<h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p>')).join('');
+  h+='</div></div>';
   return h;
 }
 function passList(){ const sel=getPas(); const o=[]; for(let L=1;L<=C.lvl;L++){ const p=pasAt(C.cls,C.ar,C.subc,L)[sel[L-1]]; o.push([L,p[0],p[1]]); } return o; }
@@ -10806,6 +10832,7 @@ root.addEventListener('click',e=>{
   else if(d.lr!==undefined){ const n=allCls()[+d.lr].nm, i=C.learn.indexOf(n); if(i>=0){ C.learn.splice(i,1); const j=C.deck.indexOf(n); if(j>=0) C.deck.splice(j,1); } else if(C.learn.length<learnedN()) C.learn.push(n); fixDeck(true); render(); }
   else if(d.dk!==undefined){ const n=allCls()[+d.dk].nm, i=C.deck.indexOf(n); if(i>=0) C.deck.splice(i,1); else if(C.learn.includes(n)&&C.deck.length<deckN()) C.deck.push(n); render(); }
   else if(d.pl){ const [L,i]=d.pl.split('-').map(Number); const a=getPas(); a[L-1]=i; setPas(a); render(); }
+    else if(d.pastab){ passRows.tab=+d.pastab; render(); }
   else if(d.lv){ C.lvl=Math.max(1,Math.min(15,C.lvl+(+d.lv))); trim(); fixBr(); fixDeck(); PL(); render(); }
   else if(d.wv!==undefined && d.wv!==''){ C.wv=Math.max(-5,Math.min(5,+d.wv)); render(); }
   else if(d.tier!==undefined){ C.tier=Math.max(0,Math.min(5,+d.tier)); render(); }
