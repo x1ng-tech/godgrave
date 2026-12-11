@@ -9424,7 +9424,7 @@ function renderCatalog(){
 /* ---------- ветвь героя ---------- */
 const CIMG={"Воин":"cls_warrior","Рыцарь":"cls_knight","Разбойник":"cls_rogue","Мастер":"cls_master"};
 const B={cls:"Воин",ar:"Мастер Оружия",sub:"Жнец",lv:15}; try{ const u=new URLSearchParams(location.search); const uc=u.get('cls'); if(uc&&CLS.includes(uc)){ B.cls=uc; const ua=u.get('ar'); if(ua) B.ar=ua; const us=u.get('sub'); if(us) B.sub=us; const ul=parseInt(u.get('lv'),10); if(ul>=1&&ul<=15) B.lv=ul; } }catch(e){}
-try{ const s=JSON.parse(LS.get('gg-branch')||'null'); if(s&&CLS.includes(s.cls)){ B.cls=s.cls; B.ar=s.ar; B.sub=s.sub; } }catch(e){}
+if(!(new URLSearchParams(location.search)).get('cls')) try{ const s=JSON.parse(LS.get('gg-branch')||'null'); if(s&&CLS.includes(s.cls)){ B.cls=s.cls; B.ar=s.ar; B.sub=s.sub; } }catch(e){}
 const archsOf=cls=>[...new Set(CARDS.filter(c=>c.cls===cls&&c.st==='Архетип').map(c=>c.br))];
 const subsOf=(cls,ar)=>[...new Set(CARDS.filter(c=>c.cls===cls&&c.st==='Подкласс'&&c.ar===ar).map(c=>c.br))];
 function fixB(){ if(!CLS.includes(B.cls)) B.cls=CLS[0]; const A=archsOf(B.cls); if(!A.includes(B.ar)) B.ar=A[0]; const S=subsOf(B.cls,B.ar); if(!S.includes(B.sub)) B.sub=S[0]; }
