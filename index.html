@@ -770,6 +770,11 @@ nav.pn a.next{text-align:right}
 .ar-log p{margin:0 0 4px;font:400 13px/1.45 var(--font-ui);color:var(--muted)}
 .ar-foot{font-size:12px;margin-top:14px}
 @media(max-width:700px){.ar-fighters{grid-template-columns:1fr}.ar-head h2{font-size:26px}}
+.ar-how{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
+.ar-how summary{cursor:pointer;color:var(--accent);font:600 13px var(--font-ui);letter-spacing:.04em}
+.ar-how ol{margin:8px 0 0 18px;padding:0;color:var(--muted);font:400 14px/1.55 var(--font-body)}
+.ar-how li{margin:0 0 4px}
+.ar-hero{margin:10px 0;color:var(--muted);font:400 14px var(--font-ui)} .ar-hero b{color:var(--fg)}
 </style>
 
 <div id="fog"></div><canvas id="fx"></canvas>
@@ -844,7 +849,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой 2.71</h2>
+        <section><h2>Проверки и бой 2.73</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -7554,7 +7559,22 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.71</p><h1>Что изменилось</h1></header>
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.73</p><h1>Что изменилось</h1></header>
+<h2>2.73 — Арена: тренировка и статус сервера</h2>
+<ul class="wide" style="max-width:78ch">
+<li><b>Тренировка:</b> бой с Тенью Арены без сервера — можно потрогать карты, ходы и победу, даже если PvP-комнаты недоступны.</li>
+<li><b>Понятные ошибки:</b> если сервер Арены не отвечает, лобби пишет об этом и предлагает тренировку, а не пустой экран.</li>
+<li><b>Быстрый бой и создать лобби</b> на месте; герой берётся готовый, если не выбран.</li>
+</ul>
+
+<h2>2.72 — Арена: быстрый бой и правила</h2>
+<ul class="wide" style="max-width:78ch">
+<li><b>Быстрый бой:</b> одна кнопка — Арена принимает чужой вызов или выставляет ваш и ждёт противника.</li>
+<li><b>Создать лобби:</b> отдельная кнопка для вызова с кодом комнаты; вход по коду — рядом.</li>
+<li><b>Как играть:</b> короткая инструкция прямо на Арене: герой, вызов, карты, победа.</li>
+<li><b>Пустой экран:</b> лобби с кнопками рисуется сразу, не дожидаясь ответа сервера.</li>
+</ul>
+
 <h2>2.71 — Арена: PvP-дуэли</h2>
 <ul class="wide" style="max-width:78ch">
 <li><b>Открытое лобби:</b> раздел «Арена» показывает чужие вызовы и позволяет выставить своего героя 15-го уровня.</li>
@@ -9216,7 +9236,7 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.71"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},"stol":{title:"Боевой стол",eyebrow:"Стол"},"arena":{title:"Арена",eyebrow:"PvP"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.73"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},"stol":{title:"Боевой стол",eyebrow:"Стол"},"arena":{title:"Арена",eyebrow:"PvP"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["akkaunt","arena","stol","konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -12976,7 +12996,7 @@ body.acc-open{overflow:hidden}
   'use strict';
   var LOBBY_CODE = 'RV4RXZ';
   var S = {view:'lobby', lobbyId:null, lobby:null, room:null, side:null, duel:null,
-           timer:null, busy:false, dirty:false, notice:''};
+           timer:null, busy:false, dirty:false, notice:'', training:false};
 
   function api(path, opt){ return window.GGAcc.api(path, opt); }
   function logged(){ return !!(window.GGAcc && GGAcc.isLogged()); }
@@ -13036,6 +13056,14 @@ body.acc-open{overflow:hidden}
       bleed:0,stun:0,fear:0,shield:0,mod:0};
     f.mod=mod(st[f.wstat]||10);
     return f;
+  }
+
+  function ensureHero(){
+    var s=window.GGHero&&GGHero.snapshot?GGHero.snapshot():null;
+    if(!s||!s.name){
+      if(window.GGHero){ GGHero.preset('warrior',15); GGHero.setName('Странник Арены'); s=GGHero.snapshot(); }
+    }
+    return s;
   }
 
   function ensureDeck(f){
@@ -13141,7 +13169,7 @@ body.acc-open{overflow:hidden}
       S.lobby=room.data||{v:1,challenges:[]};
       return true;
     }catch(e){
-      S.notice='Не удалось открыть общее лобби: '+e.message+'. Можно сыграть по коду комнаты.';
+      S.notice='Сервер Арены не отвечает ('+e.message+'). PvP-комнаты сейчас недоступны, но тренировка работает без сервера.';
       return false;
     }
   }
@@ -13186,14 +13214,25 @@ body.acc-open{overflow:hidden}
   function renderLobby(){
     var list=challenges();
     var h='<div class="ar-wrap"><div class="ar-head"><div><p class="ar-eyebrow">PvP · открытое лобби</p>'+
-      '<h2>Арена</h2><p class="ar-muted">Выставь героя 15-го уровня или прими чужой вызов. Дуэль идёт по очереди, ходы синхронизируются через общий стол.</p></div>'+
-      '<div class="ar-head-actions"><button type="button" class="btn pri" data-newduel>Выставить героя</button>'+
+      '<h2>Арена</h2><p class="ar-muted">Быстрый бой найдёт противника сам. «Создать лобби» выставит вызов с кодом комнаты, «По коду» — вход к другу.</p></div>'+
+      '<div class="ar-head-actions"><button type="button" class="btn pri" data-quick>⚔ Быстрый бой</button>'+
+      '<button type="button" class="btn" data-training>Тренировка</button>'+
+      '<button type="button" class="btn" data-newduel>Создать лобби</button>'+
       '<button type="button" class="btn" data-refresh>Обновить</button></div></div>';
+    if(S.searching) h+='<p class="ar-warn">Ищем противника… вызов уже в лобби. <button type="button" class="btn" data-cancel>Отменить</button></p>';
     if(S.notice) h+='<p class="ar-warn">'+esc(S.notice)+'</p>';
+    var hs=window.GGHero&&GGHero.snapshot?GGHero.snapshot():null;
+    h+='<p class="ar-hero">Ваш боец: <b>'+(hs&&hs.name?esc(hs.name):'не выбран — возьмём готового')+'</b>'+(hs&&hs.name?' · '+esc(hs.cls)+' · '+hs.lvl+' ур.':'')+' · <a href="#konstruktor">сменить в конструкторе</a></p>';
     h+='<div class="ar-code"><input id="ar-code" placeholder="Код комнаты" maxlength="8"><button type="button" class="btn" data-joincode>Войти по коду</button></div>';
     h+='<h3 class="ar-sub">Открытые вызовы</h3>';
     if(!list.length) h+='<div class="ar-empty"><p>Пока никто не вышел на арену. Выставь героя первым — вызов увидят все, кто открыл Арену.</p></div>';
     else h+='<div class="ar-grid">'+list.map(challengeCard).join('')+'</div>';
+    h+='<details class="ar-how"><summary>Как играть</summary><ol>'+
+      '<li>Войдите в аккаунт и откройте конструктор: герой 15-го уровня — ваш боец.</li>'+
+      '<li>Нажмите «Быстрый бой»: Арена примет чужой вызов или выставит ваш и будет ждать.</li>'+
+      '<li>Когда противник принял, играйте карты из руки и жмите «Закончить ход».</li>'+
+      '<li>Побеждает тот, кто первым снизит HP противника до нуля. «Сдаться» — засчитать поражение.</li>'+
+      '</ol></details>';
     h+='<p class="ar-muted ar-foot">Лобби общее для всех игроков. Вызов живёт 10 минут; герой берётся из сохранённого в аккаунте.</p></div>';
     root().innerHTML=h;
   }
@@ -13251,7 +13290,7 @@ body.acc-open{overflow:hidden}
 
   async function createDuel(){
     if(S.busy) return;
-    var snap=window.GGHero&&GGHero.snapshot?GGHero.snapshot():null;
+    var snap=ensureHero();
     if(!snap||!snap.name){ toast('Сначала создайте героя в конструкторе',true); location.hash='#konstruktor'; return; }
     S.busy=true;
     try{
@@ -13261,13 +13300,67 @@ body.acc-open{overflow:hidden}
       S.room=room; S.side='host'; S.duel=d; S.view='duel'; saveRoom();
       await addChallenge({id:room.code,login:f.login,name:f.name,cls:f.clsName,lvl:f.lvl,hp:f.hp,ts:Date.now()});
       render(); startDuelPoll();
-    }catch(e){ toast('Не удалось создать дуэль: '+e.message,true); }
+    }catch(e){ S.notice='Не удалось создать комнату: '+e.message+'. Попробуйте тренировку.'; renderLobby(); }
     S.busy=false;
+  }
+
+  async function quickMatch(){
+    if(!logged()){ toast('Войдите в аккаунт',true); location.hash='#akkaunt'; return; }
+    if(S.busy) return;
+    await ensureLobby();
+    var mine=myLogin();
+    var list=challenges().filter(function(c){ return c.login!==mine; });
+    if(list.length) return acceptDuel(list[0].id);
+    S.searching=true;
+    await createDuel();
+    S.searching=false;
+    if(S.view==='duel') toast('Вызов выставлен — ждём противника');
+  }
+
+  function aiFighter(){
+    var deck=['Рубящий удар','Выпад','Подсечка','Блок','Рывок','Добивание','Танец клинков','Парирование','Вызов на поединок','Пляска клинков','Ложный шаг','Эхо клинка'];
+    var snap={name:'Тень Арены',cls:'knight',lvl:15,origin:'humanoid',
+      stats:{vitality:38,strength:30,agility:20,will:20,sense:15,insight:10,presence:10,gift:5,ether:5},
+      weapon:'sword_1h',armor:'heavy',shield:true,deck:deck};
+    return fighterFrom(snap,'AI');
+  }
+
+  function startTraining(){
+    var snap=ensureHero();
+    if(!snap||!snap.name) return;
+    var f=fighterFrom(snap,myLogin()||'Вы'), ai=aiFighter();
+    if(!f) return;
+    stopPoll();
+    S.training=true; S.room=null; S.side='host'; S.view='duel';
+    S.duel={v:1,status:'active',host:f,guest:ai,turn:'host',round:1,
+      log:['Тренировка: Тень Арены выходит на бой.'],updated:Date.now()};
+    draw(f,3); draw(ai,2);
+    render();
+  }
+
+  function aiTurn(){
+    if(!S.training) return;
+    setTimeout(function(){
+      var d=S.duel; if(!d||d.status!=='active'||d.turn!=='guest') return;
+      var ai=d.guest, foe=d.host, n=0;
+      while(n<2){
+        var opts=ai.hand.filter(function(nm){ var c=cardByName(nm); return c && (c.en||0)<=ai.energy; });
+        if(!opts.length) break;
+        var nm=opts[Math.floor(Math.random()*opts.length)];
+        var idx=ai.hand.indexOf(nm); ai.hand.splice(idx,1); ai.disc.push(nm);
+        resolve(ai,foe,nm,d); n++;
+        if(winner(d)) break;
+      }
+      var w=winner(d);
+      if(w){ d.status='finished'; d.winner=w; log(d,w==='guest'?'Тень побеждает.':'Вы побеждаете Тень!'); }
+      else finishTurn(d,'guest');
+      renderDuel();
+    },900);
   }
 
   async function acceptDuel(code){
     if(S.busy) return;
-    var snap=window.GGHero&&GGHero.snapshot?GGHero.snapshot():null;
+    var snap=ensureHero();
     if(!snap||!snap.name){ toast('Сначала создайте героя',true); location.hash='#konstruktor'; return; }
     S.busy=true;
     try{
@@ -13326,6 +13419,7 @@ body.acc-open{overflow:hidden}
   function stopPoll(){ if(S.timer){ clearInterval(S.timer); S.timer=null; } }
 
   async function saveDuel(){
+    if(S.training) return;
     if(!S.room||!S.duel) return;
     S.duel.updated=Date.now();
     try{ await api('/api/rooms/'+S.room.id,{method:'POST',body:JSON.stringify({data:S.duel})}); S.dirty=false; }
@@ -13349,7 +13443,10 @@ body.acc-open{overflow:hidden}
     var d=S.duel; if(!d||d.status!=='active'||d.turn!==mySide()) return;
     finishTurn(d,mySide());
     var w=winner(d); if(w){ d.status='finished'; d.winner=w; log(d, w===mySide()?'Победа!':'Поражение.'); }
-    S.dirty=false; saveDuel(); renderDuel();
+    S.dirty=false;
+    if(!S.training) saveDuel();
+    renderDuel();
+    if(S.training && d.status==='active' && d.turn==='guest') aiTurn();
   }
 
   function surrender(){
@@ -13361,6 +13458,7 @@ body.acc-open{overflow:hidden}
 
   async function leave(){
     stopPoll();
+    if(S.training){ S.training=false; S.room=null; S.duel=null; S.side=null; S.view='lobby'; render(); return; }
     if(S.room){
       try{ await api('/api/rooms/'+S.room.id+'/leave',{method:'POST',body:'{}'}); }catch(e){}
       try{ await removeChallenge(S.room.code); }catch(e){}
@@ -13388,6 +13486,8 @@ body.acc-open{overflow:hidden}
       }catch(e){ clearRoom(); }
     }
     S.view='lobby';
+    if(!S.lobby) S.lobby={v:1,challenges:[]};
+    render();
     var ok=await ensureLobby();
     render(); if(ok) startLobbyPoll();
   }
@@ -13396,6 +13496,9 @@ body.acc-open{overflow:hidden}
     var r=root(); if(!r) return;
     function one(sel,fn){ var el=r.querySelector(sel); if(el) el.onclick=function(e){ if(e) e.preventDefault(); fn(el); }; }
     function all(sel,fn){ Array.prototype.forEach.call(r.querySelectorAll(sel),function(el){ el.onclick=function(e){ if(e) e.preventDefault(); fn(el); }; }); }
+    one('[data-quick]',function(){ quickMatch(); });
+    one('[data-cancel]',function(){ leave(); });
+    one('[data-training]',function(){ startTraining(); });
     one('[data-newduel]',function(){ createDuel(); });
     one('[data-refresh]',function(){ onShow(); });
     one('[data-joincode]',function(){ joinByCode(); });
@@ -13405,10 +13508,14 @@ body.acc-open{overflow:hidden}
     one('[data-surrender]',function(){ surrender(); });
     one('[data-copycode]',function(){ copyCode(); });
     one('[data-leave]',function(){ leave(); });
-    one('[data-rematch]',function(){ leave(); });
+    one('[data-rematch]',function(){ if(S.training) startTraining(); else leave(); });
   }
 
-  window.GGArena={onShow:onShow, leave:leave, accept:acceptDuel, create:createDuel, join:joinByCode, state:S};
+  window.addEventListener('hashchange',function(){
+    if(location.hash==='#arena'){ if(window.GGArena) GGArena.onShow(); }
+    else stopPoll();
+  });
+  window.GGArena={onShow:onShow, leave:leave, accept:acceptDuel, create:createDuel, join:joinByCode, quick:quickMatch, state:S};
 })();
 
 if(location.hash==='#arena'){ setTimeout(function(){ if(window.GGArena) GGArena.onShow(); },400); }
