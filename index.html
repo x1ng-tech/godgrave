@@ -13222,7 +13222,7 @@ body.acc-open{overflow:hidden}
     if(S.searching) h+='<p class="ar-warn">Ищем противника… вызов уже в лобби. <button type="button" class="btn" data-cancel>Отменить</button></p>';
     if(S.notice) h+='<p class="ar-warn">'+esc(S.notice)+'</p>';
     var hs=window.GGHero&&GGHero.snapshot?GGHero.snapshot():null;
-    h+='<p class="ar-hero">Ваш боец: <b>'+(hs&&hs.name?esc(hs.name):'не выбран — возьмём готового')+'</b>'+(hs&&hs.name?' · '+esc(hs.cls)+' · '+hs.lvl+' ур.':'')+' · <a href="#konstruktor">сменить в конструкторе</a></p>';
+    h+='<p class="ar-hero">Ваш боец: <b>'+(hs&&hs.name?esc(hs.name):'не выбран — возьмём готового')+'</b>'+(hs&&hs.name?' · '+esc(({warrior:'Воин',knight:'Рыцарь',rogue:'Разбойник',master:'Мастер'})[hs.cls]||hs.cls)+' · '+hs.lvl+' ур.':'')+' · <a href="#konstruktor">сменить в конструкторе</a></p>';
     h+='<div class="ar-code"><input id="ar-code" placeholder="Код комнаты" maxlength="8"><button type="button" class="btn" data-joincode>Войти по коду</button></div>';
     h+='<h3 class="ar-sub">Открытые вызовы</h3>';
     if(!list.length) h+='<div class="ar-empty"><p>Пока никто не вышел на арену. Выставь героя первым — вызов увидят все, кто открыл Арену.</p></div>';
@@ -13243,7 +13243,7 @@ body.acc-open{overflow:hidden}
   }
 
   function renderDuel(){
-    var d=S.duel; if(!d){ renderLobby(); return; }
+    var d=S.duel; if(!d){ S.view='lobby'; render(); return; }
     if(!d.guest){
       root().innerHTML='<div class="ar-wrap"><div class="ar-empty"><h2>Комната создана</h2>'+
         '<p>Код комнаты: <b class="ar-bigcode">'+esc(S.room.code)+'</b>. Он уже в лобби — ждём противника. Можно скинуть код другу.</p>'+
@@ -13300,7 +13300,7 @@ body.acc-open{overflow:hidden}
       S.room=room; S.side='host'; S.duel=d; S.view='duel'; saveRoom();
       await addChallenge({id:room.code,login:f.login,name:f.name,cls:f.clsName,lvl:f.lvl,hp:f.hp,ts:Date.now()});
       render(); startDuelPoll();
-    }catch(e){ S.notice='Не удалось создать комнату: '+e.message+'. Попробуйте тренировку.'; renderLobby(); }
+    }catch(e){ S.notice='Не удалось создать комнату: '+e.message+'. Попробуйте тренировку.'; render(); }
     S.busy=false;
   }
 
@@ -13354,7 +13354,7 @@ body.acc-open{overflow:hidden}
       var w=winner(d);
       if(w){ d.status='finished'; d.winner=w; log(d,w==='guest'?'Тень побеждает.':'Вы побеждаете Тень!'); }
       else finishTurn(d,'guest');
-      renderDuel();
+      render();
     },900);
   }
 
@@ -13399,7 +13399,7 @@ body.acc-open{overflow:hidden}
     stopPoll();
     S.timer=setInterval(async function(){
       if(document.hidden||S.view!=='lobby'||!S.lobbyId) return;
-      try{ var j=await api('/api/rooms/'+S.lobbyId); if(j.data){ S.lobby=j.data; renderLobby(); } }catch(e){}
+      try{ var j=await api('/api/rooms/'+S.lobbyId); if(j.data){ S.lobby=j.data; render(); } }catch(e){}
     },3000);
   }
   function startDuelPoll(){
@@ -13409,7 +13409,7 @@ body.acc-open{overflow:hidden}
       try{
         var j=await api('/api/rooms/'+S.room.id);
         if(j.data && (!S.duel || (j.data.updated||0)>(S.duel.updated||0)) && !S.dirty){
-          S.duel=j.data; if(S.side==='host'&&S.duel.guest&&!S.cleaned){ S.cleaned=true; removeChallenge(S.room.code); } renderDuel();
+          S.duel=j.data; if(S.side==='host'&&S.duel.guest&&!S.cleaned){ S.cleaned=true; removeChallenge(S.room.code); } render();
         }
       }catch(e){
         if(e.status===404||e.status===403){ stopPoll(); S.view='lobby'; S.room=null; S.duel=null; toast('Комната закрыта',true); render(); }
@@ -13436,7 +13436,7 @@ body.acc-open{overflow:hidden}
     S.dirty=true;
     var w=winner(d);
     if(w){ d.status='finished'; d.winner=w; log(d, w==='draw'?'Оба падают. Ничья.':(w===mySide()?'Победа!':'Поражение.')); S.dirty=false; saveDuel(); }
-    renderDuel();
+    render();
   }
 
   function endTurn(){
@@ -13445,7 +13445,7 @@ body.acc-open{overflow:hidden}
     var w=winner(d); if(w){ d.status='finished'; d.winner=w; log(d, w===mySide()?'Победа!':'Поражение.'); }
     S.dirty=false;
     if(!S.training) saveDuel();
-    renderDuel();
+    render();
     if(S.training && d.status==='active' && d.turn==='guest') aiTurn();
   }
 
@@ -13453,7 +13453,7 @@ body.acc-open{overflow:hidden}
     var d=S.duel; if(!d||d.status!=='active') return;
     d.status='finished'; d.winner=mySide()==='host'?'guest':'host';
     log(d,myFighter().name+' сдался.');
-    S.dirty=false; saveDuel(); renderDuel();
+    S.dirty=false; saveDuel(); render();
   }
 
   async function leave(){
