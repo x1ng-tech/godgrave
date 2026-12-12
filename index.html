@@ -1,13 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="God Grave: Chronicles of Mist and Ash — тёмное фэнтези, d20, карты, бестиарий, конструктор героя и боевой стол.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="God Grave: Chronicles of Mist and Ash">
-<meta property="og:description" content="Тёмное фэнтези, d20, карты, бестиарий, конструктор героя и боевой стол.">
-<meta property="og:image" content="images/card_cards.jpg">
-<meta property="og:url" content="https://x1ng-tech.github.io/godgrave/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://x1ng-tech.github.io/godgrave/"><title>God Grave: Chronicles of Mist and Ash</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>God Grave: Chronicles of Mist and Ash</title>
 <script>
 /* GitHub Pages / BrewPage are static: send API calls to the live VPS, not to the static host. */
 (function(){
@@ -529,8 +521,8 @@ a.btn{text-decoration:none}
 .lvinfo b{font:400 22px var(--font-display);display:block;margin-bottom:2px}
 .lvinfo small{display:block;margin-top:6px;color:var(--muted);font-size:12.5px}
 .stage{margin-top:26px}
-.stage>h3{display:flex;align-items:center;gap:10px;margin:0 0 2px;font:400 28px/1.15 var(--font-display);text-transform:none;letter-spacing:.01em;color:var(--fg)}
-.semb{width:36px;height:36px;flex:none;object-fit:contain;opacity:.92} .stage>h3>span{min-width:0} .stage>h3 small{display:block;font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.stage>h3{margin:0 0 2px;font:400 28px/1.15 var(--font-display);text-transform:none;letter-spacing:.01em;color:var(--fg)}
+.stage>h3 small{display:block;font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
 .stage>p{margin:0 0 12px;font:400 14.5px/1.45 var(--font-ui);color:var(--muted)}
 .stage.locked>h3{opacity:.5}
 .stage .lockmsg{font:400 14px var(--font-ui);color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:12px 14px}
@@ -685,16 +677,6 @@ nav.pn a.next{text-align:right}
 .rp{text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--line,#444);border-radius:8px;padding:8px;cursor:pointer}
 .rp h4{margin:0 0 4px;font-size:.92em}.rp p{margin:0;font-size:.8em;line-height:1.35}
 .rp[aria-pressed=true]{border-color:var(--accent,#c9a45c);background:rgba(201,164,92,.14)}
-.pasbox{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
-.pashead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
-.pas-emb{width:34px;height:34px;object-fit:contain;opacity:.9}
-.pashint{font:600 11px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.pastabs{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
-.pastab{min-width:32px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--muted);font:600 12px var(--font-ui);cursor:pointer}
-.pastab.cur{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
-.pastab.lock{opacity:.3;cursor:not-allowed}
-.pasopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
-@media (max-width:560px){.prow{grid-template-columns:1fr}.pasopts{grid-template-columns:1fr}}
 @media (max-width:560px){.prow{grid-template-columns:1fr}.rcol{flex-basis:78vw}}
 
 .cx.gf-lum{border-top:3px solid #e0c675}.cx.gf-ten{border-top:3px solid #8b4a5c}.cx.gf-tua{border-top:3px solid #7f8a92}
@@ -726,62 +708,13 @@ nav.pn a.next{text-align:right}
 }
 .stage-banner{display:flex;justify-content:center;padding:10px 0 2px;background:radial-gradient(circle at 50% 40%,rgba(232,196,106,.12),transparent 70%)}
 .stage-banner img{height:150px;width:auto;object-fit:contain;opacity:.92}
-
-/* ---------- арена ---------- */
-.ar-wrap{max-width:1180px;margin:0 auto;padding:18px}
-.ar-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap}
-.ar-eyebrow{margin:0 0 4px;color:var(--accent);font:600 11px var(--font-ui);letter-spacing:.14em;text-transform:uppercase}
-.ar-head h2{margin:0 0 6px;font:400 32px/1.1 var(--font-display);color:var(--fg)}
-.ar-head-actions{display:flex;gap:8px;flex-wrap:wrap}
-.ar-muted{color:var(--muted);font:400 14px/1.5 var(--font-body);margin:0}
-.ar-warn{color:#e0a070;font:400 13px/1.5 var(--font-ui);margin:8px 0}
-.ar-code{display:flex;gap:8px;align-items:center;margin:14px 0;flex-wrap:wrap}
-.ar-code input{min-width:180px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:500 14px var(--font-ui);Text-transform:uppercase}
-.ar-sub{margin:18px 0 10px;font:400 22px var(--font-display);color:var(--fg)}
-.ar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.ar-ch{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
-.ar-ch-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.ar-chip{font:600 10px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
-.ar-hp{font:600 12px var(--font-ui);color:#d98a6a}
-.ar-ch h3{margin:0;font:400 21px var(--font-display);color:var(--fg)}
-.ar-empty{border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
-.ar-empty h2{margin:0 0 8px;color:var(--fg);font:400 26px var(--font-display)}
-.ar-empty .btn{margin-top:10px}
-.ar-bigcode{font:700 26px var(--font-ui);letter-spacing:.18em;color:var(--accent)}
-.ar-fighters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-.ar-fighter{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface)}
-.ar-fighter.cur{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
-.ar-fighter header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
-.ar-fighter header b{font:400 22px var(--font-display);color:var(--fg)}
-.ar-fighter header span{font:500 11px var(--font-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.ar-bar{height:10px;background:#2a232e;border-radius:6px;overflow:hidden;margin:6px 0}
-.ar-bar i{display:block;height:100%;background:linear-gradient(90deg,#8b2f2f,#d45a3a)}
-.ar-barlab{font:500 12px var(--font-ui);color:var(--muted);margin-bottom:6px}
-.ar-hand{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.ar-card{position:relative;min-width:170px;max-width:240px;flex:1 1 180px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);padding:10px 10px 8px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
-.ar-card:hover{border-color:var(--accent)}
-.ar-card:disabled{opacity:.4;cursor:not-allowed}
-.ar-card b{font:400 16px var(--font-display);line-height:1.15}
-.ar-card small{color:var(--muted);font:500 10px var(--font-ui);text-transform:uppercase;letter-spacing:.08em}
-.ar-cost{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:700 12px var(--font-ui);display:grid;place-items:center}
-.ar-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.ar-log{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);max-height:260px;overflow:auto;margin-top:12px}
-.ar-log h3{margin:0 0 8px;font:400 18px var(--font-display);color:var(--fg)}
-.ar-log p{margin:0 0 4px;font:400 13px/1.45 var(--font-ui);color:var(--muted)}
-.ar-foot{font-size:12px;margin-top:14px}
-@media(max-width:700px){.ar-fighters{grid-template-columns:1fr}.ar-head h2{font-size:26px}}
-.ar-how{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface)}
-.ar-how summary{cursor:pointer;color:var(--accent);font:600 13px var(--font-ui);letter-spacing:.04em}
-.ar-how ol{margin:8px 0 0 18px;padding:0;color:var(--muted);font:400 14px/1.55 var(--font-body)}
-.ar-how li{margin:0 0 4px}
-.ar-hero{margin:10px 0;color:var(--muted);font:400 14px var(--font-ui)} .ar-hero b{color:var(--fg)}
 </style>
 
 <div id="fog"></div><canvas id="fx"></canvas>
 <header class="top">
   <button class="iconbtn" id="menuBtn" aria-label="Открыть оглавление" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
   <a class="brand" href="#start">God Grave<b class="lg">: </b><span class="lg">Chronicles of Mist and Ash</span></a>
-  <nav class="topnav" aria-label="Быстрые разделы"><a href="#akkaunt" id="topAcc" class="topacc">Кабинет</a><a href="#stol">Стол</a><a href="#arena">Арена</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
+  <nav class="topnav" aria-label="Быстрые разделы"><a href="#akkaunt" id="topAcc" class="topacc">Кабинет</a><a href="#stol">Стол</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>
     <input id="q" type="search" placeholder="Поиск по всему сайту" autocomplete="off" aria-label="Поиск по книге">
@@ -827,13 +760,7 @@ nav.pn a.next{text-align:right}
       <header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.55) 0%,rgba(11,10,13,.96) 100%),url(images/enc_head.jpg) center 55%/cover;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:24px"><p class="eyebrow">Стол</p><h1>Боевой стол</h1></header>
       <div class="wide table-wrap" id="table-root"></div>
     </section>
-    <section class="view" id="v-arena" data-view="arena" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.94) 100%),url(images/enc_head.jpg) center 40%/cover;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:24px">
-<p class="eyebrow">PvP</p><h1>Арена</h1></header>
-<p class="wide" style="max-width:1100px;margin:0 auto;padding:12px 18px 0">Открытое лобби дуэлей 1×1: выставьте героя, примите чужой вызов или войдите по коду комнаты. Ходы синхронизируются, победа — по HP.</p>
-<div class="wide" id="arena-root"></div>
-</section>
-<section class="view" id="v-snaryazhenie" data-view="snaryazhenie" hidden>
+    <section class="view" id="v-snaryazhenie" data-view="snaryazhenie" hidden>
       <header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.6) 0%,rgba(11,10,13,.95) 100%),url(images/card_cards.jpg) center 66%/cover;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:24px"><p class="eyebrow">Каталог</p><h1>Снаряжение</h1></header>
       <div class="wide cx-wrap" id="gear-root"></div>
     </section>
@@ -849,7 +776,7 @@ nav.pn a.next{text-align:right}
     <section class="view" id="v-spravka" data-view="spravka" hidden>
       <header class="vhead"><p class="eyebrow">Под рукой за столом</p><h1>Шпаргалка</h1></header>
       <div class="cheat wide">
-        <section><h2>Проверки и бой 2.73</h2>
+        <section><h2>Проверки и бой v2.60</h2>
           <ul>
             <li><b>П(Стат, DC):</b> проверка героя, d20 + Мод стата + бонусы ≥ DC.</li>
             <li><b>Попадание оружием:</b> d20 + Мод Проворства + Точность ≥ Защита цели (Точность — бонус оружия, на старте 0; пишется в листе отдельной строкой) (8 + броня + бонусы).</li>
@@ -7559,46 +7486,7 @@ nav.pn a.next{text-align:right}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.73</p><h1>Что изменилось</h1></header>
-<h2>2.73 — Арена: тренировка и статус сервера</h2>
-<ul class="wide" style="max-width:78ch">
-<li><b>Тренировка:</b> бой с Тенью Арены без сервера — можно потрогать карты, ходы и победу, даже если PvP-комнаты недоступны.</li>
-<li><b>Понятные ошибки:</b> если сервер Арены не отвечает, лобби пишет об этом и предлагает тренировку, а не пустой экран.</li>
-<li><b>Быстрый бой и создать лобби</b> на месте; герой берётся готовый, если не выбран.</li>
-</ul>
-
-<h2>2.72 — Арена: быстрый бой и правила</h2>
-<ul class="wide" style="max-width:78ch">
-<li><b>Быстрый бой:</b> одна кнопка — Арена принимает чужой вызов или выставляет ваш и ждёт противника.</li>
-<li><b>Создать лобби:</b> отдельная кнопка для вызова с кодом комнаты; вход по коду — рядом.</li>
-<li><b>Как играть:</b> короткая инструкция прямо на Арене: герой, вызов, карты, победа.</li>
-<li><b>Пустой экран:</b> лобби с кнопками рисуется сразу, не дожидаясь ответа сервера.</li>
-</ul>
-
-<h2>2.71 — Арена: PvP-дуэли</h2>
-<ul class="wide" style="max-width:78ch">
-<li><b>Открытое лобби:</b> раздел «Арена» показывает чужие вызовы и позволяет выставить своего героя 15-го уровня.</li>
-<li><b>Комната и код:</b> вызов создаёт общий стол с кодом; противник входит из лобби или по коду.</li>
-<li><b>Пошаговая дуэль:</b> ходы синхронизируются, рука карт, Энергия, HP, статусы и журнал общие; победа — по HP.</li>
-<li><b>Реконнект:</b> закрытая вкладка возвращает в ту же дуэль; лобби общее для всех аккаунтов.</li>
-</ul>
-
-<h2>2.70 — картинки и пассивки</h2>
-<ul class="wide" style="max-width:78ch">
-<li><b>Дары:</b> портреты больше не обрезаются — целиком, по центру, в едином кадре 4:5.</li>
-<li><b>Карты и умения:</b> картинки вписаны в кадр 16:9 без обрезки голов и оружия.</li>
-<li><b>Пассивки:</b> вместо 45 карточек — 15 кнопок-Возвышений и три варианта выбранного уровня.</li>
-<li><b>Эмблемы:</b> иконки класса, архетипа и подкласса стоят в заголовках стадий каталога и у блока пассивок.</li>
-</ul>
-
-<h2>2.69 — быстрые правки</h2>
-<ul class="wide" style="max-width:78ch">
-<li><b>Ссылка на ветвь:</b> в каталоге появилась кнопка «Поделиться ветвью» — класс, архетип и подкласс открываются у получателя сразу.</li>
-<li><b>Картинки легче:</b> 849 JPG и 54 PNG пережаты и уменьшены до разумного размера; страница грузится быстрее.</li>
-<li><b>Метаданные:</b> добавлены description, Open Graph и canonical — ссылка в мессенджере выглядит как карточка.</li>
-<li><b>Версия:</b> подпись на шпаргалке обновлена до текущей.</li>
-</ul>
-
+<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.35) 0%,rgba(11,10,13,.92) 100%),url(images/hdr_changelog.jpg) center 62%/cover;min-height:220px"><p class="eyebrow">Версия 2.68</p><h1>Что изменилось</h1></header>
 <h2>2.68 — имена высших ступеней</h2>
 <ul class="wide" style="max-width:78ch">
 <li><b>30 карт переименованы:</b> убраны неуклюжие конструкции вроде «X над Y» и «X без Y»; имена стали короче и жёстче.</li>
@@ -8438,10 +8326,10 @@ font:12px var(--font-ui);color:var(--fg);background:rgba(255,255,255,.04);cursor
 .land-card span{display:block;padding:0 10px 10px;font:13px var(--font-body);color:var(--muted)}
 .tl-card{overflow:hidden}
 .tl-img{width:100%;aspect-ratio:16/6;object-fit:cover;display:block;border-radius:8px;margin-bottom:8px;opacity:.9}
-.card-art{aspect-ratio:16/9;object-fit:contain;background:radial-gradient(circle at 50% 30%,#1b151d,#0e0b10);display:block;border-radius:8px 8px 0 0;margin:-10px -10px 8px;width:calc(100% + 20px)}
+.card-art{aspect-ratio:16/5;object-fit:cover;display:block;border-radius:8px 8px 0 0;margin:-10px -10px 8px;width:calc(100% + 20px)}
 .hc{position:relative}
-.hc-art{width:100%;aspect-ratio:16/9;object-fit:contain;background:radial-gradient(circle at 50% 30%,#1b151d,#0e0b10);display:block;border-radius:6px 6px 0 0;margin-bottom:6px;opacity:.95}
-.gf-art{width:100%;aspect-ratio:4/5;object-fit:contain;background:linear-gradient(180deg,#1a141b,#0e0b10);padding:6px;display:block;border-radius:8px;margin-bottom:10px}
+.hc-art{width:100%;aspect-ratio:16/5;object-fit:cover;display:block;border-radius:6px 6px 0 0;margin-bottom:6px;opacity:.92}
+.gf-art{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:8px;margin-bottom:10px}
 .atlas-map{width:100%;max-width:900px;display:block;margin:18px auto;border:1px solid var(--line);border-radius:12px}
 
 
@@ -9217,7 +9105,6 @@ const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySe
 function imgUrl(n){ return 'url('+((window.IMGDATA&&IMGDATA[n])||('img/'+n+'.jpg'))+')'; }
 var esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const TILES = {
-  "arena":["Арена","Открытое лобби дуэлей 1×1: вызов, комната, пошаговый бой."],
   akkaunt:["Личный кабинет","Герои, снимки сессий и заметки в одном месте."],
   stol:["Боевой стол","Герои и энкаунтер на одном столе: HP, статусы, инициатива и журнал."],
   snaryazhenie:["Снаряжение","Оружие, броня, щиты, аксессуары и расходники по тирам."],
@@ -9236,8 +9123,8 @@ const TILES = {
   "changelog":["Что изменилось","Правки версии 2.3 после плейтеста: что поменяли и почему."],
   "chelo":["Атлас мира","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.73"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},"stol":{title:"Боевой стол",eyebrow:"Стол"},"arena":{title:"Арена",eyebrow:"PvP"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
-const GROUPS = [["Начать игру",["akkaunt","arena","stol","konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Версия 2.68"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},"stol":{title:"Боевой стол",eyebrow:"Стол"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Таймлайн",eyebrow:"Хроники"},"chelo":{title:"Атлас мира",eyebrow:"Детали"}};
+const GROUPS = [["Начать игру",["akkaunt","stol","konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","masterskaya"]],["Справочники",["karty","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
 const VIEW_IDS = ORDER.map(v=>v.id);
@@ -9319,7 +9206,6 @@ function showView(id){
   if(id==='karty' && typeof renderCatalog==='function' && F.mode==='branch') renderCatalog();
   if(id==='akkaunt' && window.GGAcc && GGAcc.onShow) GGAcc.onShow();
   if(id==='stol' && window.GGTable && GGTable.onShow) GGTable.onShow();
-  if(id==='arena' && window.GGArena) GGArena.onShow();
   if(id==='generator' && window.GGTable && GGTable.renderMini) GGTable.renderMini();
   window.scrollTo({top:0,behavior:'instant'});
 }
@@ -9419,7 +9305,6 @@ const GIFTART = {"Эйлис Несгоревшая":"images/gifts/g1.jpg","Та
 const CARDART_ID=["images/cards/one/c001.jpg","images/cards/one/c002.jpg","images/cards/one/c003.jpg","images/cards/one/c004.jpg","images/cards/one/c005.jpg","images/cards/one/c006.jpg","images/cards/one/c007.jpg","images/cards/one/c008.jpg","images/cards/one/c009.jpg","images/cards/one/c010.jpg","images/cards/one/c011.jpg","images/cards/one/c012.jpg","images/cards/one/c013.jpg","images/cards/one/c014.jpg","images/cards/one/c018.jpg","images/cards/one/c019.jpg","","","images/cards/one/c022.jpg","","images/cards/one/c024.jpg","","images/cards/one/c029.jpg","images/cards/one/c030.jpg","images/cards/one/c031.jpg","images/cards/one/c032.jpg","images/cards/one/c033.jpg","images/cards/one/c034.jpg","images/cards/one/c035.jpg","images/cards/one/c036.jpg","images/cards/one/c040.jpg","images/cards/one/c041.jpg","images/cards/one/c042.jpg","images/cards/one/c043.jpg","images/cards/one/c044.jpg","images/cards/one/c045.jpg","images/cards/one/c046.jpg","images/cards/one/c047.jpg","images/cards/one/c048.jpg","images/cards/one/c049.jpg","images/cards/one/c050.jpg","images/cards/one/c051.jpg","images/cards/one/c052.jpg","images/cards/one/c053.jpg","","","images/cards/one/c056.jpg","images/cards/one/c057.jpg","images/cards/one/c058.jpg","","images/cards/one/c060.jpg","","images/cards/one/c062.jpg","","images/cards/one/c064.jpg","images/cards/one/c065.jpg","images/cards/one/c066.jpg","","images/cards/one/c068.jpg","","images/cards/one/c070.jpg","images/cards/one/c071.jpg","images/cards/one/c072.jpg","images/cards/one/c073.jpg","images/cards/one/c074.jpg","images/cards/one/c075.jpg","images/cards/one/c076.jpg","images/cards/one/c077.jpg","images/cards/one/c078.jpg","images/cards/one/c079.jpg","images/cards/one/c080.jpg","images/cards/one/c081.jpg","images/cards/one/c082.jpg","images/cards/one/c083.jpg","images/cards/one/c084.jpg","images/cards/one/c085.jpg","images/cards/one/c086.jpg","images/cards/one/c087.jpg","images/cards/one/c088.jpg","images/cards/one/c089.jpg","","images/cards/one/c094.jpg","images/cards/one/c095.jpg","images/cards/one/c096.jpg","images/cards/one/c097.jpg","images/cards/one/c098.jpg","images/cards/one/c099.jpg","images/cards/one/c100.jpg","images/cards/one/c104.jpg","images/cards/one/c105.jpg","images/cards/one/c106.jpg","images/cards/one/c107.jpg","images/cards/one/c108.jpg","images/cards/one/c109.jpg","images/cards/one/c110.jpg","images/cards/one/c111.jpg","images/cards/one/c115.jpg","images/cards/one/c116.jpg","images/cards/one/c117.jpg","images/cards/one/c118.jpg","images/cards/one/c119.jpg","images/cards/one/c120.jpg","images/cards/one/c121.jpg","images/cards/one/c122.jpg","images/cards/one/c123.jpg","images/cards/one/c124.jpg","images/cards/one/c125.jpg","","images/cards/one/c127.jpg","images/cards/one/c128.jpg","images/cards/one/c129.jpg","images/cards/one/c130.jpg","images/cards/one/c131.jpg","","images/cards/one/c133.jpg","images/cards/one/c134.jpg","images/cards/one/c135.jpg","images/cards/one/c136.jpg","images/cards/one/c137.jpg","images/cards/one/c138.jpg","images/cards/one/c139.jpg","images/cards/one/c140.jpg","images/cards/one/c141.jpg","images/cards/one/c142.jpg","images/cards/one/c143.jpg","","","images/cards/one/c146.jpg","images/cards/one/c147.jpg","","","images/cards/one/c150.jpg","images/cards/one/c151.jpg","images/cards/one/c152.jpg","images/cards/one/c153.jpg","images/cards/one/c154.jpg","images/cards/one/c155.jpg","images/cards/one/c156.jpg","","images/cards/one/c158.jpg","images/cards/one/c159.jpg","images/cards/one/c160.jpg","images/cards/one/c161.jpg","images/cards/one/c162.jpg","images/cards/one/c163.jpg","images/cards/one/c164.jpg","images/cards/one/c168.jpg","","images/cards/one/c170.jpg","images/cards/one/c171.jpg","images/cards/one/c172.jpg","images/cards/one/c173.jpg","images/cards/one/c174.jpg","images/cards/one/c175.jpg","images/cards/one/c179.jpg","images/cards/one/c180.jpg","images/cards/one/c181.jpg","","images/cards/one/c183.jpg","images/cards/one/c184.jpg","images/cards/one/c185.jpg","images/cards/one/c186.jpg","images/cards/one/c190.jpg","images/cards/one/c191.jpg","","","","images/cards/one/c195.jpg","","","images/cards/one/c198.jpg","images/cards/one/c199.jpg","images/cards/one/c200.jpg","images/cards/one/c201.jpg","images/cards/one/c202.jpg","images/cards/one/c203.jpg","images/cards/one/c204.jpg","","images/cards/one/c206.jpg","","images/cards/one/c208.jpg","images/cards/one/c209.jpg","images/cards/one/c210.jpg","images/cards/one/c211.jpg","","","images/cards/one/c214.jpg","images/cards/one/c215.jpg","","images/cards/one/c217.jpg","images/cards/one/c218.jpg","","images/cards/one/c220.jpg","","images/cards/one/c222.jpg","images/cards/one/c223.jpg","images/cards/one/c224.jpg","images/cards/one/c225.jpg","images/cards/one/c226.jpg","images/cards/one/c227.jpg","images/cards/one/c228.jpg","images/cards/one/c229.jpg","images/cards/one/c230.jpg","images/cards/one/c231.jpg","images/cards/one/c232.jpg","images/cards/one/c233.jpg","images/cards/one/c234.jpg","images/cards/one/c235.jpg","images/cards/one/c236.jpg","images/cards/one/c237.jpg","images/cards/one/c238.jpg","images/cards/one/c239.jpg","images/cards/one/c243.jpg","images/cards/one/c244.jpg","images/cards/one/c245.jpg","images/cards/one/c246.jpg","images/cards/one/c247.jpg","images/cards/one/c248.jpg","images/cards/one/c249.jpg","images/cards/one/c250.jpg","","images/cards/one/c255.jpg","images/cards/one/c256.jpg","images/cards/one/c257.jpg","images/cards/one/c258.jpg","images/cards/one/c259.jpg","images/cards/one/c260.jpg","images/cards/one/c261.jpg","","","","","images/cards/one/c269.jpg","images/cards/one/c270.jpg","images/cards/one/c271.jpg","","","images/cards/one/c274.jpg","images/cards/one/c275.jpg","","images/cards/one/c277.jpg","images/cards/one/c278.jpg","","images/cards/one/c280.jpg","images/cards/one/c281.jpg","images/cards/one/c282.jpg","images/cards/one/c283.jpg","images/cards/one/c284.jpg","","","images/cards/one/c287.jpg","","images/cards/one/c289.jpg","","","","images/cards/one/c293.jpg","","images/cards/one/c295.jpg","images/cards/one/c296.jpg","","","","","","","","","","","","","","","","","","","","","","","","","","","","images/cards/one/c063.jpg","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","images/cards/one/c144.jpg","","","","","","","","images/cards/one/c193.jpg","","","","","","","","","","","","","","","","","","","","","images/cards/one/c212.jpg","","","","","","","","","","","","","","","images/cards/one/c266.jpg","images/cards/one/c267.jpg","images/cards/one/c268.jpg","","","","","","","","","","","","","","","","","","","","","","","images/cards/one/c290.jpg","images/cards/one/c292.jpg","","","","","","","",""];
 function cardArtOf(c){
   if(!c) return '';
-  if(c.st==='Подкласс'&&c.lv>=12) return '';
   if(!c.img && typeof CARDART_ID!=='undefined' && typeof CARDS!=='undefined'){
     var ci=CARDS.indexOf(c); if(ci>=0) c.img=CARDART_ID[ci]||'';
   }
@@ -9521,8 +9406,8 @@ function renderCatalog(){
 }
 /* ---------- ветвь героя ---------- */
 const CIMG={"Воин":"cls_warrior","Рыцарь":"cls_knight","Разбойник":"cls_rogue","Мастер":"cls_master"};
-const B={cls:"Воин",ar:"Мастер Оружия",sub:"Жнец",lv:15}; try{ const u=new URLSearchParams(location.search); const uc=u.get('cls'); if(uc&&CLS.includes(uc)){ B.cls=uc; const ua=u.get('ar'); if(ua) B.ar=ua; const us=u.get('sub'); if(us) B.sub=us; const ul=parseInt(u.get('lv'),10); if(ul>=1&&ul<=15) B.lv=ul; } }catch(e){}
-if(!(new URLSearchParams(location.search)).get('cls')) try{ const s=JSON.parse(LS.get('gg-branch')||'null'); if(s&&CLS.includes(s.cls)){ B.cls=s.cls; B.ar=s.ar; B.sub=s.sub; } }catch(e){}
+const B={cls:"Воин",ar:"Мастер Оружия",sub:"Жнец",lv:15};
+try{ const s=JSON.parse(LS.get('gg-branch')||'null'); if(s&&CLS.includes(s.cls)){ B.cls=s.cls; B.ar=s.ar; B.sub=s.sub; } }catch(e){}
 const archsOf=cls=>[...new Set(CARDS.filter(c=>c.cls===cls&&c.st==='Архетип').map(c=>c.br))];
 const subsOf=(cls,ar)=>[...new Set(CARDS.filter(c=>c.cls===cls&&c.st==='Подкласс'&&c.ar===ar).map(c=>c.br))];
 function fixB(){ if(!CLS.includes(B.cls)) B.cls=CLS[0]; const A=archsOf(B.cls); if(!A.includes(B.ar)) B.ar=A[0]; const S=subsOf(B.cls,B.ar); if(!S.includes(B.sub)) B.sub=S[0]; }
@@ -9547,10 +9432,10 @@ function modeBar(){
   const h=document.createElement('span'); h.className='hint'; h.textContent=F.mode==='branch'?'Только карты одного подкласса, от 1-го до 15-го Возвышения':'Все 408 карт с фильтрами'; d.appendChild(h);
   return d;
 }
-function stage(root,no,title,sub,desc,cards,unlock,emb){
+function stage(root,no,title,sub,desc,cards,unlock){
   const open=B.lv>=unlock;
   const s=document.createElement('section'); s.className='stage'+(open?'':' locked');
-  s.innerHTML='<h3>'+(emb?'<img class="semb" src="'+esc(emb)+'" alt="">':'')+'<span><small>Возвышение '+no+(unlock>1?' и выше':'')+' · '+cards.length+(cards.length>=5?' карт':' карты')+'</small>'+esc(title)+'</span></h3>'+(desc?'<p>'+esc(desc)+'</p>':'');
+  s.innerHTML='<h3><small>Возвышение '+no+(unlock>1?' и выше':'')+' · '+cards.length+(cards.length>=5?' карт':' карты')+'</small>'+esc(title)+'</h3>'+(desc?'<p>'+esc(desc)+'</p>':'');
   if(open){ const g=document.createElement('div'); g.className='grid'; cards.forEach(c=>g.appendChild(cardEl(c))); s.appendChild(g); }
   else { const m=document.createElement('p'); m.className='lockmsg'; m.textContent='Откроется на Возвышении '+unlock+'. Выберите ячейку '+unlock+' или выше.'; s.appendChild(m); }
   root.appendChild(s);
@@ -9588,39 +9473,30 @@ function renderBranch(root){
     (B.lv>=12?'<small>В ветви 22 карты, к 15-му Возвышению изучено 20, а в колоду входит не больше 12.</small>':'');
   lw.appendChild(info); wrap.appendChild(lw);
   const pk=PASKEY[B.cls], sel=loadPas(pk);
-  const rw=document.createElement('div'); rw.className='pasbox';
-  rw.innerHTML='<div class="pashead"><span class="flab">Пассивные умения: по одному из трёх на каждом Возвышении</span>'+(embUrl(EMB_SUB[B.cls+'|'+B.ar+'|'+B.sub])?'<img class="pas-emb" src="'+esc(embUrl(EMB_SUB[B.cls+'|'+B.ar+'|'+B.sub]))+'" alt="">':'')+'</div>';
-  const tabs=document.createElement('div'); tabs.className='pastabs';
-  const panel=document.createElement('div'); panel.className='pasopts';
-  let active=Math.min(15,Math.max(1,B.lv));
-  function paintPas(){
-    tabs.replaceChildren();
-    for(let L=1;L<=15;L++){
-      const b=document.createElement('button'); b.type='button';
-      b.className='pastab'+(L>B.lv?' lock':'')+(L===active?' cur':'');
-      b.setAttribute('aria-pressed',L===active?'true':'false'); b.disabled=L>B.lv; b.textContent=String(L);
-      b.addEventListener('click',()=>{ active=L; paintPas(); });
-      tabs.appendChild(b);
-    }
-    panel.replaceChildren();
-    const ps=loadPas(pk);
-    pasAt(pk,B.ar,B.sub,active).forEach((p,i)=>{
-      const x=document.createElement('button'); x.type='button'; x.className='rp'; x.setAttribute('aria-pressed',ps[active-1]===i);
+  const rw=document.createElement('div'); rw.className='reel';
+  rw.innerHTML='<span class="flab">Пассивные умения: по одному из трёх на каждом Возвышении</span>';
+  const rs=document.createElement('div'); rs.className='reelstrip';
+  for(let L=1;L<=15;L++){
+    const col=document.createElement('div'); col.className='rcol'+(L>B.lv?' lock':'')+(L===B.lv?' cur':'');
+    col.innerHTML='<b>Возв. '+L+'</b>';
+    pasAt(pk,B.ar,B.sub,L).forEach((p,i)=>{
+      const x=document.createElement('button'); x.type='button'; x.className='rp'; x.setAttribute('aria-pressed',sel[L-1]===i);
       x.innerHTML='<h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p>';
-      x.addEventListener('click',()=>{ const a=loadPas(pk); a[active-1]=i; savePas(pk,a); paintPas(); });
-      panel.appendChild(x);
+      x.addEventListener('click',()=>{ const a=loadPas(pk); a[L-1]=i; savePas(pk,a); renderCatalog(); });
+      col.appendChild(x);
     });
+    rs.appendChild(col);
   }
-  paintPas(); rw.appendChild(tabs); rw.appendChild(panel); wrap.appendChild(rw);
+  rw.appendChild(rs); wrap.appendChild(rw);
   root.appendChild(wrap);
   const core=CARDS.filter(c=>c.cls===B.cls&&c.st==='Ядро');
   const ar=CARDS.filter(c=>c.cls===B.cls&&c.st==='Архетип'&&c.br===B.ar);
   const sb=CARDS.filter(c=>c.cls===B.cls&&c.st==='Подкласс'&&c.br===B.sub);
   const dsc=(a)=>(a[0]&&a[0].desc)||'';
-  stage(root,1,'Ядро класса: '+B.cls,'',dsc(core),core,1,EMB_CLASS[B.cls]?embUrl(EMB_CLASS[B.cls]):'');
-  const aS=L=>{ const part=ar.filter(c=>c.lv===L); if(part.length) stage(root,L,'Архетип: '+B.ar+(L>3?(L===6?', вторая ступень':', высшая ступень'):''),'',L===3?dsc(ar):'',part,L,embUrl(EMB_ARCH[B.cls+'|'+B.ar])); };
+  stage(root,1,'Ядро класса: '+B.cls,'',dsc(core),core,1);
+  const aS=L=>{ const part=ar.filter(c=>c.lv===L); if(part.length) stage(root,L,'Архетип: '+B.ar+(L>3?(L===6?', вторая ступень':', высшая ступень'):''),'',L===3?dsc(ar):'',part,L); };
   aS(3); aS(6);
-  stage(root,9,'Подкласс: '+B.sub+', ступень 1','',dsc(sb),sb.filter(c=>c.lv===9),9,embUrl(EMB_SUB[B.cls+'|'+B.ar+'|'+B.sub]));
+  stage(root,9,'Подкласс: '+B.sub+', ступень 1','',dsc(sb),sb.filter(c=>c.lv===9),9);
   const high=sb.filter(c=>c.lv>=12);
   if(high.length){
     stage(root,12,'Подкласс: '+B.sub+', высшие ступени','','',high,12);
@@ -10293,14 +10169,15 @@ function s3(){
   '<div class="calc"><div><small>HP</small><b>'+cc.hp+'</b></div><div><small>Мана</small><b>'+cc.mana+'</b></div><div><small>Защита</small><b>'+cc.ac+'</b></div><div><small>Маг. защита</small><b>'+cc.mac+'</b></div><div><small>Реакций</small><b>'+cc.react+'</b></div><div><small>Энергия</small><b>'+cc.energy+'</b></div></div>';
 }
 function passRows(){
-  const sel=getPas();
-  const tab=(passRows.tab&&passRows.tab<=C.lvl)?passRows.tab:Math.max(1,Math.min(15,C.lvl));
-  passRows.tab=tab;
-  let h='<div class="pasbox"><div class="pashead"><span class="flab">Пассивные умения: по одному из трёх на каждом Возвышении</span><span class="pashint">Возвышение '+tab+'</span></div><div class="pastabs">';
-  for(let L=1;L<=15;L++) h+='<button type="button" class="pastab'+(L>C.lvl?' lock':'')+(L===tab?' cur':'')+'" data-pastab="'+L+'"'+(L>C.lvl?' disabled':'')+'>'+L+'</button>';
-  h+='</div><div class="pasopts">';
-  h+=pasAt(C.cls,C.ar,C.subc,tab).map((p,i)=>opt(sel[tab-1]===i,'data-pl="'+tab+'-'+i+'"','<h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p>')).join('');
-  h+='</div></div>';
+  const sel=getPas(); let h='';
+  const groups=[[1,5],[6,11],[12,15]];
+  for(const [a,b] of groups){
+    if(a>C.lvl) continue;
+    const start=a, end=Math.min(b,C.lvl); let inner='';
+    for(let L=start; L<=end; L++) inner+='<div class="prow"><b>Возв. '+L+'</b><div class="opts">'+pasAt(C.cls,C.ar,C.subc,L).map((p,i)=>opt(sel[L-1]===i,'data-pl="'+L+'-'+i+'"','<h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p>')).join('')+'</div></div>';
+    const label = a>=12 ? ('Возвышения '+start+'–'+end+' · '+esc(C.subc)+' <small>подкласс</small>') : ('Возвышения '+start+'–'+end);
+    h+='<details class="pasgroup"'+(a===1?' open':'')+'><summary>'+label+' <small>'+((end-start+1)*3)+' '+plural((end-start+1)*3,'вариант','варианта','вариантов')+'</small></summary><div class="pasgroup-body">'+inner+'</div></details>';
+  }
   return h;
 }
 function passList(){ const sel=getPas(); const o=[]; for(let L=1;L<=C.lvl;L++){ const p=pasAt(C.cls,C.ar,C.subc,L)[sel[L-1]]; o.push([L,p[0],p[1]]); } return o; }
@@ -10912,7 +10789,6 @@ root.addEventListener('click',e=>{
   else if(d.lr!==undefined){ const n=allCls()[+d.lr].nm, i=C.learn.indexOf(n); if(i>=0){ C.learn.splice(i,1); const j=C.deck.indexOf(n); if(j>=0) C.deck.splice(j,1); } else if(C.learn.length<learnedN()) C.learn.push(n); fixDeck(true); render(); }
   else if(d.dk!==undefined){ const n=allCls()[+d.dk].nm, i=C.deck.indexOf(n); if(i>=0) C.deck.splice(i,1); else if(C.learn.includes(n)&&C.deck.length<deckN()) C.deck.push(n); render(); }
   else if(d.pl){ const [L,i]=d.pl.split('-').map(Number); const a=getPas(); a[L-1]=i; setPas(a); render(); }
-    else if(d.pastab){ passRows.tab=+d.pastab; render(); }
   else if(d.lv){ C.lvl=Math.max(1,Math.min(15,C.lvl+(+d.lv))); trim(); fixBr(); fixDeck(); PL(); render(); }
   else if(d.wv!==undefined && d.wv!==''){ C.wv=Math.max(-5,Math.min(5,+d.wv)); render(); }
   else if(d.tier!==undefined){ C.tier=Math.max(0,Math.min(5,+d.tier)); render(); }
@@ -12968,555 +12844,4 @@ body.acc-open{overflow:hidden}
   }
   requestAnimationFrame(frame);
 })();
-</script>
-<script>
-(function(){
-  function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded',fn); }
-  ready(function(){
-    var h=document.querySelector('#v-karty .vhead'); if(!h) return;
-    var b=document.createElement('button'); b.type='button'; b.className='btn'; b.textContent='Поделиться ветвью';
-    b.style.cssText='margin:12px 18px 0;align-self:flex-start';
-    b.addEventListener('click',function(){
-      var u=new URL(location.origin+location.pathname);
-      u.searchParams.set('cls',B.cls); u.searchParams.set('ar',B.ar);
-      u.searchParams.set('sub',B.sub); u.searchParams.set('lv',B.lv); u.hash='karty';
-      var link=u.toString();
-      function done(){ if(window.toast) toast('Ссылка на ветвь скопирована'); }
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(link).then(done,function(){ prompt('Скопируйте ссылку',link); });
-      } else { prompt('Скопируйте ссылку',link); }
-    });
-    h.appendChild(b);
-  });
-})();
-</script>
-<script>
-/* Арена: открытое лобби и пошаговые дуэли 1×1 через общие комнаты /api/rooms. */
-(function(){
-  'use strict';
-  var LOBBY_CODE = 'RV4RXZ';
-  var S = {view:'lobby', lobbyId:null, lobby:null, room:null, side:null, duel:null,
-           timer:null, busy:false, dirty:false, notice:'', training:false};
-
-  function api(path, opt){ return window.GGAcc.api(path, opt); }
-  function logged(){ return !!(window.GGAcc && GGAcc.isLogged()); }
-  function me(){ var s=window.GGAcc&&GGAcc.state?GGAcc.state():{}; return s.me||null; }
-  function myLogin(){ var m=me(); return m&&(m.login||m.name)||'гость'; }
-  function root(){ return document.getElementById('arena-root'); }
-  function toast(msg, bad){ if(window.toast) window.toast(msg, bad); }
-
-  function allCards(){ return (typeof CARDS!=='undefined' && CARDS) || (window.CARDS||[]); }
-  function classesObj(){ var c=(typeof CLASSES!=='undefined' && CLASSES) || window.CLASSES || {}; return c; }
-  function weaponsObj(){ return (typeof WEAPONS!=='undefined' && WEAPONS) || window.WEAPONS || {}; }
-  function wprogObj(){ return (typeof WPROG!=='undefined' && WPROG) || window.WPROG || {}; }
-  function mod(v){ return Math.floor(((v||10)-10)/2); }
-  var ARM = {none:[0,0],light:[2,0],medium:[2,1],heavy:[3,2],relic:[2,0],ritual:[2,0],carapace:[3,2],veil:[2,1]};
-  var ACC = [0,1,1,2,3];
-
-  function roll(n,d){ var s=0; for(var i=0;i<n;i++) s+=1+Math.floor(Math.random()*d); return s; }
-  function d20(){ return 1+Math.floor(Math.random()*20); }
-  function parseDice(txt){
-    var out=[], m, re=/(\d+)d(\d+)/g;
-    while((m=re.exec(txt))) out.push([+m[1],+m[2]]);
-    return out;
-  }
-
-  function weaponOf(wkey, tier){
-    var W=weaponsObj()[wkey]||weaponsObj().sword_1h;
-    var prog=wprogObj()[wkey]||wprogObj().sword_1h||['d8']||['d8'];
-    var dice=prog[Math.max(0,Math.min(4,tier-1))]||'d8';
-    var m=/^(\d*)d(\d+)$/.exec(dice); var n=m&&m[1]?+m[1]:1, d=m?+m[2]:8;
-    return {stat:(W&&W[1])||'strength', ndice:n, die:d, name:(W&&W[0])||wkey};
-  }
-
-  function fighterFrom(snap, login){
-    if(!snap||!snap.name) return null;
-    var st=snap.stats||{}, lvl=snap.lvl||1;
-    var tier=Math.max(1,Math.min(5,1+Math.floor(lvl/3)));
-    var cls=snap.cls||'warrior';
-    var CN={warrior:'Воин',knight:'Рыцарь',rogue:'Разбойник',master:'Мастер'}; var clsName=CN[cls]||cls;
-    var vit=st.vitality||10, will=st.will||10;
-    var hp=(snap.origin==='spirit'?16+4*lvl+will:16+4*lvl+vit);
-    if(cls==='rogue') hp-=4;
-    hp+=Math.max(0,lvl-1)*2;
-    var ar=ARM[snap.armor]||ARM.medium;
-    var sh=snap.shield?5:0;
-    var ac=Math.min(13+lvl, 8+ar[0]+sh);
-    var srez=Math.floor(ac/4)+ar[1];
-    var w=weaponOf(snap.weapon,tier);
-    var deck=(snap.deck||[]).filter(function(n,i,a){return a.indexOf(n)===i;});
-    if(!deck.length){
-      deck=allCards().filter(function(c){return c.cls===clsName&&c.st==='Ядро';}).map(function(c){return c.nm;});
-    }
-    if(!deck.length) deck=['Рубящий удар'];
-    var f={login:login||'',name:snap.name||'Герой',cls:cls,clsName:clsName,lvl:lvl,
-      hp:Math.max(1,hp),maxhp:Math.max(1,hp),ac:ac,srez:srez,acc:ACC[tier-1]||0,
-      wstat:w.stat,ndice:w.ndice,die:w.die,weapon:w.name,
-      energy:7,hand:[],deck:deck.slice(),disc:[],
-      bleed:0,stun:0,fear:0,shield:0,mod:0};
-    f.mod=mod(st[f.wstat]||10);
-    return f;
-  }
-
-  function ensureHero(){
-    var s=window.GGHero&&GGHero.snapshot?GGHero.snapshot():null;
-    if(!s||!s.name){
-      if(window.GGHero){ GGHero.preset('warrior',15); GGHero.setName('Странник Арены'); s=GGHero.snapshot(); }
-    }
-    return s;
-  }
-
-  function ensureDeck(f){
-    if(!f.deck.length){
-      if(f.disc.length){ f.deck=f.disc.slice(); f.disc=[]; shuffle(f.deck); }
-    }
-  }
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } }
-  function draw(f,n){
-    for(var i=0;i<n;i++){
-      ensureDeck(f);
-      if(!f.deck.length) break;
-      if(f.hand.length>=5) break;
-      f.hand.push(f.deck.shift());
-    }
-  }
-
-  function cardByName(nm){ return allCards().find(function(c){return c.nm===nm;}); }
-
-  function log(d, line){ (d.log=d.log||[]).unshift(line); d.log=d.log.slice(0,40); }
-
-  function resolve(f, t, nm, d){
-    var c=cardByName(nm); if(!c) return false;
-    if(f.energy < (c.en||0)) return false;
-    f.energy -= (c.en||0);
-    var side=c.sides&&c.sides[0]; var txt=(side&&side.txt)||'';
-    var low=txt.toLowerCase();
-    var isAtk=/атак|удар|выстрел|кара|хватк/.test(low) && !/защит|реакц/.test(low);
-    var dealt=0, healed=0;
-    if(isAtk){
-      var rollv=d20(); var hit=rollv + f.acc + f.mod >= t.ac - (t.fear?2:0);
-      var crit=rollv>=19;
-      if(hit){
-        var dice=parseDice(txt), dmg=0;
-        dice.forEach(function(x){ dmg+=roll(x[0],x[1]); });
-        var nk=/(\d+)\s*куб/.exec(txt);
-        if(nk) dmg+=roll(+nk[1],f.die);
-        if(/\+B\s*куб|\+B куб/.test(txt)) dmg+=roll(2,f.die);
-        if(!dice.length && !nk) dmg+=roll(f.ndice,f.die);
-        if(crit) dmg+=roll(f.ndice,f.die);
-        dmg+=f.mod;
-        dmg=Math.max(1, dmg - t.srez);
-        if(t.shield>0){ var ab=Math.min(t.shield,dmg); t.shield-=ab; dmg-=ab; }
-        t.hp-=dmg; dealt=dmg;
-        log(d, f.name+': '+c.nm+' — попадание, '+dmg+' урона'+(crit?' (крит!)':''));
-      } else {
-        log(d, f.name+': '+c.nm+' — промах ('+rollv+')');
-      }
-    } else {
-      var hp=/(\d+)\s*HP/.exec(txt); if(hp){ f.hp=Math.min(f.maxhp,f.hp+ +hp[1]); healed=+hp[1]; }
-      var dd=parseDice(txt); if(dd.length && /исцел|леч|востанов|восстанов/.test(low)){
-        var h=0; dd.forEach(function(x){ h+=roll(x[0],x[1]); });
-        f.hp=Math.min(f.maxhp,f.hp+h); healed=h;
-      }
-      var sh=/(\+?\d+)\s*(Защит|Срез)/.exec(txt); if(sh) f.shield+=(+sh[1]||0);
-      var dr=/добери\s*(\d+)/i.exec(txt); if(dr) draw(f,+dr[1]||1);
-      var en=/верни\s*(\d+)\s*Энерг/i.exec(txt); if(en) f.energy+=+en[1]||1;
-      if(/Кровотечение/.test(txt)) t.bleed=(t.bleed||0)+1;
-      if(/Оглуш/.test(txt)) t.stun=1;
-      if(/Страх/.test(txt)) t.fear=1;
-      log(d, f.name+': '+c.nm+(healed?' — лечение '+healed:'')+(sh?' — защита':''));
-    }
-    return true;
-  }
-
-  function startTurn(d, side){
-    var f=d[side]; f.energy=7; f.shield=0;
-    if(f.stun){ f.stun=0; log(d,f.name+': Оглушение, ход пропущен');
-      var other=side==='host'?'guest':'host'; d.turn=other; startTurn(d,other); return false; }
-    draw(f,2);
-    return true;
-  }
-
-  function finishTurn(d, side){
-    var f=d[side];
-    if(f.bleed){ f.hp-=2*f.bleed; log(d,f.name+': Кровотечение — '+2*f.bleed); }
-    if(f.fear) f.fear=0;
-    d.turn = side==='host'?'guest':'host';
-    d.round=(d.round||1)+(d.turn==='host'?1:0);
-    startTurn(d, d.turn);
-    d.updated=Date.now();
-  }
-
-  function winner(d){
-    if(d.host.hp<=0 && d.guest.hp<=0) return 'draw';
-    if(d.host.hp<=0) return 'guest';
-    if(d.guest.hp<=0) return 'host';
-    return null;
-  }
-
-  function saveRoom(){ try{ localStorage.setItem('gg-arena-room',JSON.stringify({id:S.room&&S.room.id,code:S.room&&S.room.code,side:S.side,login:myLogin()})); }catch(e){} }
-  function clearRoom(){ try{ localStorage.removeItem('gg-arena-room'); }catch(e){} }
-  function mySide(){ return S.side; }
-  function myFighter(){ return S.duel&&S.duel[S.side]; }
-  function foeFighter(){ return S.duel&&S.duel[S.side==='host'?'guest':'host']; }
-
-  async function ensureLobby(){
-    if(!logged()) return false;
-    try{
-      var j=await api('/api/rooms/join',{method:'POST',body:JSON.stringify({code:LOBBY_CODE})});
-      S.lobbyId=j.id;
-      var room=await api('/api/rooms/'+j.id);
-      S.lobby=room.data||{v:1,challenges:[]};
-      return true;
-    }catch(e){
-      S.notice='Сервер Арены не отвечает ('+e.message+'). PvP-комнаты сейчас недоступны, но тренировка работает без сервера.';
-      return false;
-    }
-  }
-
-  async function saveLobby(){
-    if(!S.lobbyId) return;
-    S.lobby.ts=Date.now();
-    try{ await api('/api/rooms/'+S.lobbyId,{method:'POST',body:JSON.stringify({data:S.lobby})}); }catch(e){}
-  }
-
-  function challenges(){
-    var list=(S.lobby&&S.lobby.challenges)||[];
-    var now=Date.now();
-    return list.filter(function(c){ return c && c.ts && now-c.ts<10*60*1000; });
-  }
-
-  async function addChallenge(ch){
-    if(!S.lobbyId) await ensureLobby();
-    S.lobby.challenges=(challenges().filter(function(x){return x.id!==ch.id;})).concat([ch]);
-    await saveLobby();
-  }
-  async function removeChallenge(id){
-    if(!S.lobbyId) return;
-    S.lobby.challenges=challenges().filter(function(x){return x.id!==id;});
-    await saveLobby();
-  }
-
-  function renderLogin(){
-    if(!root()) return;
-    root().innerHTML='<div class="ar-wrap"><div class="ar-empty"><h2>Арена ждёт</h2>'+
-      '<p>Дуэли идут через общий стол: нужен аккаунт, чтобы выставить героя и подключиться к лобби.</p>'+
-      '<a class="btn pri" href="#akkaunt">Войти или создать аккаунт</a></div></div>';
-  }
-
-  function challengeCard(c){
-    return '<article class="ar-ch"><div class="ar-ch-top"><span class="ar-chip">'+esc(c.cls)+' · '+c.lvl+' ур.</span>'+
-      '<span class="ar-hp">'+c.hp+' HP</span></div><h3>'+esc(c.name)+'</h3>'+
-      '<p class="ar-muted">ждёт противника</p>'+
-      '<button type="button" class="btn pri" data-accept="'+esc(c.id)+'">Принять вызов</button></article>';
-  }
-
-  function renderLobby(){
-    var list=challenges();
-    var h='<div class="ar-wrap"><div class="ar-head"><div><p class="ar-eyebrow">PvP · открытое лобби</p>'+
-      '<h2>Арена</h2><p class="ar-muted">Быстрый бой найдёт противника сам. «Создать лобби» выставит вызов с кодом комнаты, «По коду» — вход к другу.</p></div>'+
-      '<div class="ar-head-actions"><button type="button" class="btn pri" data-quick>⚔ Быстрый бой</button>'+
-      '<button type="button" class="btn" data-training>Тренировка</button>'+
-      '<button type="button" class="btn" data-newduel>Создать лобби</button>'+
-      '<button type="button" class="btn" data-refresh>Обновить</button></div></div>';
-    if(S.searching) h+='<p class="ar-warn">Ищем противника… вызов уже в лобби. <button type="button" class="btn" data-cancel>Отменить</button></p>';
-    if(S.notice) h+='<p class="ar-warn">'+esc(S.notice)+'</p>';
-    var hs=window.GGHero&&GGHero.snapshot?GGHero.snapshot():null;
-    h+='<p class="ar-hero">Ваш боец: <b>'+(hs&&hs.name?esc(hs.name):'не выбран — возьмём готового')+'</b>'+(hs&&hs.name?' · '+esc(({warrior:'Воин',knight:'Рыцарь',rogue:'Разбойник',master:'Мастер'})[hs.cls]||hs.cls)+' · '+hs.lvl+' ур.':'')+' · <a href="#konstruktor">сменить в конструкторе</a></p>';
-    h+='<div class="ar-code"><input id="ar-code" placeholder="Код комнаты" maxlength="8"><button type="button" class="btn" data-joincode>Войти по коду</button></div>';
-    h+='<h3 class="ar-sub">Открытые вызовы</h3>';
-    if(!list.length) h+='<div class="ar-empty"><p>Пока никто не вышел на арену. Выставь героя первым — вызов увидят все, кто открыл Арену.</p></div>';
-    else h+='<div class="ar-grid">'+list.map(challengeCard).join('')+'</div>';
-    h+='<details class="ar-how"><summary>Как играть</summary><ol>'+
-      '<li>Войдите в аккаунт и откройте конструктор: герой 15-го уровня — ваш боец.</li>'+
-      '<li>Нажмите «Быстрый бой»: Арена примет чужой вызов или выставит ваш и будет ждать.</li>'+
-      '<li>Когда противник принял, играйте карты из руки и жмите «Закончить ход».</li>'+
-      '<li>Побеждает тот, кто первым снизит HP противника до нуля. «Сдаться» — засчитать поражение.</li>'+
-      '</ol></details>';
-    h+='<p class="ar-muted ar-foot">Лобби общее для всех игроков. Вызов живёт 10 минут; герой берётся из сохранённого в аккаунте.</p></div>';
-    root().innerHTML=h;
-  }
-
-  function hpBar(f){
-    var pct=Math.max(0,Math.min(100,Math.round(100*f.hp/f.maxhp)));
-    return '<div class="ar-bar"><i style="width:'+pct+'%"></i></div><div class="ar-barlab"><b>'+Math.max(0,f.hp)+'</b> / '+f.maxhp+' HP · '+f.ac+' Защ.</div>';
-  }
-
-  function renderDuel(){
-    var d=S.duel; if(!d){ S.view='lobby'; render(); return; }
-    if(!d.guest){
-      root().innerHTML='<div class="ar-wrap"><div class="ar-empty"><h2>Комната создана</h2>'+
-        '<p>Код комнаты: <b class="ar-bigcode">'+esc(S.room.code)+'</b>. Он уже в лобби — ждём противника. Можно скинуть код другу.</p>'+
-        '<div class="ar-head-actions"><button type="button" class="btn" data-copycode>Скопировать код</button>'+
-        '<button type="button" class="btn" data-leave>Выйти</button></div></div></div>';
-      return;
-    }
-    var meF=d[mySide()], foeF=d[mySide()==='host'?'guest':'host'];
-    var win=winner(d);
-    var myTurn=d.status==='active' && d.turn===mySide() && !win;
-    var h='<div class="ar-wrap"><div class="ar-head"><div><p class="ar-eyebrow">Дуэль · раунд '+(d.round||1)+'</p>'+
-      '<h2>'+(win?(win==='draw'?'Ничья':(win===mySide()?'Победа':'Поражение')):('Ход: '+(d.turn===mySide()?'твой':foeF.name)))+'</h2></div>'+
-      '<div class="ar-head-actions"><button type="button" class="btn" data-leave>Покинуть</button></div></div>';
-    h+='<div class="ar-fighters">';
-    h+='<section class="ar-fighter'+(myTurn?' cur':'')+'"><header><b>'+esc(meF.name)+'</b><span>'+esc(meF.clsName)+' · '+meF.lvl+'</span></header>'+hpBar(meF)+
-       '<p class="ar-muted">Энергия: '+meF.energy+' · рука '+meF.hand.length+'</p></section>';
-    h+='<section class="ar-fighter"><header><b>'+esc(foeF.name)+'</b><span>'+esc(foeF.clsName)+' · '+foeF.lvl+'</span></header>'+hpBar(foeF)+
-       '<p class="ar-muted">Энергия: '+foeF.energy+' · статусы: '+(foeF.bleed?'кровь ':'')+(foeF.stun?'оглуш ':'')+(foeF.fear?'страх ':'')+'—</p></section>';
-    h+='</div>';
-    if(!win){
-      var cards=(meF.hand||[]).map(function(nm,i){
-        var c=cardByName(nm); if(!c) return '';
-        var cost=c.en||0; var dis=!myTurn||meF.energy<cost;
-        return '<button type="button" class="ar-card" data-play="'+i+'"'+(dis?' disabled':'')+'>'+
-          '<span class="ar-cost">'+cost+'</span><b>'+esc(c.nm)+'</b><small>'+esc(c.tp)+'</small></button>';
-      }).join('');
-      h+='<div class="ar-hand">'+(cards||'<p class="ar-muted">Рука пуста — заверши ход.</p>')+'</div>';
-      h+='<div class="ar-actions"><button type="button" class="btn pri" data-endturn'+(myTurn?'':' disabled')+'>Закончить ход</button>'+
-         '<button type="button" class="btn" data-surrender'+(d.status==='active'?'':' disabled')+'>Сдаться</button></div>';
-    } else {
-      h+='<div class="ar-actions"><button type="button" class="btn pri" data-rematch>Ещё дуэль</button><button type="button" class="btn" data-leave>В лобби</button></div>';
-    }
-    h+='<div class="ar-log"><h3>Журнал</h3>'+(d.log||[]).map(function(x){return '<p>'+esc(x)+'</p>';}).join('')+'</div>';
-    h+='</div>';
-    root().innerHTML=h;
-  }
-
-  function render(){
-    if(!root()) return;
-    if(!logged()) return renderLogin();
-    if(S.view==='duel') renderDuel(); else renderLobby();
-    wire();
-  }
-
-  async function createDuel(){
-    if(S.busy) return;
-    var snap=ensureHero();
-    if(!snap||!snap.name){ toast('Сначала создайте героя в конструкторе',true); location.hash='#konstruktor'; return; }
-    S.busy=true;
-    try{
-      var f=fighterFrom(snap,myLogin());
-      var d={v:1,status:'waiting',host:f,guest:null,turn:'host',round:1,log:['Комната создана. Ждём противника.'],updated:Date.now()};
-      var room=await api('/api/rooms',{method:'POST',body:JSON.stringify({name:'Дуэль: '+f.name,data:d})});
-      S.room=room; S.side='host'; S.duel=d; S.view='duel'; saveRoom();
-      await addChallenge({id:room.code,login:f.login,name:f.name,cls:f.clsName,lvl:f.lvl,hp:f.hp,ts:Date.now()});
-      render(); startDuelPoll();
-    }catch(e){ S.notice='Не удалось создать комнату: '+e.message+'. Попробуйте тренировку.'; render(); }
-    S.busy=false;
-  }
-
-  async function quickMatch(){
-    if(!logged()){ toast('Войдите в аккаунт',true); location.hash='#akkaunt'; return; }
-    if(S.busy) return;
-    await ensureLobby();
-    var mine=myLogin();
-    var list=challenges().filter(function(c){ return c.login!==mine; });
-    if(list.length) return acceptDuel(list[0].id);
-    S.searching=true;
-    await createDuel();
-    S.searching=false;
-    if(S.view==='duel') toast('Вызов выставлен — ждём противника');
-  }
-
-  function aiFighter(){
-    var deck=['Рубящий удар','Выпад','Подсечка','Блок','Рывок','Добивание','Танец клинков','Парирование','Вызов на поединок','Пляска клинков','Ложный шаг','Эхо клинка'];
-    var snap={name:'Тень Арены',cls:'knight',lvl:15,origin:'humanoid',
-      stats:{vitality:38,strength:30,agility:20,will:20,sense:15,insight:10,presence:10,gift:5,ether:5},
-      weapon:'sword_1h',armor:'heavy',shield:true,deck:deck};
-    return fighterFrom(snap,'AI');
-  }
-
-  function startTraining(){
-    var snap=ensureHero();
-    if(!snap||!snap.name) return;
-    var f=fighterFrom(snap,myLogin()||'Вы'), ai=aiFighter();
-    if(!f) return;
-    stopPoll();
-    S.training=true; S.room=null; S.side='host'; S.view='duel';
-    S.duel={v:1,status:'active',host:f,guest:ai,turn:'host',round:1,
-      log:['Тренировка: Тень Арены выходит на бой.'],updated:Date.now()};
-    draw(f,3); draw(ai,2);
-    render();
-  }
-
-  function aiTurn(){
-    if(!S.training) return;
-    setTimeout(function(){
-      var d=S.duel; if(!d||d.status!=='active'||d.turn!=='guest') return;
-      var ai=d.guest, foe=d.host, n=0;
-      while(n<2){
-        var opts=ai.hand.filter(function(nm){ var c=cardByName(nm); return c && (c.en||0)<=ai.energy; });
-        if(!opts.length) break;
-        var nm=opts[Math.floor(Math.random()*opts.length)];
-        var idx=ai.hand.indexOf(nm); ai.hand.splice(idx,1); ai.disc.push(nm);
-        resolve(ai,foe,nm,d); n++;
-        if(winner(d)) break;
-      }
-      var w=winner(d);
-      if(w){ d.status='finished'; d.winner=w; log(d,w==='guest'?'Тень побеждает.':'Вы побеждаете Тень!'); }
-      else finishTurn(d,'guest');
-      render();
-    },900);
-  }
-
-  async function acceptDuel(code){
-    if(S.busy) return;
-    var snap=ensureHero();
-    if(!snap||!snap.name){ toast('Сначала создайте героя',true); location.hash='#konstruktor'; return; }
-    S.busy=true;
-    try{
-      code=(code||'').trim().toUpperCase();
-      var j=await api('/api/rooms/join',{method:'POST',body:JSON.stringify({code:code})});
-      var room=await api('/api/rooms/'+j.id);
-      var d=room.data||{};
-      if(!d.host){ throw new Error('Это не дуэльная комната'); }
-      var lg=myLogin();
-      if(d.guest){
-        if(d.host.login===lg || d.guest.login===lg){
-          S.room=room; S.side=(d.host.login===lg?'host':'guest'); S.duel=d; S.view='duel'; saveRoom();
-          render(); startDuelPoll(); return;
-        }
-        throw new Error('Дуэль уже началась');
-      }
-      var f=fighterFrom(snap,lg);
-      d.guest=f; d.status='active'; d.turn='host'; d.round=1; d.updated=Date.now();
-      log(d,f.name+' принял вызов');
-      startTurn(d,'host');
-      await api('/api/rooms/'+j.id,{method:'POST',body:JSON.stringify({data:d})});
-      await removeChallenge(code);
-      S.room=room; S.side='guest'; S.duel=d; S.view='duel'; saveRoom();
-      render(); startDuelPoll();
-    }catch(e){ toast('Не удалось принять вызов: '+e.message,true); }
-    S.busy=false;
-  }
-
-  async function joinByCode(){
-    var el=document.getElementById('ar-code'); var code=el?el.value.trim():'';
-    if(!code){ toast('Введите код комнаты',true); return; }
-    await acceptDuel(code);
-  }
-
-  function startLobbyPoll(){
-    stopPoll();
-    S.timer=setInterval(async function(){
-      if(document.hidden||S.view!=='lobby'||!S.lobbyId) return;
-      try{ var j=await api('/api/rooms/'+S.lobbyId); if(j.data){ S.lobby=j.data; render(); } }catch(e){}
-    },3000);
-  }
-  function startDuelPoll(){
-    stopPoll();
-    S.timer=setInterval(async function(){
-      if(document.hidden||S.view!=='duel'||!S.room) return;
-      try{
-        var j=await api('/api/rooms/'+S.room.id);
-        if(j.data && (!S.duel || (j.data.updated||0)>(S.duel.updated||0)) && !S.dirty){
-          S.duel=j.data; if(S.side==='host'&&S.duel.guest&&!S.cleaned){ S.cleaned=true; removeChallenge(S.room.code); } render();
-        }
-      }catch(e){
-        if(e.status===404||e.status===403){ stopPoll(); S.view='lobby'; S.room=null; S.duel=null; toast('Комната закрыта',true); render(); }
-      }
-    },2000);
-  }
-  function stopPoll(){ if(S.timer){ clearInterval(S.timer); S.timer=null; } }
-
-  async function saveDuel(){
-    if(S.training) return;
-    if(!S.room||!S.duel) return;
-    S.duel.updated=Date.now();
-    try{ await api('/api/rooms/'+S.room.id,{method:'POST',body:JSON.stringify({data:S.duel})}); S.dirty=false; }
-    catch(e){ toast('Ход не сохранён: '+e.message,true); }
-  }
-
-  function playCard(i){
-    var d=S.duel; if(!d||d.status!=='active'||d.turn!==mySide()) return;
-    var f=myFighter(), t=foeFighter(); var nm=f.hand[i]; if(!nm) return;
-    var c=cardByName(nm); if(!c) return;
-    if(f.energy<(c.en||0)){ toast('Не хватает Энергии',true); return; }
-    f.hand.splice(i,1); f.disc.push(nm);
-    resolve(f,t,nm,d);
-    S.dirty=true;
-    var w=winner(d);
-    if(w){ d.status='finished'; d.winner=w; log(d, w==='draw'?'Оба падают. Ничья.':(w===mySide()?'Победа!':'Поражение.')); S.dirty=false; saveDuel(); }
-    render();
-  }
-
-  function endTurn(){
-    var d=S.duel; if(!d||d.status!=='active'||d.turn!==mySide()) return;
-    finishTurn(d,mySide());
-    var w=winner(d); if(w){ d.status='finished'; d.winner=w; log(d, w===mySide()?'Победа!':'Поражение.'); }
-    S.dirty=false;
-    if(!S.training) saveDuel();
-    render();
-    if(S.training && d.status==='active' && d.turn==='guest') aiTurn();
-  }
-
-  function surrender(){
-    var d=S.duel; if(!d||d.status!=='active') return;
-    d.status='finished'; d.winner=mySide()==='host'?'guest':'host';
-    log(d,myFighter().name+' сдался.');
-    S.dirty=false; saveDuel(); render();
-  }
-
-  async function leave(){
-    stopPoll();
-    if(S.training){ S.training=false; S.room=null; S.duel=null; S.side=null; S.view='lobby'; render(); return; }
-    if(S.room){
-      try{ await api('/api/rooms/'+S.room.id+'/leave',{method:'POST',body:'{}'}); }catch(e){}
-      try{ await removeChallenge(S.room.code); }catch(e){}
-    }
-    S.room=null; S.duel=null; S.side=null; S.view='lobby'; clearRoom();
-    await ensureLobby(); render(); startLobbyPoll();
-  }
-
-  function copyCode(){
-    if(!S.room) return;
-    var code=S.room.code;
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function(){toast('Код скопирован: '+code);},function(){prompt('Код комнаты',code);});
-    else prompt('Код комнаты',code);
-  }
-
-  async function onShow(){
-    if(!window.GGAcc){ return; }
-    if(!logged()){ renderLogin(); return; }
-    var saved=null; try{ saved=JSON.parse(localStorage.getItem('gg-arena-room')||'null'); }catch(e){}
-    if(saved&&saved.id&&saved.login===myLogin()){
-      try{
-        var j=await api('/api/rooms/'+saved.id);
-        S.room={id:j.id,code:j.code}; S.side=saved.side||'host'; S.duel=j.data; S.view='duel';
-        render(); startDuelPoll(); return;
-      }catch(e){ clearRoom(); }
-    }
-    S.view='lobby';
-    if(!S.lobby) S.lobby={v:1,challenges:[]};
-    render();
-    var ok=await ensureLobby();
-    render(); if(ok) startLobbyPoll();
-  }
-
-  function wire(){
-    var r=root(); if(!r) return;
-    function one(sel,fn){ var el=r.querySelector(sel); if(el) el.onclick=function(e){ if(e) e.preventDefault(); fn(el); }; }
-    function all(sel,fn){ Array.prototype.forEach.call(r.querySelectorAll(sel),function(el){ el.onclick=function(e){ if(e) e.preventDefault(); fn(el); }; }); }
-    one('[data-quick]',function(){ quickMatch(); });
-    one('[data-cancel]',function(){ leave(); });
-    one('[data-training]',function(){ startTraining(); });
-    one('[data-newduel]',function(){ createDuel(); });
-    one('[data-refresh]',function(){ onShow(); });
-    one('[data-joincode]',function(){ joinByCode(); });
-    all('[data-accept]',function(el){ acceptDuel(el.getAttribute('data-accept')); });
-    all('[data-play]',function(el){ playCard(+el.getAttribute('data-play')); });
-    one('[data-endturn]',function(){ endTurn(); });
-    one('[data-surrender]',function(){ surrender(); });
-    one('[data-copycode]',function(){ copyCode(); });
-    one('[data-leave]',function(){ leave(); });
-    one('[data-rematch]',function(){ if(S.training) startTraining(); else leave(); });
-  }
-
-  window.addEventListener('hashchange',function(){
-    if(location.hash==='#arena'){ if(window.GGArena) GGArena.onShow(); }
-    else stopPoll();
-  });
-  window.GGArena={onShow:onShow, leave:leave, accept:acceptDuel, create:createDuel, join:joinByCode, quick:quickMatch, state:S};
-})();
-
-if(location.hash==='#arena'){ setTimeout(function(){ if(window.GGArena) GGArena.onShow(); },400); }
 </script>
