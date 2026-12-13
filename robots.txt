@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://x1ng-tech.github.io/godgrave/sitemap.xml
