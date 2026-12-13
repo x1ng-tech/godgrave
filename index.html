@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a0d"><link rel="preload" href="fonts/forum-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/literata-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin><style>
+<html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://godgrave.191.101.223.234.nip.io; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a0d"><link rel="preload" href="fonts/forum-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/literata-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin><style>
 @font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Literata';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/literata-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
@@ -11075,6 +11075,8 @@ route();
   wrap.appendChild(layer);
 
   var LS='gg-battle-tokens';
+  // Local helper: this closure has no esc(), and token names are user text.
+  function bmEsc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var tokens=[], selId=null;
   try{ var saved=JSON.parse(localStorage.getItem(LS)||'[]'); if(Array.isArray(saved)) tokens=saved; }catch(e){}
   function save(){ try{ localStorage.setItem(LS,JSON.stringify(tokens)); }catch(e){} }
@@ -11180,7 +11182,7 @@ route();
     sorted.forEach(function(t){
       var row=document.createElement('div');
       row.className='row'+(selId===t.id?' sel':'');
-      row.innerHTML='<span style="flex:1">'+t.name+'<br><small style="color:var(--muted)">'+(t.side==='hero'?'герой':'моб Т'+t.tier)+'</small></span>'
+      row.innerHTML='<span style="flex:1">'+bmEsc(t.name)+'<br><small style="color:var(--muted)">'+(t.side==='hero'?'герой':'моб Т'+bmEsc(t.tier))+'</small></span>'
         +'<input type="number" value="'+(t.init==null?'':t.init)+'" data-init="'+t.id+'">'
         +'<button type="button" class="btn" data-del="'+t.id+'" title="Убрать">×</button>';
       row.addEventListener('click',function(e){ if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){ selId=t.id; render(); } });
@@ -11615,8 +11617,8 @@ body.acc-open{overflow:hidden}
           '</div>'+
           '<form id="acc-auth-form" class="acc-form" autocomplete="on">'+
             '<label>Логин<input id="acc-login" name="login" autocomplete="username" required minlength="3" maxlength="32" value=""></label>'+
-            '<label>Пароль<input id="acc-pass" name="password" type="password" autocomplete="'+(authTab==='reg'?'new-password':'current-password')+'" required minlength="6"></label>'+
-            (authTab==='reg'?'<label>Пароль ещё раз<input id="acc-pass2" type="password" autocomplete="new-password" required minlength="6"></label>':'')+
+            '<label>Пароль<input id="acc-pass" name="password" type="password" autocomplete="'+(authTab==='reg'?'new-password':'current-password')+'" required minlength="8"></label>'+
+            (authTab==='reg'?'<label>Пароль ещё раз<input id="acc-pass2" type="password" autocomplete="new-password" required minlength="8"></label>':'')+
             '<p class="acc-msg" id="acc-msg"></p>'+
             '<button type="submit" class="btn pri" id="acc-submit"'+((busy||loading)?' disabled':'')+'>'+(authTab==='reg'?'Создать аккаунт':'Войти')+'</button>'+
           '</form>'+
@@ -11677,8 +11679,8 @@ body.acc-open{overflow:hidden}
     return '<article class="acc-char" style="--c:'+color+'">'+
       '<div class="acc-char-top"><span class="acc-emblem'+(art?' has-art':'')+'"'+(art?' style="background-image:url('+art+')"':'')+'>'+letter+'</span><div class="acc-char-title"><h4>'+esc(c.name)+(c.draft?' <span class="acc-draft">Черновик</span>':'')+'</h4><p>'+esc(c.originName||'')+' · '+esc(c.clsName||'')+' · Возвышение '+c.lvl+'</p></div></div>'+
       '<div class="acc-char-stats">'+
-        '<span><small>HP</small><b>'+(c.hp==null?'—':c.hp)+'</b></span>'+
-        '<span><small>Мировоззрение</small><b>'+(c.wv>0?'+':'')+c.wv+'</b></span>'+
+        '<span><small>HP</small><b>'+(c.hp==null?'—':esc(c.hp))+'</b></span>'+
+        '<span><small>Мировоззрение</small><b>'+(c.wv>0?'+':'')+esc(c.wv)+'</b></span>'+
         '<span><small>Сессий</small><b>'+ss.length+'</b></span>'+
       '</div>'+
       '<p class="acc-char-last">'+lastText+'</p>'+
