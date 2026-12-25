@@ -1153,11 +1153,292 @@ html.is-cover #ambient{display:none!important}
 
 </style>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
-<div id="fog"></div><canvas id="fx"></canvas>
+<style>
+/* Рунный круг */
+@property --accent{syntax:"<color>";inherits:true;initial-value:#eac182}
+#ggRunes{--gold:var(--accent);--dim:color-mix(in srgb,var(--accent) 38%,transparent);transition:--accent 1s;min-height:0;height:calc(100dvh - var(--header-h) - env(safe-area-inset-top,0px));overflow:hidden;background:linear-gradient(#08070c70,#09070ca8 53%,#08070bea 86%,#07060a),url(images/img_1.webp) center 45%/cover}
+#ggRunes .stage{flex:1;min-height:0;container-type:size;touch-action:pan-y pinch-zoom;user-select:none}
+#ggRunes .tones{position:absolute;mix-blend-mode:color}
+#ggRunes .tone.on{opacity:.55}
+#ggRunes .rings{background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 17%,transparent),transparent)}
+#ggRunes .ring.r1,#ggRunes .ring.r2{width:min(97cqh,94vw);height:auto;aspect-ratio:1;border-color:var(--dim);color:var(--accent)}
+#ggRunes .ring.r2{width:min(76cqh,74vw);border-style:solid;opacity:.7}
+#ggRunes .rune{color:var(--accent);opacity:.74;font-size:clamp(11px,2.4cqh,17px)}
+#ggRunes .ring:before,#ggRunes .ring:after{content:"";position:absolute;inset:5px;border:1px dotted currentColor;border-radius:100%;opacity:.45}
+#ggRunes .ring:after{inset:31px;border-style:solid;opacity:.25}
+#ggRunes .giant{display:block;top:50%;font-size:min(13.3vw,26cqh);letter-spacing:.085em;color:color-mix(in srgb,var(--accent) 9%,transparent);-webkit-text-stroke:1px var(--dim);text-shadow:0 6px 40px #0006}
+#ggRunes[data-scene="3"] .giant{font-size:min(11vw,24cqh)}
+#ggRunes .objects{display:block}
+#ggRunes .obj{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max-content;perspective:1050px}
+#ggRunes .obj:before{display:none}
+#ggRunes .artifact-link{position:absolute;inset:0;z-index:3;cursor:pointer}
+#ggRunes :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#ggRunes .arrow{color:var(--accent);border-color:var(--dim);font:300 34px/1 Georgia;transition:background .3s,box-shadow .3s}
+#ggRunes .arrow:hover{background:#100e14;box-shadow:0 0 30px var(--dim)}
+#ggRunes .book3d{width:min(46cqh,45vw,352px);filter:none;animation:folio 9s ease-in-out infinite;transform:rotateX(8deg) rotateY(-26deg) rotateZ(-7deg);--depth:clamp(18px,5cqh,44px)}
+@keyframes folio{0%,100%{transform:rotateX(8deg) rotateY(-26deg) rotateZ(-7deg)}50%{transform:rotateX(-4deg) rotateY(-16deg) rotateZ(-3deg)}}
+#ggRunes .bk-cover{transform:translateZ(calc(var(--depth)/2));background:linear-gradient(105deg,#0f0808 1%,#684329 4%,#190f0c 6%,transparent 10%),linear-gradient(135deg,#402318ac,#120908e8),url(images/img_1.webp) center/cover;box-shadow:inset 0 0 0 4px #180c07,inset 0 0 0 5px #cca35d77,inset 0 0 45px #000}
+#ggRunes .bk-back{transform:translateZ(calc(var(--depth)/-2));box-shadow:0 32px 38px #000b,0 0 0 2px #5d4429}
+#ggRunes .bk-block,#ggRunes .bk-spine2{width:var(--depth);top:3px;bottom:3px;left:auto;right:3px;transform:translateX(50%) rotateY(90deg);background:linear-gradient(#130b03a6,transparent 25%,#17080099),repeating-linear-gradient(90deg,#cfad72 0 1px,#826339 1px 2px);border-radius:1px}
+#ggRunes .bk-spine2{left:0;transform:translateX(-50%) rotateY(-90deg);background:repeating-linear-gradient(#291611 0 15%,#9f6b3f 16%,#21120e 17%)}
+#ggRunes .bk-block:after,#ggRunes .bk-block:before{content:"";position:absolute;inset:0;background:#b49160}
+#ggRunes .bk-cover img{width:72%;margin:0;grid-area:1/1}
+#ggRunes .foil{position:absolute;inset:0;fill:none;stroke:#e6bc76;stroke-width:1.15;opacity:.72}
+#ggRunes .bk-sub{bottom:19%;font-size:clamp(6px,1.35cqh,11px);color:#e4c78c}
+#ggRunes .weapon{width:min(65vw,80cqh);height:76cqh}
+#ggRunes .wimg{height:90%;mask-image:radial-gradient(ellipse closest-side,#000 65%,transparent 100%);filter:brightness(1.34) contrast(1.1) drop-shadow(0 10px 24px #000)}
+#ggRunes .wname{bottom:2%}
+#ggRunes .wtier{bottom:-12px;font-size:10px;color:var(--accent)}
+#ggRunes .beast-ring{width:min(62cqh,59vw);box-shadow:0 0 54px var(--dim);border-color:var(--accent)}
+#ggRunes .beast-ring img{object-position:70% 50%}
+#ggRunes .map-frame{width:min(83cqh,64vw);transform:rotateX(12deg) rotateZ(-6deg);border-color:var(--accent)}
+#ggRunes .compass{background:repeating-conic-gradient(#dbbd80 0 1deg,transparent 1deg 15deg),#151012;box-shadow:0 3px 12px #000;border:3px double #dbbd80}
+#ggRunes .compass:before{width:16px;top:5px;transform:translateX(-50%) rotate(28deg);background:linear-gradient(#c7543d 50%,#dbc590 50%);clip-path:polygon(50% 0,85% 50%,50% 100%,15% 50%)}
+#ggRunes .seal{margin:0;width:58px;height:58px;background:#120d1a;border-color:var(--dim)}
+#ggRunes .seal img{width:86%;height:86%}
+#ggRunes .seal.on{box-shadow:0 0 26px var(--accent);border-color:#ffdf97}
+#ggRunes .seals{z-index:5}
+#ggRunes .sealcap{bottom:-31px;color:#f5dcad;font-size:15px;text-shadow:0 2px 6px black}
+#ggRunes .obj[data-i="4"]{animation:none}
+#ggRunes .eff p,#ggRunes .cnote p{font-size:13px;color:#ddd1c2}
+#ggRunes .ctitle small,#ggRunes .eff b,#ggRunes .ctags span,#ggRunes .eff em{font-size:11px}
+#ggRunes .eff small,#ggRunes .ccost small{font-size:9px}
+#ggRunes .cfoot button{position:relative;z-index:4;font:600 14px var(--font-u);color:var(--accent);text-transform:uppercase;letter-spacing:.1em;padding:4px 8px}
+#ggRunes .hud{padding:18px 4vw max(22px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr minmax(390px,34vw) 1fr;align-items:center;gap:14px;background:linear-gradient(90deg,transparent,var(--dim),transparent) top center/100% 1px no-repeat,#07060a88}
+#ggRunes .hud-r{display:contents}
+#ggRunes .hud h1{font-size:clamp(28px,2.65vw,46px);margin:4px 0}
+#ggRunes .hud p{font-size:14px;color:#c9bcb1}
+#ggRunes .count{color:var(--accent);font-size:12px}
+#ggRunes .tabs{grid-area:1/2;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+#ggRunes .tabs button{display:grid;justify-items:center;gap:10px;padding:10px 0;font-size:11px;color:#c6bbac;letter-spacing:.09em;border:0}
+#ggRunes .tabs svg{width:32px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;transition:transform .35s}
+#ggRunes .tabs button:is(.on,:hover){color:var(--accent)}
+#ggRunes .tabs button:is(.on,:hover) svg{transform:translateY(-4px);filter:drop-shadow(0 0 7px var(--accent))}
+#ggRunes .tabs button.on{box-shadow:0 1px var(--accent)}
+#ggRunes .cta{justify-self:end;grid-area:1/3;background:var(--accent);border-radius:3px;color:#160f0c;font-size:13px;letter-spacing:.12em;padding:18px 26px;box-shadow:0 0 24px #0006}
+#ggRunes .cta:hover{filter:brightness(1.16)}
+#ggRunes #ggPlay{position:absolute;top:8px;left:calc(4vw + 69px);width:38px;height:36px;color:var(--accent);font:14px var(--font-u)}
+html.is-cover .topnav a{color:#d3c7ba;white-space:nowrap}
+html.is-cover .brand{white-space:nowrap}
+@media(max-width:1490px){html.is-cover .brand .lg{display:none}}
+@media(max-width:1099px){html.is-cover #menuBtn{display:grid}html.is-cover .side{display:block;position:fixed;inset:var(--header-h) auto 0 0;width:min(88vw,340px);z-index:100;background:#100e13;transform:translateX(-105%);overflow:auto}html.is-cover .menu .side{transform:none}}
+@media(max-width:960px){
+#ggRunes .hud{grid-template-columns:1fr auto;gap:10px;padding:14px 4vw max(14px,env(safe-area-inset-bottom))}
+#ggRunes .tabs{grid-area:2/1/3/3;width:min(100%,520px);justify-self:center}
+#ggRunes .cta{grid-area:1/2}
+#ggRunes .tabs button{gap:6px}
+#ggRunes .tabs svg{width:27px}
+}
+@media(max-width:690px){
+html.is-cover .brand{display:block;font-size:15px}
+html.is-cover .search{min-width:0}
+#ggRunes .hud{grid-template-columns:1fr;gap:12px;text-align:center}
+#ggRunes .hud-l{justify-self:center}
+#ggRunes .hud p{font-size:13px;min-height:3em}
+#ggRunes .cta{grid-area:2/1;justify-self:center;padding:13px 22px}
+#ggRunes .tabs{grid-area:3/1}
+#ggRunes .tabs button{font-size:clamp(9px,2.7vw,12px);letter-spacing:.04em}
+#ggRunes #ggPlay{left:calc(50% + 28px);top:6px}
+#ggRunes .giant{top:13%;font-size:14vw}
+#ggRunes .arrow{width:40px;height:44px}
+#ggRunes .arrow.prev{left:6px}
+#ggRunes .arrow.next{right:6px}
+#ggRunes[data-scene="4"] .arrow{top:88%}
+#ggRunes .sealcap{font-size:23px}
+#ggRunes .cfoot button{font-size:23px}
+}
+@media(max-height:650px){
+#ggRunes .hud{padding-block:7px;gap:4px}
+#ggRunes .tabs svg{width:20px}
+#ggRunes .tabs button{padding:5px 0}
+#ggRunes .hud h1{font-size:23px}
+#ggRunes .hud p{font-size:12px;min-height:0}
+#ggRunes .cta{padding:10px 14px}
+#ggRunes #ggPlay{top:0}
+}
+@media(max-height:500px) and (min-width:590px){
+#ggRunes .hud{grid-template-columns:1fr 39vw auto;text-align:left;gap:10px;padding-inline:2vw}
+#ggRunes .tabs{grid-area:1/2}
+#ggRunes .cta{grid-area:1/3;font-size:10px}
+#ggRunes #ggPlay{left:calc(2vw + 64px)}
+#ggRunes .giant{top:50%;font-size:10vw}
+}
+@media(prefers-reduced-motion:reduce){#ggRunes *,#ggRunes{animation:none!important;transition:none!important}}
+
+@keyframes ggFloat{0%,100%{translate:-50% -50%}50%{translate:-50% calc(-50% - 9px)}}
+#ggRunes .obj.active:not([data-i="4"]){animation-name:ggFloat}
+#ggRunes .tone.on{opacity:.34}
+#ggRunes .bk-block:after,#ggRunes .bk-block:before{display:none}
+#ggRunes .bk-cover img{filter:drop-shadow(0 6px 6px black)}
+#ggRunes .bk-cover{border-radius:4px}
+#ggRunes .bk-sub{bottom:18%}
+#ggRunes .book3d:before,#ggRunes .book3d:after{content:"";position:absolute;inset:3px 3px auto 1px;height:var(--depth);transform:translateY(-50%) rotateX(90deg);background:repeating-linear-gradient(#90734b 0 1px,#c6ab7a 1px 2px)}
+#ggRunes .book3d:after{top:auto;bottom:3px;transform:translateY(50%) rotateX(-90deg)}
+#ggRunes .tabs button{min-height:44px}
+#ggRunes .ccost small{font-size:7px}
+@media(max-width:690px){#ggRunes .hud p{min-height:0}#ggRunes .hud{gap:9px}#ggRunes .cta{height:44px}#ggRunes .tabs{margin:0}#ggRunes .giant{top:10%}}
+#ggRunes .wimg{width:100%;height:90%;object-fit:fill;mask:none;animation:ggSteel 10s ease-in-out infinite}
+#ggRunes .weapon{width:min(68vw,75cqh);height:min(78cqh,87vw);filter:drop-shadow(0 10px 12px #020508) drop-shadow(0 0 12px #7bb4e166)}
+#ggRunes .waura{background:radial-gradient(closest-side,#a5d6ff50,transparent)}
+#ggRunes .wimg[src$="w033.webp"]{clip-path:url(#edge33)}
+#ggRunes .wimg[src$="w001.webp"]{clip-path:url(#edge1)}
+#ggRunes .wimg[src$="w006.webp"]{clip-path:url(#edge6)}
+#ggRunes .wimg[src$="w017.webp"]{clip-path:url(#edge17)}
+@keyframes ggSteel{0%,100%{transform:rotate(12deg)}50%{transform:rotate(18deg)}}
+#ggRunes .wimg[src$="w006.webp"]{animation-name:wSway}
+#ggRunes .bk-cover{background-color:#130b09}
+#ggRunes .bk-cover:before{inset:7%}
+#ggRunes .bk-sub{background:#1b100d;padding:4px 8px;letter-spacing:.24em}
+@media(min-width:961px) and (max-width:1099px){html.is-cover body.menu .scrim{display:block;position:fixed;inset:0;background:#0007;z-index:90}}
+@media(min-width:691px){
+#ggRunes[data-scene="2"] .giant{top:18%;font-size:min(14vw,23cqh);letter-spacing:.18em}
+#ggRunes .obj[data-i="2"]{top:54%}
+}
+html:not(.is-cover) .topnav :is(#ggClasses,#ggClasses + a){display:none}
+#ggRunes .artifact-link:focus-visible{outline-offset:6px}
+#ggRunes .book3d .bk-block{transform-style:preserve-3d}
+#ggRunes .sealcap{bottom:-26px}
+@media(max-width:690px){#ggRunes[data-scene="4"] .giant{top:9%;font-size:min(14vw,13cqh)}}
+
+</style>
+<style>#ggRunes .relief{width:min(113cqh,74vw,1170px);filter:drop-shadow(0 26px 20px #000a)}
+#ggRunes #ggRelief{display:block;width:100%;height:auto}
+#ggRunes[data-scene="2"] .giant{top:22%;font-size:min(16vw,26cqh);letter-spacing:.18em}
+#ggRunes .obj[data-i="2"]{top:54%}
+#ggRunes .weapon{width:min(60vw,58cqh);height:min(90cqh,115vw);filter:drop-shadow(0 12px 10px #000b) drop-shadow(0 0 18px #65b2ff66)}
+#ggRunes .wimg{object-fit:contain;inset:1% 0 auto;height:84%;filter:drop-shadow(3px 4px 3px #010811bb)}
+#ggRunes .wimg[src$="whisper.svg"]{animation-name:ggDagger}
+#ggRunes .wimg[src$="crescent.svg"]{animation-name:ggCrescent}
+@keyframes ggDagger{0%,100%{transform:rotate(25deg)}50%{transform:rotate(32deg)}}
+@keyframes ggCrescent{0%,100%{transform:rotate(43deg)}50%{transform:rotate(37deg)}}
+#ggRunes .waura{background:radial-gradient(closest-side,#76c8ff55,transparent);width:100%;height:100%}
+#ggRunes .wtier{bottom:0;font-size:clamp(9px,1.45cqh,14px)}
+#ggRunes .wname{bottom:4%;font-size:clamp(17px,3.8cqh,34px);text-shadow:0 2px 6px #000,0 0 14px #000}
+#ggRunes .deckwrap{height:760px;width:970px}
+#ggRunes .deckstack{width:655px;height:497px}
+#ggRunes .cardback{background:repeating-linear-gradient(45deg,#251b2f 0 3px,#191220 3px 6px);border:1px solid #b98f54;box-shadow:inset 0 0 0 6px #17121c,inset 0 0 0 7px #a28455,0 8px 18px #000}
+#ggRunes .cardback.b1{transform:translate(6px,9px) rotate(2deg)}
+#ggRunes .cardback.b2{transform:translate(12px,16px) rotate(4deg)}
+#ggRunes .gcard2{transform:none;padding:17px 19px 12px;gap:8px;border:1px solid #e6c286;border-radius:17px;background:radial-gradient(ellipse at 30% 0,#402a48,transparent 58%),linear-gradient(145deg,#211728,#0f0c16 80%);box-shadow:inset 0 0 0 4px #150f19,inset 0 0 0 5px #99744588,0 14px 36px #060410bb}
+#ggRunes .ctitle b{font-size:30px}
+#ggRunes .ctitle small{color:#e4c78c}
+#ggRunes .cemblem,#ggRunes .ccost{width:54px;height:54px;border:3px double #b79459;background:radial-gradient(#473456,#110b1b)}
+#ggRunes .cemblem img{width:46px;height:46px}
+#ggRunes .ccost{align-content:center}
+#ggRunes .ccost b{font-size:26px}
+#ggRunes .ccost small{font-size:8px;color:#edce8f}
+#ggRunes .ctags span{border-radius:3px;color:#e0d1ea;background:#d6a0fa0c;padding:4px 9px;letter-spacing:.11em}
+#ggRunes .cart{border:1px solid #cdad72aa}
+#ggRunes .cart img{object-position:center 36%;filter:contrast(1.08) saturate(1.2)}
+#ggRunes .eff{background:#0e0b15a8;border:1px solid #c5a26c55;padding:10px 9px;gap:8px}
+#ggRunes .eff:nth-child(2){background:#2a1a39aa;border-color:#9673be88}
+#ggRunes .eff b{font-size:14px;color:#ffdc94}
+#ggRunes .eff:nth-child(2) b,#ggRunes .eff:nth-child(2) .eico{color:#d7acff}
+#ggRunes .eff small{font-size:10px;color:#c5b6b0}
+#ggRunes .eff p,#ggRunes .cnote p{font-size:14px;line-height:1.28;color:#f5ebdc}
+#ggRunes .cnote{background:#ce9b4b12}
+#ggRunes .cfoot button{font-size:15px;color:#f1d39c}
+#ggRunes .seals:before{content:"";position:absolute;inset:22px 9px;border:1px solid #eec28466;border-radius:50%;box-shadow:0 0 17px #e4a5ff40,inset 0 0 14px #dca4ff22}
+#ggRunes .seal{width:70px;height:70px;background:radial-gradient(#433045,#17121d 68%);border:3px double #c49a63;box-shadow:0 4px 12px #080510}
+#ggRunes .seal img{width:96%;height:96%;opacity:1;filter:brightness(1.45) saturate(1.09)}
+#ggRunes .seal.on{box-shadow:0 0 30px #ffc55a,0 0 55px #bf8efa;border-color:#ffe7a2;background:#492c38}
+#ggRunes .sealcap{bottom:-34px}
+@media(max-width:690px){
+ #ggRunes .relief{width:86vw}
+ #ggRunes[data-scene="2"] .giant{top:13%;font-size:15vw}
+ #ggRunes[data-scene="2"] .arrow{top:84%}
+ #ggRunes .cfoot button{font-size:25px;padding:7px 8px}
+ #ggRunes .sealcap{font-size:25px}
+ #ggRunes .deckstack{height:506px}
+ #ggRunes .wname{bottom:6%}
+}
+
+#ggRunes .seals:before{border-radius:24% / 32%;border-color:#e1c58966}
+#ggRunes .sealcap{font-size:17px}
+@media(max-width:690px){
+ #ggRunes .sealcap{font-size:25px}
+ #ggRunes .relief{width:min(99vw,118cqh)}
+ #ggRunes .obj[data-i="2"]{top:50%}
+ #ggRunes .deckwrap{isolation:isolate}
+}
+#ggRunes .seals:before{display:none}
+@media(max-width:690px) and (min-height:640px){#ggRunes .sealcap{bottom:-54px}}
+</style>
+<style>#ggRunes:is([data-scene="1"],[data-scene="2"]) .tone.on{opacity:.25}
+#ggRunes:is([data-scene="1"],[data-scene="2"]) .rune{opacity:.52}
+#ggRunes:is([data-scene="1"],[data-scene="2"]) .giant{color:#130e0c30;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 26%,transparent)}
+#ggRunes .relief{width:min(104cqh,78vw,1290px);filter:drop-shadow(0 26px 19px #030306c9)}
+#ggRunes .obj[data-i="2"]{top:53%}
+#ggRunes[data-scene="2"] .giant{top:15%;font-size:min(12vw,21cqh)}
+#ggRunes .weapon{width:min(68vw,70cqh);height:min(94cqh,119vw);filter:drop-shadow(4px 13px 10px #000b)}
+#ggRunes .waura{width:125%;height:100%;background:radial-gradient(closest-side,#c9ced33d,transparent);filter:blur(16px)}
+#ggRunes .weapon .wimg{inset:1% auto auto 50%;height:85%;width:auto;translate:-50% 0;object-fit:cover;filter:drop-shadow(0 0 3px #0008) brightness(1.13);animation:relicDrift 10s ease-in-out infinite;transition:opacity .55s}
+#ggRunes .weapon .wimg[data-blade="0"]{aspect-ratio:.289;object-position:1% 50%;--lean:19deg;translate:-56% 0}
+#ggRunes .weapon .wimg[data-blade="1"]{aspect-ratio:.222;object-position:37.25% 50%;--lean:26deg}
+#ggRunes .weapon .wimg[data-blade="2"]{aspect-ratio:.234;object-position:67.2% 50%;--lean:33deg}
+#ggRunes .weapon .wimg[data-blade="3"]{aspect-ratio:.215;object-position:97.8% 50%;--lean:12deg}
+@keyframes relicDrift{0%,100%{transform:rotate(var(--lean))}50%{transform:rotate(calc(var(--lean) + 6deg)) translateY(-1%)}}
+#ggRunes .wname{font-size:clamp(17px,3.8cqh,32px);color:#e0d5c6;bottom:5%}
+#ggRunes .wtier{bottom:1%;color:#c3b099}
+@media(max-width:690px){
+ #ggRunes .relief{width:min(97vw,108cqh)}
+ #ggRunes .obj[data-i="2"]{top:49%}
+ #ggRunes[data-scene="2"] .giant{top:12%;font-size:16vw}
+ #ggRunes .wname{bottom:6%}
+}
+@media(prefers-reduced-motion:reduce){#ggRunes .weapon .wimg{transform:rotate(var(--lean))}}
+</style>
+<style>#v-chelo .folio{display:flex;flex-direction:column}
+#v-chelo .folio :is(.directory,.record){flex:1;min-height:0;height:auto}
+#v-chelo .atlas-levels{display:grid;grid-template-columns:1fr 1fr;flex:none;border-bottom:1px solid var(--sep);background:#100e11}
+#v-chelo .atlas-levels a{font:500 14px var(--type);min-height:44px;display:grid;place-items:center;letter-spacing:.07em;color:#c3b4a2}
+#v-chelo .atlas-levels a[aria-current],#v-chelo .atlas-levels a:hover{color:#f4d18e;box-shadow:inset 0 -2px #caa05a;background:#c8a66710}
+#v-chelo .terrain:before{background-image:var(--back);filter:blur(16px) brightness(.42)}
+#v-chelo .cosmic .terrain{background:#08080d}
+#v-chelo .cosmic .parchment>img{filter:none;mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent)}
+#v-chelo .cosmic .pin i{width:13px;height:13px;font-size:0;background:#ffeac9;border:3px solid #342118;box-shadow:0 0 0 1px #e8c788,0 0 14px #f7bb67}
+#v-chelo .cosmic .pin b{top:calc(50% + 13px);border:0;background:#0e0b0fb8;color:#f5e1be;font:400 clamp(14px,1.56cqw,20px)/1.2 var(--font-display);padding:3px 7px;text-shadow:0 1px 3px #000;box-shadow:none}
+#v-chelo .cosmic .pin:nth-child(7) b,#v-chelo .cosmic .pin:nth-child(5) b,#v-chelo .cosmic .pin:nth-child(3) b{top:auto;bottom:calc(50% + 14px)}
+#v-chelo .cosmic .pin:nth-child(2) b,#v-chelo .cosmic .pin:nth-child(1) b{left:calc(50% + 14px);top:50%;translate:0 -50%}
+#v-chelo .cosmic .pin:is(:hover,.lit,:focus-visible) i{box-shadow:0 0 0 2px #ffe2aa,0 0 0 8px #fff3,0 0 22px 10px #e8ad5b7d}
+#v-chelo .cosmic .pin:is(:hover,.lit,:focus-visible) b{color:#ffdc95;background:#141014}
+#v-chelo .cosmic .windrose{display:none}
+#v-chelo .inside .parchment{width:min(100cqw,177.777cqh);height:min(56.25cqw,100cqh)}
+#v-chelo .inside .parchment>img{mask-image:none}
+#v-chelo .back-space{position:absolute;z-index:4;top:18px;left:18px;padding:12px 16px;border:1px solid #ab88576b;background:#141212ef;border-radius:4px;color:#ecd1a3}
+#v-chelo .space-title{margin:24px 0 18px;padding:0 0 18px;border-bottom:1px solid var(--sep)}
+#v-chelo .space-title h2{margin:5px 0 6px}
+#v-chelo .space-title small{font:16px var(--type);color:var(--dust)}
+#v-chelo .record-body .overlay-value{border-left:2px solid #dfb46f;color:#e5c28c;padding:8px 12px;font:16px/1.45 var(--type);background:#dfb46f0c}
+#v-chelo .dive{background:#d7b379;color:#150f0c;padding:12px 16px;display:flex;justify-content:space-between;margin:0 0 18px;border-radius:4px}
+#v-chelo .dive:hover{background:#f1ce96}
+#v-chelo .folio-head{padding-top:12px}
+#v-chelo .folio-head h1{margin:6px 0 12px}
+#v-chelo .land-count{margin-top:12px}
+@container(max-width:720px){
+ #v-chelo .cosmic .parchment:not(.zoomed) .pin i{font:500 12px var(--type);width:25px;height:25px;background:#100e14;color:#ffdfac;border:1px solid #d5b379;box-shadow:0 2px 6px #000}
+ #v-chelo .cosmic .parchment:not(.zoomed) .pin{min-width:32px;min-height:32px}
+ #v-chelo .cosmic .parchment:not(.zoomed) .pin:nth-child(7){left:68%!important;top:9%!important}
+ #v-chelo .cosmic .parchment:not(.zoomed) .pin:nth-child(2){left:82%!important;top:24%!important}
+ #v-chelo .cosmic .parchment:not(.zoomed) .pin:nth-child(1){left:72%!important;top:39%!important}
+ #v-chelo .cosmic .parchment:not(.zoomed) .pin:nth-child(4){top:46%!important}
+ #v-chelo .cosmic .map-tools{top:auto;bottom:6px;left:6px;right:auto}
+ #v-chelo .back-space{top:5px;left:5px;padding:8px 12px}
+}
+@media(max-width:740px){
+ #v-chelo .folio-head{padding-top:8px}
+ #v-chelo .folio-head h1{margin:0 0 8px;font-size:23px}
+ #v-chelo .space-title{margin:16px 0 10px;padding-bottom:10px}
+ #v-chelo .space-title h2{font-size:26px}
+ #v-chelo .atlas-levels a{min-height:40px}
+}
+@media(max-height:700px){#v-chelo .folio-head>:is(a,span){display:none}}
+
+</style><div id="fog"></div><canvas id="fx"></canvas>
 <header class="top">
   <button class="iconbtn" id="menuBtn" aria-label="Открыть оглавление" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
   <a class="brand" href="#start">God Grave<b class="lg">: </b><span class="lg">Chronicles of Mist and Ash</span></a>
-  <nav class="topnav" aria-label="Быстрые разделы"><a href="#akkaunt" id="topAcc" class="topacc">Кабинет</a><a href="#stol">Стол</a><a href="#arena">Арена</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
+  <nav class="topnav" aria-label="Быстрые разделы"><a href="#akkaunt" id="topAcc" class="topacc">Кабинет</a><a href="#stol">Стол</a><a href="#arena">Арена</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#geroi" id="ggClasses">Классы</a><a href="#snaryazhenie">Арсенал</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>
     <input id="q" type="search" placeholder="Поиск по всему сайту" autocomplete="off" aria-label="Поиск по книге" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox">
@@ -1183,7 +1464,7 @@ html.is-cover #ambient{display:none!important}
     <div class="ring r1" id="ring1"></div>
     <div class="ring r2" id="ring2"></div>
   </div>
-  <div class="giant" id="giant">Хроники</div>
+  <div class="giant" id="giant" aria-hidden="true">Хроники</div>
 
   <div class="objects">
     <div class="obj active" data-i="0">
@@ -1192,28 +1473,29 @@ html.is-cover #ambient{display:none!important}
         <div class="bk-block"></div>
         <div class="bk-spine2"></div>
         <div class="bk-cover">
-          <span class="bk-frame"></span>
+          <svg class="foil" viewBox="0 0 280 394" aria-hidden="true">
+<defs><g id="ggFiligree"><path d="M12 95V12H95L76 18H27L18 27V76ZM22 67L45 22M22 45L67 22M22 22L47 47L54 40L63 47L47 63L40 54L47 47M28 34Q8 81 63 47M34 28Q81 8 47 63"/><circle cx="27" cy="27" r="4"/></g></defs>
+<use href="#ggFiligree"/><use href="#ggFiligree" transform="translate(280 0) scale(-1 1)"/><use href="#ggFiligree" transform="translate(0 394) scale(1 -1)"/><use href="#ggFiligree" transform="translate(280 394) scale(-1)"/>
+<path d="M140 25L147 43L140 61L133 43ZM140 61V91M87 49H193M104 54H176M140 302V331L146 341L140 351L134 341L140 331M90 341H134M146 341H190"/>
+<circle cx="140" cy="196" r="105"/><circle cx="140" cy="196" r="110" stroke-dasharray="1 4"/>
+</svg>
           <img src="images/lumar-games-logo.webp" alt="God Grave" width="512" height="512">
-          <span class="bk-sub">Chronicles of Mist and Ash</span>
+          <span class="bk-sub">КНИГА ПЕПЛА</span>
         </div>
       </div>
     </div>
 
     <div class="obj" data-i="1">
-      <div class="weapon">
-        <span class="waura"></span>
-        <img class="wimg on" id="wA" src="images/weapons/w033.webp" alt="Серп Тишины">
-        <img class="wimg" id="wB" src="images/weapons/w001.webp" alt="Последний Шёпот">
+      <div class="weapon"><span class="waura"></span>
+        <img class="wimg" id="wA" data-blade="0" src="images/relics/steel.png" alt="Серп Тишины">
+        <img class="wimg" id="wB" data-blade="1" src="images/relics/steel.png" alt="Последний Шёпот">
         <span class="wname" id="wname">Серп Тишины</span>
         <span class="wtier">Т5 · реликвия</span>
       </div>
     </div>
 
     <div class="obj" data-i="2">
-      <div class="map-frame">
-        <img src="images/atlas_world.webp" alt="Атлас земель" width="1024" height="640">
-        <span class="compass"></span>
-      </div>
+      <div class="relief"><canvas width="1200" height="960" id="ggRelief" role="img" aria-label="Горный рельеф девяти земель на бронзовой астролябии"></canvas></div>
     </div>
 
     <div class="obj" data-i="3">
@@ -1225,7 +1507,7 @@ html.is-cover #ambient{display:none!important}
     <div class="obj" data-i="4">
       <div class="deckwrap" id="deckwrap">
         <div class="sealcap" id="sealcap">ПЕЧАТЬ · МАСТЕР</div>
-        <div class="seals" id="seals"></div>
+        <div class="seals" id="seals"><svg aria-hidden="true" viewBox="0 0 970 760" style="position:absolute;inset:0;width:100%;height:100%"><polygon points="485.00,22.00 496.69,22.00 508.38,22.00 520.11,22.00 531.88,22.00 543.71,22.00 555.61,22.01 567.59,22.01 579.68,22.02 591.88,22.04 604.21,22.07 616.68,22.12 629.32,22.18 642.13,22.28 655.12,22.42 668.30,22.61 681.69,22.87 695.28,23.21 709.08,23.67 723.08,24.27 737.26,25.04 751.61,26.04 766.08,27.30 780.63,28.88 795.20,30.84 809.69,33.26 824.02,36.21 838.06,39.75 851.68,43.96 864.76,48.89 877.15,54.59 888.72,61.08 899.38,68.34 909.04,76.36 917.67,85.07 925.25,94.38 931.81,104.22 937.40,114.46 942.11,125.02 946.03,135.80 949.24,146.70 951.86,157.65 953.96,168.60 955.63,179.48 956.95,190.27 957.98,200.94 958.78,211.47 959.39,221.85 959.85,232.07 960.19,242.14 960.44,252.06 960.63,261.83 960.76,271.46 960.85,280.96 960.91,290.34 960.95,299.62 960.97,308.79 960.99,317.88 960.99,326.90 961.00,335.85 961.00,344.74 961.00,353.59 961.00,362.41 961.00,371.21 961.00,380.00 961.00,388.79 961.00,397.59 961.00,406.41 961.00,415.26 961.00,424.15 960.99,433.10 960.99,442.12 960.97,451.21 960.95,460.38 960.91,469.66 960.85,479.04 960.76,488.54 960.63,498.17 960.44,507.94 960.19,517.86 959.85,527.93 959.39,538.15 958.78,548.53 957.98,559.06 956.95,569.73 955.63,580.52 953.96,591.40 951.86,602.35 949.24,613.30 946.03,624.20 942.11,634.98 937.40,645.54 931.81,655.78 925.25,665.62 917.67,674.93 909.04,683.64 899.38,691.66 888.72,698.92 877.15,705.41 864.76,711.11 851.68,716.04 838.06,720.25 824.02,723.79 809.69,726.74 795.20,729.16 780.63,731.12 766.08,732.70 751.61,733.96 737.26,734.96 723.08,735.73 709.08,736.33 695.28,736.79 681.69,737.13 668.30,737.39 655.12,737.58 642.13,737.72 629.32,737.82 616.68,737.88 604.21,737.93 591.88,737.96 579.68,737.98 567.59,737.99 555.61,737.99 543.71,738.00 531.88,738.00 520.11,738.00 508.38,738.00 496.69,738.00 485.00,738.00 473.31,738.00 461.62,738.00 449.89,738.00 438.12,738.00 426.29,738.00 414.39,737.99 402.41,737.99 390.32,737.98 378.12,737.96 365.79,737.93 353.32,737.88 340.68,737.82 327.87,737.72 314.88,737.58 301.70,737.39 288.31,737.13 274.72,736.79 260.92,736.33 246.92,735.73 232.74,734.96 218.39,733.96 203.92,732.70 189.37,731.12 174.80,729.16 160.31,726.74 145.98,723.79 131.94,720.25 118.32,716.04 105.24,711.11 92.85,705.41 81.28,698.92 70.62,691.66 60.96,683.64 52.33,674.93 44.75,665.62 38.19,655.78 32.60,645.54 27.89,634.98 23.97,624.20 20.76,613.30 18.14,602.35 16.04,591.40 14.37,580.52 13.05,569.73 12.02,559.06 11.22,548.53 10.61,538.15 10.15,527.93 9.81,517.86 9.56,507.94 9.37,498.17 9.24,488.54 9.15,479.04 9.09,469.66 9.05,460.38 9.03,451.21 9.01,442.12 9.01,433.10 9.00,424.15 9.00,415.26 9.00,406.41 9.00,397.59 9.00,388.79 9.00,380.00 9.00,371.21 9.00,362.41 9.00,353.59 9.00,344.74 9.00,335.85 9.01,326.90 9.01,317.88 9.03,308.79 9.05,299.62 9.09,290.34 9.15,280.96 9.24,271.46 9.37,261.83 9.56,252.06 9.81,242.14 10.15,232.07 10.61,221.85 11.22,211.47 12.02,200.94 13.05,190.27 14.37,179.48 16.04,168.60 18.14,157.65 20.76,146.70 23.97,135.80 27.89,125.02 32.60,114.46 38.19,104.22 44.75,94.38 52.33,85.07 60.96,76.36 70.62,68.34 81.28,61.08 92.85,54.59 105.24,48.89 118.32,43.96 131.94,39.75 145.98,36.21 160.31,33.26 174.80,30.84 189.37,28.88 203.92,27.30 218.39,26.04 232.74,25.04 246.92,24.27 260.92,23.67 274.72,23.21 288.31,22.87 301.70,22.61 314.88,22.42 327.87,22.28 340.68,22.18 353.32,22.12 365.79,22.07 378.12,22.04 390.32,22.02 402.41,22.01 414.39,22.01 426.29,22.00 438.12,22.00 449.89,22.00 461.62,22.00 473.31,22.00" fill="none" stroke="#dcbe82" stroke-opacity=".46" stroke-width="1.5"/></svg></div>
         <div class="deckstack">
           <div class="cardback b2"></div>
           <div class="cardback b1"></div>
@@ -1242,7 +1524,7 @@ html.is-cover #ambient{display:none!important}
               <div class="eff"><span class="eico">△</span><div><em>1 МАНА</em><b>ЭФИР</b><small>ДУХОВНАЯ СТОРОНА</small><p>Заготовка. Триггер: враг атакует союзника. С(Воля): он получает Страх.</p></div></div>
             </div>
             <div class="cnote"><span>✦</span><p>Вне боя: <b>Подстроить</b> (Чутьё, +2). Мастер честно отвечает, не предаст ли тебя союзник или наниматель.</p></div>
-            <div class="cfoot"><span>ТЕРМИНЫ (3)</span><span>КРУПНЫЙ ВИД ↗</span></div>
+            <div class="cfoot"><button id="ggTerms">Термины (3)</button><button id="ggBig">Крупный вид ↗</button></div>
           </div>
         </div>
       </div>
@@ -1254,19 +1536,19 @@ html.is-cover #ambient{display:none!important}
 </div>
 
 <section class="hud">
-  <div class="hud-l" id="hudL">
+  <div class="hud-l" id="hudL" aria-live="polite">
     <span class="count" id="count">01 / 05</span>
     <h1 id="title">Книга пепла</h1>
     <p id="desc">Лор мира: девять земель, шесть эпох и Гробница Богов.</p>
   </div>
-  <div class="hud-r">
+  <div class="hud-r"><button id="ggPlay" aria-label="Приостановить смену сцен">Ⅱ</button>
     <a class="cta" id="go" href="#mir">Открыть мир <svg viewBox="0 0 17 10" fill="none"><path d="M0 5h14M11 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></a>
-    <div class="tabs" id="tabs" aria-label="Артефакты">
-      <button type="button" class="on" data-i="0">Книга</button>
-      <button type="button" data-i="1">Арсенал</button>
-      <button type="button" data-i="2">Атлас</button>
-      <button type="button" data-i="3">Бестиарий</button>
-      <button type="button" data-i="4">Колода</button>
+    <div class="tabs" role="group" id="tabs" aria-label="Артефакты">
+      <button type="button" class="on" data-i="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7Q8 3 2 5V19Q8 17 12 21Q16 17 22 19V5Q16 3 12 7V21M5 9L9 10M15 10L19 9M5 13L9 14"/></svg>Книга</button>
+      <button type="button" data-i="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 16L4 20M4 13L11 20M7 15L17 4L22 2L20 8L10 18M3 19L5 21M13 11L19 5"/></svg>Арсенал</button>
+      <button type="button" data-i="2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6L9 3L15 6L22 3V18L15 21L9 18L2 21ZM9 3V18M15 6V21M4 11L7 9M17 15L20 12"/></svg>Атлас</button>
+      <button type="button" data-i="3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 16C0 13 3 4 12 4S24 13 18 16L17 21H7ZM5 8L2 2L9 5M19 8L22 2L15 5M7 11L10 12L9 14L7 13ZM17 11L14 12L15 14L17 13ZM10 18V21M14 18V21"/></svg>Бестиарий</button>
+      <button type="button" data-i="4"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H20V20H7ZM4 6L2 7L5 22L15 21M13.5 7L17 11.5L13.5 16L10 11.5Z"/></svg>Колода</button>
     </div>
   </div>
 </section>
@@ -1674,13 +1956,13 @@ html.is-cover #ambient{display:none!important}
 <p>Тело Бога огромно. Обитаемый мир это несколько областей на нём, и каждая размером с созвездие. В каждой области тысячи миров: планеты-органы, пояса осколков, спутники, станции у тёплых звёзд, континенты на костях титана. Космос не кончается, и новые порты открывают каждый век.</p>
 <p>Ниже описан не один мир, а <strong>главный мир каждой области и её характер</strong>: самую яркую деталь, по которой область узнают. Всё остальное придумывает Мастер, и любой мир, какой ему понадобится, найдёт себе место в какой-нибудь области. Миры связаны дорогами (в конце раздела). Наложение у каждой области своё: от 10% в Бельме до 99% в Разломе, и ниже оно указано у каждой земли.</p>
 <div class="map-card" style="margin:22px 0;padding:0;overflow:hidden">
-<a href="#chelo" onclick="showView('chelo');return false" style="display:block;text-decoration:none" aria-label="Открыть интерактивную карту Бога и территорий">
-<img src="images/atlas_skull.webp" alt="Карта Бога и территорий" loading="lazy" style="display:block;width:100%;height:auto;max-height:520px;object-fit:cover">
+<a href="#chelo" style="display:block;text-decoration:none" aria-label="Открыть интерактивную карту Бога и территорий">
+<img src="images/cosmos/universe.webp" alt="Вселенная Тела Бога" loading="lazy" style="display:block;width:100%;height:auto;max-height:520px;object-fit:cover">
 </a>
 <div style="padding:16px 18px">
-<p style="margin:0 0 10px"><strong>Карта Бога и территорий.</strong> Нажмите на изображение, чтобы открыть интерактивный атлас: наведите на область, затем откройте её описание, города, народы, ресурсы и опасности.</p>
-<p style="margin:0;color:var(--muted)">Верхний Лик · Западное Око · Восточное Око · Становая Гряда · Нижние Копи · Выдох · Жилы · Зубчатое Окружье · Разлом</p>
-<p style="margin:12px 0 0"><a class="btn" href="#chelo" onclick="showView('chelo');return false">Открыть карту Бога и территорий</a></p>
+<p style="margin:0 0 10px"><strong>Атлас Тела.</strong> Откройте область, чтобы увидеть её миры. В Челе доступна отдельная карта девяти земель.</p>
+<p style="margin:0;color:var(--muted)">Горн · Бельмо · Становая Гряда · Нижние Копи · Выдох · Жилы · Чело · Разлом</p>
+<p style="margin:12px 0 0"><a class="btn" href="#chelo">Открыть атлас Тела</a></p>
 </div>
 </div>
 <h4 id="hroniki-35">Горн</h4>
@@ -9397,90 +9679,162 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
 </section>
 
 <section class="view" id="v-chelo" data-view="chelo" hidden>
-<header class="vhead" style="background:linear-gradient(180deg,rgba(11,10,13,.6) 0%,rgba(11,10,13,.95) 100%);padding:0">
-  <div style="position:relative;width:100%;overflow:hidden;max-height:500px">
-    <img src="images/atlas_skull.webp" alt="Череп Мёртвого Бога" style="width:100%;height:auto;display:block">
-    <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(11,10,13,.95) 0%,rgba(11,10,13,0) 100%);padding:80px 18px 28px">
-      <p class="eyebrow">Атлас мира</p>
-      <h1 style="font-size:clamp(42px,7vw,68px);margin:0 0 8px">Атлас</h1>
-      <p style="max-width:700px;color:var(--fg);font:16px var(--font-body);margin:0">Наведите курсор на регион тела Бога, чтобы узнать его название. Нажмите, чтобы открыть полную информацию.</p>
+<div class="landbook wide">
+  <div class="terrain" role="region" aria-label="Интерактивная карта Чело">
+    <div class="parchment">
+      <img src="images/cosmos/universe.webp" alt="Чело. Два Ока по сторонам Становой Гряды, Верхний Лик на севере, Жилы на юге" width="1536" height="1024" loading="lazy" draggable="false">
+      <div class="landmarks"></div>
+    </div>
+    <a class="back-space" hidden href="#chelo">‹ &nbsp; Вся вселенная</a><div class="map-tools">
+      <button data-tool="expand" aria-label="Развернуть карту" title="Развернуть карту"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+      <button data-tool="labels" aria-label="Скрыть метки" title="Скрыть метки" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg></button>
+    </div>
+    <div class="map-scale">
+      <button data-tool="out" title="Отдалить" aria-label="Отдалить">−</button>
+      <button data-tool="reset" title="Показать всю карту" aria-label="Показать всю карту">100%</button>
+      <button data-tool="in" title="Приблизить" aria-label="Приблизить">+</button>
+    </div>
+    <div class="windrose" aria-hidden="true">С<svg viewBox="-50 -50 100 100"><circle r="33"/><circle r="38" stroke-dasharray="1 4"/><path d="M0 -49L8 -8 48 0 8 8 0 48 -8 8 -48 0 -8 -8Z"/><path fill="currentColor" d="M0 -49L0 0 -8 -8ZM48 0H0L8 -8ZM0 48V0L8 8ZM-48 0H0L-8 8Z"/></svg></div>
+  </div>
+  <div class="folio" role="region" aria-label="Справочник земель">
+    <nav class="atlas-levels" aria-label="Уровень карты"><a href="#chelo">Вселенная</a><a href="#chelo/local">Земли Чела</a></nav><div class="directory">
+      <div class="folio-head">
+        <a href="#mir">‹ &nbsp; Мир</a><span>Тело Бога</span>
+        <h1>Атлас Чело</h1>
+        <div class="land-query"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+        <input type="search" placeholder="Земля, город, народ, ресурс…" aria-label="Поиск по атласу" autocomplete="off"></div>
+        <div class="land-count" role="status"></div>
+      </div>
+      <div class="land-list"></div>
+    </div>
+    <div class="record" hidden>
+      <div class="record-nav"><a href="#chelo">‹ &nbsp; Все земли</a><button data-tool="link">Ссылка</button><button data-tool="prev" aria-label="Предыдущая земля">‹</button><button data-tool="next" aria-label="Следующая земля">›</button></div>
+      <div class="record-body" tabindex="0"></div>
     </div>
   </div>
-</header><figure class="wide"><img class="atlas-map" src="images/atlas_world.webp" alt="Атлас Тела" loading="lazy"></figure>
-<nav class="crumbs" style="max-width:1100px;margin:14px auto 0;padding:0 18px" aria-label="Путь"><a href="#mir">Мир</a><span>›</span><b>Тело Бога</b><span>›</span><b>Атлас</b></nav>
-
-<style>
-.atlas-wrap{max-width:1100px;margin:auto;padding:18px}
-.atlas-map-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);margin:16px 0}
-.atlas-svg{width:100%;height:auto;display:block}
-.atlas-region{fill:rgba(184,160,106,.06);stroke:rgba(154,122,138,.4);stroke-width:2;cursor:pointer;transition:all .25s}
-.atlas-region:hover{fill:rgba(184,160,106,.2);stroke:rgba(184,160,106,.8);stroke-width:3}
-.atlas-region.active{fill:rgba(154,122,138,.25);stroke:#b8a06a;stroke-width:3}
-.atlas-tooltip{position:fixed;pointer-events:none;background:rgba(11,10,13,.93);border:1px solid #b8a06a;color:#b8a06a;padding:6px 14px;border-radius:6px;font:13px var(--font-ui);opacity:0;transition:opacity .15s;z-index:100;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.5)}
-.atlas-tooltip.show{opacity:1}
-.atlas-detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin:16px 0;animation:fadeIn .35s ease}
-.atlas-detail h2{font:30px var(--font-display);color:#b8a06a;margin:0 0 12px}
-.atlas-detail h3{font:18px var(--font-display);color:#9a7a8a;margin:22px 0 8px}
-.atlas-detail p{font:15px var(--font-body);color:var(--fg);line-height:1.65;margin:0 0 10px}
-.atlas-detail ul{font:15px var(--font-body);color:var(--fg);line-height:1.65;margin:0 0 10px;padding-left:20px}
-.atlas-detail li{margin-bottom:6px}
-.atlas-detail .back{display:inline-block;background:var(--surface2);border:1px solid var(--line);color:var(--fg);padding:8px 18px;border-radius:6px;cursor:pointer;font:13px var(--font-ui);margin-bottom:18px;transition:.15s}
-.atlas-detail .back:hover{border-color:#b8a06a;color:#b8a06a}
-.atlas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
-.atlas-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px}
-.atlas-card h4{font:14px var(--font-ui);color:#b8a06a;margin:0 0 6px;text-transform:uppercase;letter-spacing:.08em}
-.atlas-card p{font:14px var(--font-body);color:var(--fg);margin:0;line-height:1.55}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-</style>
-
-<div class="atlas-wrap">
-  <div class="atlas-map-wrap" id="atlas-map-wrap">
-    <svg viewBox="0 0 1400 933" class="atlas-svg" id="atlas-svg" preserveAspectRatio="xMidYMid slice">
-      <image href="images/atlas_skull.webp" width="1400" height="933" preserveAspectRatio="xMidYMid slice"/>
-
-      <!-- Верхний Лик — лоб черепа -->
-      <path id="reg-lik" class="atlas-region" data-region="lik" 
-        d="M 520,50 Q 700,20 880,50 Q 950,120 920,220 Q 850,260 700,240 Q 550,260 480,220 Q 450,120 520,50 Z"/>
-
-      <!-- Западное Око — левая глазница -->
-      <path id="reg-westeye" class="atlas-region" data-region="westeye"
-        d="M 540,260 Q 640,230 700,280 Q 720,360 660,400 Q 560,380 520,320 Q 500,280 540,260 Z"/>
-
-      <!-- Восточное Око — правая глазница -->
-      <path id="reg-easteye" class="atlas-region" data-region="easteye"
-        d="M 700,280 Q 760,230 860,260 Q 900,280 880,320 Q 840,380 740,400 Q 680,360 700,280 Z"/>
-
-      <!-- Становая Гряда — переносье/нос -->
-      <path id="reg-spine" class="atlas-region" data-region="spine"
-        d="M 620,400 Q 700,380 780,400 Q 820,460 780,540 Q 700,560 620,540 Q 580,460 620,400 Z"/>
-
-      <!-- Нижние Копи — нижняя челюсть/зубы слева -->
-      <path id="reg-mines" class="atlas-region" data-region="mines"
-        d="M 420,500 Q 520,480 580,540 Q 560,640 480,720 Q 380,680 360,600 Q 350,540 420,500 Z"/>
-
-      <!-- Выдох — рот/горло -->
-      <path id="reg-breath" class="atlas-region" data-region="breath"
-        d="M 580,560 Q 700,540 820,560 Q 880,640 840,740 Q 700,780 560,740 Q 520,640 580,560 Z"/>
-
-      <!-- Жилы — шея/нижняя часть -->
-      <path id="reg-veins" class="atlas-region" data-region="veins"
-        d="M 480,720 Q 700,700 920,720 Q 1000,800 940,900 Q 700,930 460,900 Q 400,800 480,720 Z"/>
-
-      <!-- Зубчатое Окружье — правый бок/висок -->
-      <path id="reg-teeth" class="atlas-region" data-region="teeth"
-        d="M 920,220 Q 1020,200 1080,280 Q 1100,380 1040,460 Q 940,420 900,340 Q 880,280 920,220 Z"/>
-
-      <!-- Разлом — центральная трещина -->
-      <path id="reg-rift" class="atlas-region" data-region="rift"
-        d="M 660,420 Q 700,400 740,420 Q 760,500 720,580 Q 680,600 640,540 Q 620,480 660,420 Z"/>
-    </svg>
-    <div id="atlas-tooltip" class="atlas-tooltip"></div>
-  </div>
-
-  <div id="atlas-detail"></div>
 </div>
 
-<script>
+<style>html.is-atlas .shell{display:block;max-width:none;margin-inline:-16px}
+html.is-atlas main{max-width:none;padding:0}
+html.is-atlas #menuBtn{display:grid}
+html.is-atlas .brand .lg{display:none}
+html.is-atlas .side{position:fixed;z-index:85;top:calc(var(--header-h) + env(safe-area-inset-top,0px));left:0;bottom:0;background:var(--bg);width:min(340px,89vw);padding:16px;visibility:hidden;transform:translateX(-105%)}
+html.is-atlas body.menu .side{visibility:visible;transform:none}
+html.is-atlas body.menu .scrim{display:block;position:fixed;inset:0;background:#0009;z-index:70}
+html.is-atlas #fx,html.is-atlas #fog,html.is-atlas #toTop{display:none!important}
+#v-chelo{max-width:none;margin:0;padding:0}
+#v-chelo [hidden]{display:none!important}
+.landbook{--g:#e1bd80;--sep:#b6946536;--ink:#f2e7d3;--dust:#c2b5a7;--type:var(--font-ui);height:calc(100dvh - var(--header-h) - env(safe-area-inset-top,0px));display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,28vw,460px);background:#100f10;color:var(--ink);font:400 16px/1.5 var(--font-body);isolation:isolate}
+.landbook button,.landbook a{color:inherit;cursor:pointer;background:none;text-decoration:none;border:0;font:500 15px var(--type);padding:0}
+.landbook button:focus-visible,.landbook a:focus-visible,.landbook input:focus-visible{outline:2px solid #ffdc97;outline-offset:-2px}
+.landbook svg{display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;width:20px}
+.landbook .terrain{position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;container-type:size;background:#0d1010}
+.landbook .terrain:before{content:"";position:absolute;inset:-30px;background:url(images/chelo.png) center/cover;filter:blur(19px) brightness(.29)}
+.landbook .terrain:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 80px 12px #080708a8;pointer-events:none}
+.landbook .parchment{position:absolute;inset:0;margin:auto;width:min(100cqw,150cqh);height:min(66.6667cqw,100cqh);transform-origin:center;will-change:transform}
+.landbook .parchment>img{display:block;width:100%;height:100%;max-width:none;filter:saturate(.8) brightness(.88);pointer-events:none}
+.landbook .pin{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:44px;min-height:44px;transform:translate(-50%,-50%) scale(var(--inv,1));white-space:nowrap;outline-offset:3px;touch-action:none}
+.landbook .pin i,.landbook .land-index{font:500 13px var(--type);letter-spacing:.04em;color:#e5c48f;font-style:normal}
+.landbook .pin i{display:grid;place-items:center;position:absolute;top:50%;left:50%;translate:-50% -50%;width:29px;height:29px;border:1px solid #e3c28b;border-radius:50%;background:#151314;box-shadow:0 0 0 3px #100d0bc7,0 3px 14px #000;line-height:1}
+.landbook .pin b{position:absolute;top:calc(50% + 19px);font:500 clamp(13px,1.55cqw,18px)/1.15 var(--type);padding:4px 9px;border-radius:3px;color:#ffefd6;text-shadow:0 1px 3px black;background:#100e0ded;border:1px solid #bb92564d;box-shadow:0 3px 10px #0006}
+.landbook .pin:is(:hover,:focus-visible,.lit,[aria-current]){z-index:3}
+.landbook .pin:is(:hover,:focus-visible,.lit,[aria-current]) i{background:#e2bf83;color:#1b1009;box-shadow:0 0 0 3px #160e0b,0 0 0 4px #f4cd81,0 0 32px 8px #fba93f99}
+.landbook .pin:is(:hover,:focus-visible,.lit,[aria-current]) b{border-color:var(--g);color:#ffe5ac}
+.landbook .pin.dim{opacity:.42}
+.landbook .pin.dim:hover{opacity:1}
+.landbook .map-tools,.landbook .map-scale{position:absolute;right:18px;display:flex;background:#141212f0;border:1px solid #ab88576b;border-radius:5px;box-shadow:0 4px 14px #0007;z-index:4}
+.landbook .map-tools{top:18px}
+.landbook .map-scale{bottom:18px}
+.landbook .map-tools button,.landbook .map-scale button,.landbook .record-nav button{min-width:44px;height:44px;display:grid;place-items:center;color:var(--g);font-size:23px}
+.landbook button[data-tool=reset],.landbook button[data-tool=link]{font-size:14px;padding:0 10px}
+.landbook .map-tools button+button,.landbook .map-scale button+button{border-left:1px solid var(--sep)}
+.landbook button:disabled{opacity:.42;cursor:default}
+.landbook button:not(:disabled):hover,.landbook button[aria-pressed=false]{background-color:#debd831c}
+.landbook .windrose{position:absolute;bottom:20px;left:20px;color:#e3c08a;text-align:center;text-shadow:0 2px 3px black;pointer-events:none;font:14px var(--font-display);filter:drop-shadow(0 1px 3px #000)}
+.landbook .windrose svg{width:64px;stroke-width:1}
+.landbook .folio{min-height:0;position:relative;background:linear-gradient(155deg,#241e1b 0,#151316 35%,#110f11);border-left:1px solid #b9925766;box-shadow:-10px 0 36px #0005}
+.landbook :is(.record,.directory){height:100%;display:flex;flex-direction:column}
+.landbook .folio-head{padding:clamp(16px,3vh,36px) 24px 0}
+.landbook .folio-head>a,.landbook .folio-head>span,.landbook .land-count,.landbook .record-nav a,.landbook .kicker{font:500 12px var(--type);letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
+.landbook .folio-head>span{border-left:1px solid #aa936b73;margin-left:12px;padding-left:12px;color:var(--dust)}
+.landbook h1,.landbook h2{color:var(--ink);font:400 clamp(30px,2.7vw,46px)/1.12 var(--font-display);padding:0;border:0;margin:10px 0 18px;text-shadow:none}
+.landbook .land-query{position:relative}
+.landbook .land-query svg{position:absolute;left:13px;top:13px;color:var(--g);width:18px}
+.landbook .land-query input{background:#0d0b0cc9;width:100%;border:1px solid #826e516b;border-radius:4px;color:var(--ink);height:44px;padding:0 10px 0 42px;font:400 16px var(--type);color-scheme:dark}
+.landbook .land-query input::placeholder{color:#b4a99e}
+.landbook .land-count{margin:18px 0 8px;display:flex;align-items:center;gap:12px}
+.landbook .land-count:after{content:"";height:1px;flex:1;background:var(--sep)}
+.landbook .land-list,.landbook .record-body{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#776042 transparent;overscroll-behavior:contain}
+.landbook .land-list{padding:0 16px 14px;flex:1;display:flex;flex-direction:column}
+.landbook .land-row{display:flex;flex:1 0 auto;align-items:center;gap:12px;padding:7px 8px;min-height:52px;max-height:86px;border-bottom:1px solid var(--sep)}
+.landbook .land-row:is(:hover,:focus-visible,.lit){background:#c9a77115}
+.landbook .land-row:after{content:"›";margin-left:auto;color:var(--g);font:22px Georgia}
+.landbook .land-photo{flex:none;width:clamp(36px,5vh,54px);aspect-ratio:1;border:1px solid #b7975a9c;box-shadow:inset 0 0 6px #000b;border-radius:50%;background-image:url(images/chelo.png);background-size:680% auto}
+.landbook .land-row strong{display:block;font:400 clamp(16px,1.27vw,21px)/1.15 var(--font-display);color:var(--ink)}
+.landbook .land-row small{display:block;font:400 14px/1.15 var(--type);margin-top:4px;color:var(--dust)}
+.landbook .land-row mark{background:#70532e;color:#ffe4ad}
+.landbook .empty-land{padding:18px 8px;color:var(--dust)}
+.landbook .empty-land button{color:var(--g);display:block;height:44px}
+.landbook .record-nav{display:flex;align-items:center;gap:4px;padding:6px 12px 6px 22px;border-bottom:1px solid var(--sep)}
+.landbook .record-nav a{margin-right:auto;display:flex;align-items:center;min-height:44px}
+.landbook .record-nav button+button{border-left:1px solid var(--sep)}
+.landbook .record-body{padding:0 24px 32px;flex:1;overflow-wrap:anywhere}
+.landbook .region-title{margin:0 -24px 16px;min-height:162px;padding:38px 24px 16px;display:flex;flex-direction:column;justify-content:flex-end;background-image:linear-gradient(#12101538,#110e10ef 82%),url(images/chelo.png);background-size:cover,290% auto;text-shadow:0 1px 5px #000}
+.landbook .region-title h2{font-size:clamp(27px,2.2vw,37px);margin:7px 0}
+.landbook .region-title small{font:16px/1.3 var(--type);color:#d6c6b1}
+.landbook .record-body p{margin:0 0 16px;color:#e1d6c5;font:400 16px/1.55 var(--font-body)}
+.landbook .record-body h3,.landbook .record-body summary{font:600 15px var(--type);color:var(--g);letter-spacing:.08em;text-transform:uppercase;border:0;margin:0 0 6px;padding:0}
+.landbook .record-body .danger{color:#e6a18b}
+.landbook .record-body details{border:0;border-top:1px solid var(--sep);background:transparent;padding:0;margin:0;border-radius:0}
+.landbook .record-body summary{cursor:pointer;padding:14px 0;margin:0}
+.landbook .record-body b{color:#f4cd90}
+.landbook .record-body input{width:100%;color:var(--ink);background:#171315}
+.landbook.big{grid-template-columns:1fr;grid-template-rows:1fr}
+.landbook.big .folio{display:none}
+.landbook.big button[data-tool=expand]{background:#76583b}
+@container(max-width:720px){.landbook .parchment:not(.zoomed) .pin b{display:none}}
+@media(max-width:960px) and (orientation:portrait), (max-width:740px){
+.landbook:not(.big){grid-template-columns:100%;grid-template-rows:clamp(208px,70vw,44dvh) minmax(0,1fr)}
+.landbook .folio{border:0;border-top:1px solid #a68a58}
+.landbook .folio-head{padding:12px 16px 0}
+.landbook .folio-head>a,.landbook .folio-head>span{display:none}
+.landbook h1{font-size:26px;margin:0 0 10px}
+.landbook .land-count{margin:10px 0 4px}
+.landbook .map-tools{top:5px;right:5px}
+.landbook .map-scale{bottom:5px;right:5px}
+.landbook .windrose{display:none}
+.landbook .map-tools button,.landbook .map-scale button{height:40px;min-width:40px}
+.landbook .map-scale button[data-tool=reset]{font-size:12px;padding:0 4px}
+.landbook .land-list{padding:0 10px 12px}
+.landbook .land-row{min-height:58px}
+.landbook .record-body{padding:0 18px 24px}
+.landbook .region-title{margin:0 -18px 14px;padding:16px 18px;min-height:112px}
+.landbook .record-nav{padding:0 10px 0 16px}
+.landbook .pin i{width:26px;height:26px}
+.landbook .terrain:after{box-shadow:inset 0 0 24px #0007}
+}
+@media(max-height:550px) and (orientation:landscape){
+.landbook:not(.big){grid-template-columns:minmax(0,1fr) 285px;grid-template-rows:100%}
+.landbook .folio-head{padding:8px 12px 0}.landbook .folio-head>*:not(.land-query,.land-count){display:none}
+.landbook .land-count{margin:6px 0}.landbook .land-row{gap:7px}.landbook .record-nav{padding:0 4px}
+.landbook .windrose{display:none}
+}
+@media(max-height:700px) and (orientation:portrait){.landbook:not(.big){grid-template-rows:36dvh minmax(0,1fr)}}
+
+#v-chelo>.landbook{max-width:none;width:100%}.landbook .land-row small{overflow-wrap:anywhere}.landbook .land-row:has(mark){max-height:none}.landbook .region-title{min-height:195px}.landbook .record-nav button[data-tool=link]{letter-spacing:.02em}@media(max-width:740px){.landbook .region-title{min-height:158px}}
+.landbook .region-title{position:relative}
+.landbook .see-land{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;background:#171312ce;color:#ffe2af;border:1px solid #d5b17b66;border-radius:4px}
+#v-chelo .land-gallery{padding:0;margin:auto;max-width:min(96vw,1200px);max-height:96dvh;background:#171416;color:#f1ddba;border:1px solid #8e734d;border-radius:5px}
+.land-gallery::backdrop{background:#050305ed}
+.land-gallery img{display:block;width:min(95vw,1160px);height:auto;max-height:calc(95dvh - 60px);object-fit:contain}
+.land-gallery div{display:flex;align-items:center;justify-content:space-between;font:500 clamp(15px,2vw,22px) var(--font-ui)}
+.land-gallery button{cursor:pointer;background:#181416de;color:#f0d4a0;border:0;width:48px;height:48px;font:26px Georgia}
+.land-gallery>button{position:absolute;right:6px;top:6px;border-radius:4px}
+.land-gallery button:hover{background:#422f1e}
+@media(max-width:740px) and (max-height:510px){.landbook:has(.land-query input:focus){grid-template-rows:0 100%}}
+@media(max-width:740px){.landbook .land-query input{font-size:16px}.landbook .record-nav button[data-tool=link]{max-width:90px}}
+#v-chelo .land-gallery.wide{width:min(95vw,1160px);overflow:hidden}#v-chelo .land-gallery img{width:100%;max-width:100%;object-fit:contain} .landbook .land-row small{word-break:normal} .landbook .land-row span:nth-child(3){min-width:0} .landbook .pin:focus-visible{border-radius:50%} .landbook .land-row:focus-visible{outline-offset:-2px}
+</style><script>
 (function(){
   const REGIONS = {
     lik: {
@@ -9584,105 +9938,301 @@ document.getElementById('e-btn').addEventListener('click',()=>ENC.generate());
     }
   };
 
-  const svg = document.getElementById('atlas-svg');
-  const tooltip = document.getElementById('atlas-tooltip');
-  const detail = document.getElementById('atlas-detail');
-  const regions = svg.querySelectorAll('.atlas-region');
+const root=document.querySelector('#v-chelo');
+const el=q=>root.querySelector(q);
+const book=el('.landbook'),stage=el('.terrain'),paper=el('.parchment'),pins=el('.landmarks');
+const directory=el('.directory'),list=el('.land-list'),search=el('.land-query input'),record=el('.record'),body=el('.record-body');
+const tool=k=>el('[data-tool="'+k+'"]');
 
-  regions.forEach(r => {
-    r.addEventListener('mouseenter', e => {
-      const key = r.dataset.region;
-      const info = REGIONS[key];
-      if (!info) return;
-      tooltip.textContent = info.name;
-      tooltip.classList.add('show');
-    });
-    r.addEventListener('mousemove', e => {
-      tooltip.style.left = (e.clientX + 14) + 'px';
-      tooltip.style.top = (e.clientY + 10) + 'px';
-    });
-    r.addEventListener('mouseleave', () => {
-      tooltip.classList.remove('show');
-    });
+const localCoords=[[51,11],[31,30],[68,30],[44,41],[23,56],[47,65],[49,84],[83,53],[60,49]];
+const fields={cities:'Города',peoples:'Народы',faiths:'Веры'};
+const localShort=['Северные земли','Море туманов','Чёрная чаша','Центральный хребет','Рудный край','Пепельная степь','Речные долины','Острова-зубы','Нестабильные Швы'];
+const norm=s=>s.toLowerCase().replaceAll('ё','е').trim();
+const num=i=>String(i+1).padStart(2,'0');
+let active=-1,scale=1,tx=0,ty=0,lastScroll=0,linkTimer;
+const UNIVERSE={"horn": {"name": "Горн", "subtitle": "Сердце Бога", "desc": "Сердце Бога, планета-очаг. Снаружи холодное, в глубине ещё тёплое.", "level": "Наложение около 45%.", "people": "Живут угары, паломники, культы тепла.", "secret": "Иногда Горн вздрагивает. Не бьётся, а именно вздрагивает, будто хочет вспомнить, как это делается. Угары называют это чудом. Круг называет это остаточной реакцией. Паломники приходят в дни вздрагиваний и стоят, приложив ладони к камню, пока не затекут руки.", "worlds": "угольные планеты с живыми очагами, города вокруг тёплых камней, паломнические луны, мёртвые миры, по которым однажды прошла волна от вздрагивания."}, "belmo": {"name": "Бельмо", "subtitle": "Око Бога", "desc": "Око Бога, планета-линза. Гладкое, прозрачное и холодное, оно отражает свет, которого нет.", "level": "Наложение около 10%.", "people": "Живут бельмари, астрономы, стеклодувы, хрустальные.", "secret": "В глубине Бельма видно небо, которого нет: звёзды, которые не светят, планеты, которых нет на картах. Бельмари считают это отражением Души. Артель считает это искажением линзы. Проверить не получается: чтобы заглянуть на дно, надо спуститься в мутный лёд, а оттуда возвращались не все.", "worlds": "ледяные миры-линзы, обсерватории на орбитах, библиотеки хрустальных, порты бельмарей, торгующие картами."}, "range": {"name": "Становая Гряда", "subtitle": "Хребет Бога", "desc": "Хребет Бога, горная цепь на спине титана. Камень тёплый изнутри и холодный снаружи.", "level": "Наложение около 30%, по ночам до 50%.", "people": "Живут костари, Орден Негасимых, паломники.", "secret": "В некоторые ночи позвонки шевелятся. Чуть-чуть, на ширину пальца, но достаточно, чтобы заметили. Костари считают, что Бог помнит движение. Орден считает это опасным и запретил ночевать у Гряды. Почему запретил, не говорит.", "worlds": "горные миры, цепочки осколков вдоль хребта, крепости-перевалы, кладбища-костницы."}, "pit": {"name": "Нижние Копи", "subtitle": "Рудный край", "desc": "Печень Бога, рудный край. Тёмный, тёплый, богатый.", "level": "Наложение около 20%, в глубоких жилах кое-где до нуля.", "people": "Живут жильцы, Артель, Искровка, безголосые.", "secret": "На самой глубине тепло, хотя жара Тела там уже нет. Воздух вдруг становится тёплым, как дыхание. Жильцы считают это кровью Бога. Артель называет это аномалией. Искровка копает дальше: если там тепло, там может быть искра.", "worlds": "рудные миры, шахтные станции, плавильни Артели, нулевые глубины, где живут безголосые."}, "wind": {"name": "Выдох", "subtitle": "Лёгкие Бога", "desc": "Лёгкие Бога, пепельная степь. Серая, сухая, ветреная.", "level": "Наложение около 30%, во время бури до 60%.", "people": "Живут золяне, Дом Вдов, кочевники.", "secret": "Бури шепчут слова на языке, которого нет. Не на языке людей, не на языке Спиритов, не на языке рукотворных. Золяне записывают услышанное и не понимают его. Вдовы уверены, что это голос Ворха.", "worlds": "пустоши под вечной бурей, кочевые флотилии золян, сухие порты, миры, где ветер до сих пор что-то повторяет."}, "flow": {"name": "Жилы", "subtitle": "Речные миры", "desc": "Вены Бога, речной край. Тёмная вода, тёплые берега, плодородная земля.", "level": "Наложение около 30%, в дни разворота до 55%.", "people": "Живут жильцы, Вольница, торговцы.", "secret": "Одна река раз в год течёт вспять. На день, не дольше. Жильцы говорят, что это Бог дышит. Вольница говорит, что это Шов открывается. Куда река течёт в этот день, никто не проследил.", "worlds": "водные миры, речные города, плавучие рынки, перекрёстки торговых дорог."}, "citadel": {"name": "Чело", "subtitle": "Плато-крепость", "desc": "Череп Бога, плато-крепость. Костяное, твёрдое, пустое внутри.", "level": "Наложение около 60%.", "people": "Живёт Судная Палата, паладины Ноэмы, паломники.", "secret": "Изнутри слышно суд без слов: голоса, которые констатируют, а не спрашивают. Палата считает, что это Туамари. Круг считает, что это эхо последней мысли Бога. Кого именно судят, неизвестно.", "worlds": "миры-цитадели, судные станции, кладбищенские миры, где мёртвые ждут приговора."}, "seam": {"name": "Разлом", "subtitle": "Граница Тела и Души", "desc": "Место, где Швы разошлись шире всего, граница между Телом и Душой. Тонкий, зыбкий, опасный.", "level": "Наложение от 80 до 99%.", "people": "Живут Спириты во плоти, безумцы, паломники, стежники.", "secret": "Там можно встретить себя, но не двойника и не копию, а того, кто не случился. Стежники считают это испытанием. Круг считает это доказательством, что Швы не трещины, а двери. Вернуться, чтобы подтвердить, никто не вернулся.", "worlds": "обломки миров, сросшиеся с обрывками Духовного Плана, парящие храмы, места, где Спириты ходят во плоти."}};const ROADS="\n<p>Между мирами ходят корабли, и дорог у них три.</p>\n<p><strong>По Жилам.</strong> Это остатки токов, которыми Тело когда-то гоняло свою кровь между областями. Идти по ним долго, зато безопасно: по Жилам возят грузы жильцы и берут за провоз пошлину. Большая часть торговли идёт здесь.</p>\n<p><strong>Через Швы.</strong> Короче в несколько раз, и опаснее во столько же. Наложение на таком пути скачет, Спириты на борту то проступают, то пропадают, магия капризничает. Корабли водят стежники, и в каждом порту рассказывают, сколько кораблей в Швах не вернулось.</p>\n<p><strong>Тропами Выдоха.</strong> Пепельные бури несут корабли, как ветер несёт парус. Быстро, но бури шепчут, и экипажи иногда сходят на берег другими людьми. Здесь ходят золяне и те, кому нечего терять.</p>\n<p>Порты стоят там, где дороги пересекаются. Артель строит верфи, жильцы возят, Вольница нанимается охранять караваны, Судная Палата берёт пошлину за перевозку мёртвых. Расплачиваются Прахом.</p>\n";const universeCoords=[[68.4, 34], [78, 21], [48, 45], [58.7, 41.3], [61, 28], [32, 65], [73.8, 12], [44, 66]];
+const cosmos=Object.entries(UNIVERSE);
+const local=Object.entries(REGIONS);
+let cosmic=true, entries=cosmos, pinList=[], coords=universeCoords,short=cosmos.map(([,r])=>r.subtitle);
+const photo=key=>'images/'+(UNIVERSE[key]?'cosmos/':'chelo/')+key+'.webp';
+const overview=()=>cosmic?'#chelo':'#chelo/local';
+const globalMap='images/cosmos/universe.webp';
+const levels=el('.atlas-levels');
+let savedSearch=null,worldZoom=[1,0,0];
+function switchChart(next){
+ cosmic=next;
+ entries=cosmic?cosmos:local;
+ coords=cosmic?universeCoords:localCoords;
+ short=cosmic?cosmos.map(([,r])=>r.subtitle):localShort;
+ book.classList.toggle('cosmic',cosmic);
+ el('.folio-head h1').textContent=cosmic?'Атлас Тела':'Атлас Чело';
+ el('.folio-head>span').textContent=cosmic?'Вселенная':'Тело Бога';
+ el('.record-nav a').href=overview();
+ el('.record-nav a').textContent=cosmic?'‹  Все области':'‹  Все земли';
+ search.placeholder=cosmic?'Область, мир, народ…':'Земля, город, народ, ресурс…';
+ for(const a of levels.children){
+  if(a.hash===overview())a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ }
+ pins.replaceChildren();
+ pinList=entries.map(createPin);
+ lastScroll=0;search.value='';
+}
+function setView(){
+ const inside=cosmic&&active>=0;
+ const img=paper.querySelector('img');
+ const path=inside?photo(entries[active][0]):cosmic?globalMap:'images/chelo.png';
+ if(img.getAttribute('src')!==path){
+  img.src=path;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   img.animate([{opacity:.32,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],{duration:500,easing:'ease-out'});
+ }
+ img.alt=inside?entries[active][1].name:cosmic?'Тело Бога. Скопления миров в переплетении звёздных потоков':'Карта земель Чела';
+ stage.style.setProperty('--back','url("'+path+'")');
+ book.classList.toggle('inside',inside);
+ stage.setAttribute('aria-label',img.alt);
+ el('.back-space').hidden=!inside;
+ tool('labels').hidden=inside;
+ pins.hidden=inside;
+ if(inside)zoom(1);else apply();
+}
+function showWorld(i){
+ const [key,r]=entries[i];
+ const link=key==='citadel'?'<a class="dive" href="#chelo/local">Исследовать земли Чела <span>→</span></a>':'';
+ body.innerHTML='<header class="space-title"><span class="kicker">Область '+num(i)+' / 08</span><h2 tabindex="-1">'+r.name+'</h2><small>'+r.subtitle+'</small></header>'+link+
+ '<p>'+r.desc+'</p><p class="overlay-value">'+r.level+'</p><h3>Обитатели</h3><p>'+r.people+'</p><h3>Миры области</h3><p>'+r.worlds+'</p>'+
+ '<details><summary>Тайна области</summary><p>'+r.secret+'</p></details><details><summary>Дороги между мирами</summary>'+ROADS+'</details>';
+ body.scrollTop=0;body.querySelector('h2').focus({preventScroll:true});
+ document.title=r.name+' · Атлас Тела · God Grave';
+}
 
-    r.addEventListener('click', () => {
-      const key = r.dataset.region;
-      const info = REGIONS[key];
-      if (!info) return;
 
-      regions.forEach(x => x.classList.remove('active'));
-      r.classList.add('active');
-
-      let h = '';
-      h += '<h2>' + esc(info.name) + '</h2>';
-      h += '<p style="color:var(--muted);font:15px var(--font-body);margin:-8px 0 16px">' + esc(info.subtitle) + '</p>';
-      h += '<p>' + esc(info.desc) + '</p>';
-
-      h += '<div class="atlas-grid">';
-      h += '<div class="atlas-card"><h4>Климат</h4><p>' + esc(info.climate) + '</p></div>';
-      h += '<div class="atlas-card"><h4>Ресурсы</h4><p>' + esc(info.resources) + '</p></div>';
-      h += '<div class="atlas-card"><h4>Опасности</h4><p>' + esc(info.dangers) + '</p></div>';
-      if (info.cities && info.cities.length) {
-        h += '<div class="atlas-card"><h4>Города</h4><p>' + info.cities.map(c => '• ' + esc(c)).join('<br>') + '</p></div>';
-      }
-      if (info.peoples && info.peoples.length) {
-        h += '<div class="atlas-card"><h4>Народы</h4><p>' + info.peoples.map(p => '• ' + esc(p)).join('<br>') + '</p></div>';
-      }
-      if (info.faiths && info.faiths.length) {
-        h += '<div class="atlas-card"><h4>Веры</h4><p>' + info.faiths.map(f => '• ' + esc(f)).join('<br>') + '</p></div>';
-      }
-      h += '</div>';
-
-      detail.innerHTML = h;
-      detail.hidden = false;
-      detail.scrollIntoView({behavior:'smooth', block:'start'});
-    });
-  });
-
-  window.closeAtlasDetail = function() {
-    detail.hidden = true;
-    regions.forEach(x => x.classList.remove('active'));
-    document.getElementById('atlas-map-wrap').scrollIntoView({behavior:'smooth', block:'start'});
-  };
-
-  window.backToMap = function() {
-    showView('mir');
-  };
-
-  // Auto-open region if coming from map
-  setTimeout(() => {
-    if (window._atlasRegion) {
-      const r = svg.querySelector('.atlas-region[data-region="' + window._atlasRegion + '"]');
-      if (r) {
-        r.dispatchEvent(new Event('click'));
-        window._atlasRegion = null;
-      }
-    }
-  }, 100);
-
-  window.backToMap = function() {
-    showView('mir');
-  };
-
-  // Auto-open region if coming from map
-  setTimeout(() => {
-    if (window._atlasRegion) {
-      const r = svg.querySelector('.atlas-region[data-region="' + window._atlasRegion + '"]');
-      if (r) {
-        r.dispatchEvent(new Event('click'));
-        window._atlasRegion = null;
-      }
-    }
-  }, 100);
-
-  function esc(s) {
-    const d = document.createElement('div');
-    d.textContent = s;
-    return d.innerHTML;
+function createPin([key,r],i){
+ const a=document.createElement('a');a.className='pin';a.href='#chelo/'+key;
+ a.style.left=coords[i][0]+'%';a.style.top=coords[i][1]+'%';
+ a.setAttribute('aria-label',r.name);a.title=r.name;
+ a.innerHTML='<i>'+num(i)+'</i><b>'+r.name+'</b>';pins.append(a);
+ a.onpointerenter=()=>el('.land-row[data-key="'+key+'"]')?.classList.add('lit');
+ a.onpointerleave=()=>el('.land-row[data-key="'+key+'"]')?.classList.remove('lit');
+ a.onfocus=()=>{if(scale>1)locate(i)};
+ return a;
+}
+function lookup(r,q){
+ for(const [field,value] of Object.entries(r)){
+  for(const text of [value].flat()){
+   const pos=norm(text).indexOf(q);
+   if(pos!==-1)return {text,pos,field};
   }
+ }
+}
+function filter(){
+ const q=norm(search.value);
+ list.replaceChildren();let matches=0;
+ entries.forEach(([key,r],i)=>{
+  const result=lookup(r,q);
+  pinList[i].classList.toggle('dim',!result);
+  pinList[i].classList.remove('lit');
+  if(!result)return;
+  matches++;
+  const row=document.createElement('a');row.className='land-row';row.href='#chelo/'+key;row.dataset.key=key;
+  row.innerHTML='<span class="land-index">'+num(i)+'</span><span class="land-photo" style="background-image:url('+photo(key)+');background-size:cover;background-position:center"></span><span><strong>'+r.name+'</strong><small>'+short[i]+'</small></span>';
+  if(q&&result.field!=='name'){
+   const {pos,text}=result,start=Math.max(0,pos-14),end=Math.min(text.length,pos+q.length+21);
+   const mark=document.createElement('mark');mark.textContent=text.slice(pos,pos+q.length);
+   row.querySelector('small').replaceChildren((start?'…':'')+text.slice(start,pos),mark,text.slice(pos+q.length,end)+(end<text.length?'…':''));
+  }
+  row.onpointerenter=row.onfocus=()=>pinList[i].classList.add('lit');
+  row.onpointerleave=row.onblur=()=>pinList[i].classList.remove('lit');
+  list.append(row);
+ });
+ el('.land-count').textContent=q?'Найдено · '+matches+' из '+entries.length:(cosmic?'Области · 08':'Земли · 09');
+ if(!matches){
+  list.innerHTML='<div class="empty-land">Совпадений нет. Попробуйте другое название или часть слова.<button>Очистить поиск</button></div>';
+  list.querySelector('button').onclick=()=>{search.value='';filter();search.focus()};
+ }
+}
+search.oninput=filter;
+search.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();list.querySelector('a')?.click()}
+ if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('a')?.focus()}
+});
+function showRegion(i){
+ if(cosmic)return showWorld(i);
+ const [key,r]=entries[i];
+ let html='<div class="region-title" style="background-image:linear-gradient(transparent 8%,#110f11e8 89%),url(images/chelo/'+key+'.webp);background-position:center;background-size:cover"><button class="see-land" aria-label="Открыть панораму" title="Открыть панораму"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button><span class="kicker">Земля '+num(i)+' / 09</span><h2 tabindex="-1">'+r.name+'</h2><small>'+r.subtitle+'</small></div><p>'+r.desc+'</p>';
+ const match=search.value.trim()&&lookup(r,norm(search.value));
+ for(const [k,name] of Object.entries(fields)){
+  if(!r[k]?.length)continue;
+  html+='<details '+(match?.field===k?'open':'')+'><summary>'+name+' · '+r[k].length+'</summary>';
+  for(const line of r[k]){
+   const [label,...more]=line.split(' — ');
+   html+='<p><b>'+label+'</b>'+(more.length?' — '+more.join(' — '):'')+'</p>';
+  }
+  html+='</details>';
+ }
+ body.innerHTML=html+'<h3 class="danger" style="margin-top:16px">Опасности</h3><p>'+r.dangers+'</p><h3>Климат</h3><p>'+r.climate+'</p><h3>Ресурсы</h3><p>'+r.resources+'</p>';
+ body.scrollTop=0;body.querySelector('h2').focus({preventScroll:true});
+ document.title=r.name+' · Атлас Чело · God Grave';
+}
+function navigate(i){location.hash='chelo/'+entries[(i+entries.length)%entries.length][0]}
+window.readAtlas=key=>{
+ const next=!(key==='local'||Object.hasOwn(REGIONS,key));
+ const changed=next!==cosmic;
+ const prev=changed?-1:active;
+ if(cosmic&&active<0)worldZoom=[scale,tx,ty];
+ if(changed){switchChart(next);zoom(1)}
+ if(savedSearch!==null){search.value=savedSearch;savedSearch=null}
+ active=entries.findIndex(([k])=>k===key);
+ if(!directory.hidden&&active>=0)lastScroll=list.scrollTop;
+ if(book.classList.contains('big'))expand(false);
+ directory.hidden=active>=0;record.hidden=active<0;
+ if(cosmic&&active<0)[scale,tx,ty]=worldZoom;
+ setView();labelState();
+ pinList.forEach((p,i)=>{
+  p.classList.remove('lit','dim');
+  if(active===i)p.setAttribute('aria-current','location');else p.removeAttribute('aria-current');
+ });
+ clearTimeout(linkTimer);tool('link').textContent='Ссылка';
+ if(active>=0){
+  showRegion(active);if(scale>1)locate(active);
+ }else{
+  document.title=cosmic?'Атлас Тела · God Grave':'Атлас Чело · God Grave';filter();list.scrollTop=lastScroll;
+  if(prev>=0)(el('.land-row[data-key="'+entries[prev][0]+'"]')||search).focus({preventScroll:true});
+ }
+};
+tool('prev').onclick=()=>navigate(active-1);
+tool('next').onclick=()=>navigate(active+1);
+tool('link').onclick=async()=>{
+ const url=location.href;
+ try{
+  await navigator.clipboard.writeText(url);
+  tool('link').textContent='Скопировано';
+  linkTimer=setTimeout(()=>tool('link').textContent='Ссылка',1800);
+ }catch{
+  let f=body.querySelector('input');
+  if(!f){f=document.createElement('input');f.readOnly=true;f.setAttribute('aria-label','Ссылка на землю');body.prepend(f)}
+  f.value=url;body.scrollTop=0;f.focus();f.select();
+ }
+};
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+function apply(){
+ const mx=Math.max(0,(paper.offsetWidth*scale-stage.clientWidth)/2);
+ const my=Math.max(0,(paper.offsetHeight*scale-stage.clientHeight)/2);
+ tx=clamp(tx,-mx,mx);ty=clamp(ty,-my,my);
+ paper.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
+ paper.style.setProperty('--inv',1/scale);
+ paper.classList.toggle('zoomed',paper.offsetWidth*scale>=725);
+ stage.style.cursor=scale>1?'grab':'default';
+ tool('reset').textContent=Math.round(scale*100)+'%';
+ tool('in').disabled=scale>=4;tool('out').disabled=scale<=1;
+}
+function locate(i){
+ tx=(.5-coords[i][0]/100)*paper.offsetWidth*scale;
+ ty=(.5-coords[i][1]/100)*paper.offsetHeight*scale;apply();
+}
+function zoom(next,x=0,y=0){
+ next=clamp(next,1,4);
+ tx=x+(tx-x)*next/scale;ty=y+(ty-y)*next/scale;scale=next;apply();
+}
+tool('in').onclick=()=>{zoom(scale*1.35);if(active>=0&&!cosmic)locate(active)};
+tool('out').onclick=()=>zoom(scale/1.35);
+tool('reset').onclick=()=>zoom(1);
+function mode(button,label,on){
+ button.setAttribute('aria-label',label);button.title=label;button.setAttribute('aria-pressed',String(on));
+}
+function labelState(){mode(tool('labels'),pins.hidden?'Показать метки':'Скрыть метки',!pins.hidden)}
+tool('labels').onclick=()=>{pins.hidden=!pins.hidden;labelState()};
+function expand(on){
+ book.classList.toggle('big',on);
+ mode(tool('expand'),on?'Вернуть справочник':'Развернуть карту',on);
+ tool('expand').innerHTML=on?'×':'<svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>';
+ apply();
+}
+tool('expand').onclick=()=>expand(!book.classList.contains('big'));
+stage.addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.metaKey)return;
+ e.preventDefault();const b=stage.getBoundingClientRect();
+ zoom(scale*Math.exp(-clamp(e.deltaY,-150,150)*.002),e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2);
+},{passive:false});
+const fingers=new Map();let moved=false;
+const distance=()=>{const [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+stage.addEventListener('dragstart',e=>e.preventDefault());
+stage.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button')||e.button!==0)return;
+ if(!fingers.size)moved=false;
+ fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(fingers.size>1)moved=true;
+});
+stage.addEventListener('pointermove',e=>{
+ const p=fingers.get(e.pointerId);if(!p)return;
+ const dx=e.clientX-p.x,dy=e.clientY-p.y;
+ if(!moved&&Math.hypot(dx,dy)<5)return;
+ moved=true;stage.setPointerCapture(e.pointerId);
+ const old=fingers.size===2?distance():0;
+ p.x=e.clientX;p.y=e.clientY;
+ if(old){
+  const [a,b]=[...fingers.values()],r=stage.getBoundingClientRect();
+  zoom(scale*distance()/old,(a.x+b.x-r.width)/2-r.left,(a.y+b.y-r.height)/2-r.top);
+ }else{tx+=dx;ty+=dy;apply()}
+});
+for(const evt of ['pointerup','pointercancel'])window.addEventListener(evt,e=>fingers.delete(e.pointerId));
+stage.addEventListener('click',e=>{
+ if(moved&&e.detail&&!e.target.closest('button')){e.preventDefault();e.stopPropagation()}
+ else if(book.classList.contains('big')&&e.target.closest('a')?.hash===location.hash)expand(false);
+},true);
+document.addEventListener('keydown',e=>{
+ if(root.hidden||e.defaultPrevented||e.target.matches('input,textarea,select')||document.body.classList.contains('menu')||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='Escape'&&!document.querySelector('.land-gallery[open]')){
+  if(book.classList.contains('big'))expand(false);
+  else if(active>=0)location.hash=overview();
+  else zoom(1);
+ }
+ if(e.key==='+'||e.key==='=')tool('in').click();
+ if(e.key==='-')tool('out').click();
+ if(e.key==='0')zoom(1);
+ if(active>=0&&['ArrowLeft','ArrowRight'].includes(e.key))navigate(active+(e.key==='ArrowLeft'?-1:1));
+});
+new ResizeObserver(apply).observe(stage);
+switchChart(true);filter();apply();
+
+window.landSearch=q=>[...cosmos,...local].flatMap(([key,r])=>{
+ const hit=lookup(r,norm(q));
+ return hit?[{kind:'land',key,name:r.name,excerpt:hit.field==='name'?r.subtitle:hit.text}]:[];
+});
+window.openLand=(key,q)=>{
+ savedSearch=q;lastScroll=0;
+ const hash='#chelo/'+key;
+ if(location.hash===hash)window.readAtlas(key);else location.hash=hash;
+};
+const gallery=document.createElement('dialog');
+gallery.className='land-gallery wide';
+gallery.setAttribute('aria-label','Панорамы земель');
+gallery.innerHTML='<img alt=""><div><button aria-label="Предыдущая панорама">‹</button><span></span><button aria-label="Следующая панорама">›</button></div><button aria-label="Закрыть панораму">×</button>';
+root.append(gallery);
+let viewed=0;
+function panorama(n){
+ viewed=(n+9)%9;
+ const [key,r]=local[viewed];
+ gallery.querySelector('img').src='images/chelo/'+key+'.webp';
+ gallery.querySelector('img').alt=r.name;
+ gallery.querySelector('span').textContent=num(viewed)+' / 09  ·  '+r.name;
+}
+const [prior,following,exit]=gallery.querySelectorAll('button');
+prior.onclick=()=>panorama(viewed-1);following.onclick=()=>panorama(viewed+1);exit.onclick=()=>gallery.close();
+gallery.onclick=e=>{if(e.target===gallery)gallery.close()};
+gallery.onkeydown=e=>{
+ e.stopPropagation();
+ if(e.key==='ArrowLeft')prior.click();
+ if(e.key==='ArrowRight')following.click();
+};
+body.addEventListener('click',e=>{
+ if(e.target.closest('.see-land')){panorama(active);gallery.showModal();exit.focus()}
+});
+window.addEventListener('hashchange',()=>{if(gallery.open)gallery.close()});
+
+
+
 })();
-</script>
-</section>
+</script></section>
 </main>
 </div>
 <button class="toTop" id="toTop" aria-label="Наверх"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button>
@@ -9806,6 +10356,7 @@ function showView(id){
   if(!VIEW_IDS.includes(id)) id='start';
   if(id===current) return;
   current = id;
+  document.documentElement.classList.toggle('is-atlas',id==='chelo');
   $$('.view').forEach(v=>{ v.hidden = v.dataset.view!==id; });
   buildSide(id);
   const v = ORDER.find(x=>x.id===id)||EXTRA[id]||{title:""};
@@ -9834,7 +10385,9 @@ let pending=null;
 function route(){
   let h = location.hash.slice(1);
   if(h==='hroniki'){ h='mir'; try{ history.replaceState(null,'','#mir'); }catch(e){} }
-  showView(h||'start');
+  const atlasRoute=h.match(/^chelo(?:\/([a-z]+))?$/);
+  showView(atlasRoute?'chelo':h||'start');
+  if(atlasRoute)window.readAtlas(atlasRoute[1]);
   if(pending){ const p=pending; pending=null; requestAnimationFrame(p); }
 }
 window.addEventListener('hashchange',route);
@@ -10549,7 +11102,7 @@ let blocks=null;
 function buildIndex(){
   blocks=[];
   $$('.view').forEach(v=>{
-    if(v.dataset.view==='karty'||v.dataset.view==='start') return;
+    if(v.dataset.view==='karty'||v.dataset.view==='start'||v.dataset.view==='chelo') return;
     const vi=ORDER.find(x=>x.id===v.dataset.view)||EXTRA[v.dataset.view]||{title:''}; let head=vi.title||'';
     $$('h2,h3,h4,p,li,td',v).forEach(el=>{
       if(el.tagName==='H2') head=el.textContent;
@@ -10568,7 +11121,7 @@ function doSearch(){
   const q=qi.value.trim().toLowerCase();
   if(q.length<2){ rbox.hidden=true; return; }
   if(!blocks) buildIndex();
-  const out=[];
+  const out=window.landSearch(q).slice(0,4);
   const cr=CARDS.filter(c=>c.nm.toLowerCase().includes(q)).slice(0,6);
   cr.forEach(c=>out.push({kind:'card',c}));
   let n=0;
@@ -10583,7 +11136,10 @@ function doSearch(){
   if(!out.length){ const d=document.createElement('div'); d.className='empty'; d.textContent='Ничего не найдено.'; rbox.appendChild(d); rbox.hidden=false; return; }
   out.forEach(o=>{
     const b=document.createElement('button'); b.type='button';
-    if(o.kind==='gear'){
+    if(o.kind==='land'){
+      b.innerHTML='<span class="where">Атлас · '+esc(o.name)+'</span>'+snip(o.excerpt,o.excerpt.toLowerCase(),q);
+      b.addEventListener('click',()=>{rbox.hidden=true;window.openLand(o.key,q)});
+    }else if(o.kind==='gear'){
       b.innerHTML='<span class="where">Снаряжение · '+esc(o.tab)+(o.x.tier?' · '+esc(o.x.tier):'')+'</span>'+esc(o.x.nm);
       b.addEventListener('click',()=>{ rbox.hidden=true; window.ggOpen('gear',o.x.nm,o.tab); if(location.hash.slice(1)!=='snaryazhenie') location.hash='snaryazhenie'; else showView('snaryazhenie'); });
     } else if(o.kind==='beast'){
@@ -14394,24 +14950,6 @@ body.cv-open{overflow:hidden}
 
   /* ---- atlas keyboard ---- */
   var NAMES = {lik:'Верхний Лик', westeye:'Западное Око', easteye:'Восточное Око', spine:'Становая Гряда', mines:'Нижние Копи', breath:'Выдох', veins:'Жилы', teeth:'Зубчатое Окружье', rift:'Разлом'};
-  function atlas(){
-    var svg = document.getElementById('atlas-svg'); if(!svg) return;
-    Array.prototype.forEach.call(svg.querySelectorAll('[data-region]'), function(el){
-      var slug = el.getAttribute('data-region');
-      if(!el.getAttribute('aria-label')) el.setAttribute('aria-label', (typeof REGIONS !== 'undefined' && REGIONS[slug] && REGIONS[slug].name) || NAMES[slug] || slug);
-      el.setAttribute('role', 'button');
-      el.setAttribute('tabindex', '0');
-      if(el._kb) return; el._kb = true;
-      el.addEventListener('keydown', function(e){
-        if(e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
-          e.preventDefault();
-          el.dispatchEvent(new MouseEvent('click', {bubbles:true, clientX:0, clientY:0}));
-        }
-      });
-    });
-  }
-  atlas(); setTimeout(atlas, 800);
-
   /* ---- search combobox ---- */
   var qi = document.getElementById('q'), rbox = document.getElementById('results');
   if(qi && rbox){
@@ -14449,18 +14987,18 @@ body.cv-open{overflow:hidden}
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SLIDES = [
-    { giant:'Хроники', title:'Книга пепла', desc:'Лор мира: девять земель, шесть эпох и Гробница Богов.', cta:'Открыть мир', href:'#mir', tone:'#d9a45e', rune:'rgba(217,180,118,.5)', stroke:'rgba(217,180,118,.24)' },
-    { giant:'Арсенал', title:'Арсенал', desc:'Реликвии Т5 — клинки, серпы и то, что помнит руки.', cta:'К снаряжению', href:'#snaryazhenie', tone:'#7d9bb5', rune:'rgba(160,190,215,.45)', stroke:'rgba(160,190,215,.22)' },
-    { giant:'Атлас', title:'Атлас земель', desc:'Девять земель, дороги и то, что лежит между ними.', cta:'Открыть атлас', href:'#chelo', tone:'#c08a96', rune:'rgba(210,160,175,.45)', stroke:'rgba(210,160,175,.22)' },
-    { giant:'Бестиарий', title:'Бестиарий', desc:'Двести семьдесят пять существ: от пепла до древних тварей.', cta:'В бестиарий', href:'#bestiariy', tone:'#b05545', rune:'rgba(220,120,100,.45)', stroke:'rgba(220,120,100,.22)' },
-    { giant:'Колода', title:'Колода судьбы', desc:'Триста карт, двенадцать подклассов и печати, которые выбирают судьбу.', cta:'Смотреть карты', href:'#karty', tone:'#8a74b0', rune:'rgba(170,150,220,.45)', stroke:'rgba(170,150,220,.22)' }
+    { giant:'Хроники', title:'Книга пепла', desc:'Девять земель, шесть эпох и тайна Гробницы Богов.', cta:'Открыть мир', href:'#mir', tone:'#d9a45e', rune:'rgba(217,180,118,.5)', stroke:'rgba(217,180,118,.24)' },
+    { giant:'Арсенал', title:'Оружие Т5', desc:'Реликвии пятого тира и оружие забытых эпох.', cta:'К снаряжению', href:'#snaryazhenie', tone:'#65717c', rune:'rgba(160,190,215,.45)', stroke:'rgba(160,190,215,.22)' },
+    { giant:'Атлас', title:'Атлас Тела', desc:'Восемь областей, тысячи миров и дороги между ними.', cta:'Открыть атлас', href:'#chelo', tone:'#766656', rune:'rgba(210,160,175,.45)', stroke:'rgba(210,160,175,.22)' },
+    { giant:'Бестиарий', title:'Череп твари', desc:'От пепельных тварей до древних чудовищ.', cta:'В бестиарий', href:'#bestiariy', tone:'#b05545', rune:'rgba(220,120,100,.45)', stroke:'rgba(220,120,100,.22)' },
+    { giant:'Колода', title:'Колода судьбы', desc:'Карты, приёмы и печати двенадцати подклассов.', cta:'Смотреть карты', href:'#karty', tone:'#b68bea', rune:'rgba(170,150,220,.45)', stroke:'rgba(170,150,220,.22)' }
   ];
 
   const T5 = [
-    { name:'Серп Тишины', img:'images/weapons/w033.webp' },
-    { name:'Последний Шёпот', img:'images/weapons/w001.webp' },
-    { name:'Полуночный Серп', img:'images/weapons/w006.webp' },
-    { name:'Пламя Эйлис', img:'images/weapons/w017.webp' }
+    { name:'Серп Тишины', img:'images/relics/steel.png' },
+    { name:'Последний Шёпот', img:'images/relics/steel.png' },
+    { name:'Полуночный Серп', img:'images/relics/steel.png' },
+    { name:'Пламя Эйлис', img:'images/relics/steel.png' }
   ];
   const SEALS = [
     { nm:'Лучник', img:'images/emblems/a_archer.webp' },
@@ -14493,18 +15031,18 @@ body.cv-open{overflow:hidden}
     tonesEl.appendChild(d);
     return d;
   });
-  let idx = 0, lock = false, autoTimer = 0, paused = false;
+  let idx = 0, autoTimer = 0, paused = reduce;
 
   /* руны по кругу */
   function fillRunes(ring, n, radius){
     const GLYPHS = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
     ring.innerHTML = '';
-    const R = radius || ring.getBoundingClientRect().width / 2 - 18;
+    const R = radius || ring.offsetWidth / 2 - 18;
     for (let i = 0; i < n; i++){
       const a = 360 / n * i;
       const s = document.createElement('span');
       s.className = 'rune';
-      s.textContent = GLYPHS[i % GLYPHS.length];
+      s.textContent = GLYPHS[(i+idx*5) % GLYPHS.length];
       s.style.transform = 'translate(-50%,-50%) rotate(' + a + 'deg) translateY(-' + R + 'px)';
       ring.appendChild(s);
     }
@@ -14522,7 +15060,7 @@ body.cv-open{overflow:hidden}
   const sealsEl = document.getElementById('seals'), deckwrap = document.getElementById('deckwrap');
   const cardEmblem = document.getElementById('cardEmblem'), cardClass = document.getElementById('cardClass');
   const sealcap = document.getElementById('sealcap');
-  let wi = 0, wf = 0, ringRot = 0, ringPaused = false, sealLocked = false, sealTop = -1;
+  let wi = 0, wf = 0, ringRot = 0, ringPaused = false, sealTop = -1;
   const sealEls = SEALS.map(function(sl, i){
     const b = document.createElement('button');
     b.type = 'button';
@@ -14531,7 +15069,7 @@ body.cv-open{overflow:hidden}
     b.setAttribute('aria-label', sl.nm);
     b.innerHTML = '<img src="' + sl.img + '" alt="">';
     b.addEventListener('click', function(){
-      sealLocked = true;
+      ringRot = (360-i*30)%360; layoutSeals();
       ringPaused = true;
       sealEls.forEach(function(x, n){ x.classList.toggle('on', n === i); });
       sealcap.textContent = 'ПЕЧАТЬ · ' + sl.nm.toUpperCase();
@@ -14540,27 +15078,28 @@ body.cv-open{overflow:hidden}
     return b;
   });
   deckwrap.addEventListener('pointerenter', function(){ ringPaused = true; });
-  deckwrap.addEventListener('pointerleave', function(){ if (!sealLocked) ringPaused = false; });
+  deckwrap.addEventListener('pointerleave', function(){ ringPaused = false; });
 
   function nextWeapon(){
     const w = T5[wi++ % T5.length];
     const inc = wf ? wA : wB, out = wf ? wB : wA;
     inc.classList.remove('on');
-    inc.onload = function(){ inc.classList.add('on'); out.classList.remove('on'); };
-    inc.src = w.img;
+    inc.dataset.blade = (wi-1)%4; inc.classList.add('on'); out.classList.remove('on');
+    inc.alt = w.name; inc.src = w.img;
     wname.textContent = w.name;
     wf ^= 1;
   }
 
-  const RX = 400, RY = 320;
+  const RX = 476, RY = 358;
   function layoutSeals(){
     const rad = Math.PI / 180;
     sealEls.forEach(function(el, i){
       const a = (i * 30 + ringRot) * rad;
-      const x = Math.sin(a) * RX, y = -Math.cos(a) * RY;
+      const k = 1 / Math.pow(Math.abs(Math.sin(a))**5 + Math.abs(Math.cos(a))**5, .2);
+      const x = Math.sin(a) * RX * k, y = -Math.cos(a) * RY * k;
       el.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
     });
-    if (!sealLocked){
+    {
       const top = ((Math.round(-ringRot / 30) % 12) + 12) % 12;
       if (top !== sealTop){
         sealTop = top;
@@ -14569,58 +15108,284 @@ body.cv-open{overflow:hidden}
       }
     }
   }
-  function ringTick(){
-    if (!ringPaused) ringRot = (ringRot + 0.09) % 360;
-    layoutSeals();
-    requestAnimationFrame(ringTick);
+  const root = document.getElementById('ggRunes');
+  const play = root.querySelector('#ggPlay');
+  const visible = () => !document.hidden && document.documentElement.classList.contains('is-cover');
+  const blocked = () => document.body.matches('.menu,.cv-open') || document.activeElement?.matches('input,textarea,select,[contenteditable=true]');
+  const trap = CARDS.find(c=>c.nm==='Ловушка');
+  root.querySelector('.cart img').src = cardArtOf(trap) || 'images/cards/k3.webp';
+  root.querySelectorAll('.eff p').forEach((el,i)=>el.textContent=trap.sides[i].txt);
+  root.querySelector('.cnote p').textContent = 'Вне боя · '+trap.oob.t+' ('+trap.oob.stat+', +'+trap.oob.b+') '+trap.oob.txt;
+  root.querySelector('.ctags').replaceChildren(...cardTags(trap).map(t=>{
+    const span=document.createElement('span'); span.textContent=t;return span;
+  }));
+  function showClasses(e){
+    e.preventDefault();
+    closeMenu();
+    jump('geroi','geroi-7');
   }
-  ringTick();
+  document.querySelector('#ggClasses').onclick=showClasses;
+  root.querySelector('#ggBig').onclick=()=>openCard(trap);
+  root.querySelector('#ggTerms').onclick=()=>{
+    openCard(trap);
+    const terms=document.querySelector('#cv-body details');
+    if(terms){terms.open=true;terms.querySelector('summary').focus();terms.scrollIntoView({block:'nearest'})}
+  };
+  objs.forEach((o,n)=>{
+    const a=document.createElement('a');
+    a.className='artifact-link';
+    a.href=SLIDES[n].href;
+    a.setAttribute('aria-label',SLIDES[n].cta);
+    (n===4?o.querySelector('.gcard2'):o).append(a);
+  });
+  const accents=['#eac182','#bcc3cb','#cfaf82','#ff886b','#d0a6ff'];
+function mountAtlas(){
+  const canvas=root.querySelector('#ggRelief');
+  let x=0, y=0, frame=0, renderMap, initialized=false;
+  stage.addEventListener('pointermove',e=>{
+    if(idx!==2||reduce)return;
+    const b=stage.getBoundingClientRect();
+    x=(e.clientX-b.left)/b.width-.5;
+    y=(e.clientY-b.top)/b.height-.5;
+  });
+  stage.addEventListener('pointerleave',()=>{x=y=0});
+  function createRenderer(img,body){
+    const gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
+    if(!gl){
+      const ctx=canvas.getContext('2d');
+      return (yaw,pitch)=>{
+        ctx.clearRect(0,0,1200,960);
+        ctx.save();ctx.translate(600,480);ctx.scale(1,Math.sin(pitch));ctx.rotate(yaw);
+        ctx.drawImage(img,-565,-565,1130,1130);ctx.restore();
+      };
+    }
+    const program=gl.createProgram();
+    function shader(type,code){
+      const sh=gl.createShader(type);gl.shaderSource(sh,code);gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(program,sh);
+    }
+    shader(gl.VERTEX_SHADER,`
+      attribute vec3 p;
+      uniform vec2 angle;
+      varying vec3 v;
+      void main(){
+        v=p;
+        float a=angle.x, b=angle.y;
+        vec2 xy=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xy;
+        float depth=xy.y*cos(b)+p.z*sin(b);
+        gl_Position=vec4(xy.x*.94, (p.z*cos(b)-xy.y*sin(b))*1.175, -depth*.75,1.);
+      }`);
+    shader(gl.FRAGMENT_SHADER,`
+      precision highp float;
+      uniform sampler2D stone;
+      uniform float time;
+      uniform float metal;
+      varying vec3 v;
+      void main(){
+        float r=length(v.xy);
+        vec2 uv=.5+v.xy*.5;
+        vec3 col=texture2D(stone,uv).rgb;
+        if(metal>.5){
+          float a=atan(v.y,v.x);
+          float seam=smoothstep(.90,1.,cos(a*120.));
+          float edge=smoothstep(.972,.995,r);
+          float stripe=pow(abs(cos(v.z*121.)),9.);
+          float key=pow(max(0.,cos(a-2.36)),6.)+.45*pow(max(0.,cos(a-.45)),10.);
+          vec3 grain=texture2D(stone,vec2(fract(a*1.6),.5+v.z*3.)).rgb;
+          col=(vec3(.113,.087,.072)+grain*.29)*( .33+edge*.65+stripe*.45+key*1.2);
+          col+=vec3(.63,.48,.31)*(key+.18)*(edge*.27+stripe*.5+seam*.33);
+        }else{
+          if(r>.985)discard; float ember=1.-smoothstep(.0,.155,distance(v.xy,vec2(.0,-.024)));
+          vec2 d=vec2(.00039,.00048); col=.36*col+.16*(texture2D(stone,uv+d).rgb+texture2D(stone,uv-d).rgb+texture2D(stone,uv+vec2(d.x,-d.y)).rgb+texture2D(stone,uv+vec2(-d.x,d.y)).rgb); col=col*1.12+vec3(1.,.34,.064)*ember*ember*(.46+.13*sin(time*2.7));
+        }
+        gl_FragColor=vec4(col,1.);
+      }`);
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+    for(const dim of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,dim,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    const position=gl.getAttribLocation(program,'p');
+    gl.enableVertexAttribArray(position);gl.enable(gl.DEPTH_TEST);
+    const angle=gl.getUniformLocation(program,'angle'), time=gl.getUniformLocation(program,'time'), metal=gl.getUniformLocation(program,'metal');
+    function mesh(verts,indices,kind){
+      const vb=gl.createBuffer(),ib=gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+      return ()=>{gl.uniform1f(metal,kind);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.vertexAttribPointer(position,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)};
+    }
+    const base=mesh(body.v,body.f,1);
+    // Summit positions in the atlas texture. All heights are measured in disc radii.
+    const peaks=[[.31,.102,.2],[.38,.074,.13],[.327,.2,.205],[.197,.26,.12],[.197,.333,.185],[.21,.46,.10],[.548,.122,.115],[.69,.105,.17],[.763,.165,.22],[.67,.26,.18],[.644,.325,.14],[.82,.313,.13],[.837,.524,.126],[.789,.594,.21],[.72,.657,.146],[.694,.741,.16],[.27,.625,.214],[.215,.682,.14],[.33,.68,.18],[.37,.759,.104],[.23,.83,.116]];
+    const vertices=[],triangles=[],N=224;
+    for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){
+      const u=j/N,v=i/N,dx=u*2-1,dy=v*2-1,r=Math.hypot(dx,dy);
+      let h=.007;
+      if(r<.91){
+        for(const [a,b,z] of peaks){
+          const d=Math.hypot((u-a)*1.12,(v-b)*.82);
+          h=Math.max(h,z*Math.max(0,1-d/.102)**1.55);
+        }
+        h+=.07*Math.exp(-(((r-.15)/.04)**2));
+        h*=Math.min(1,(.91-r)*14);
+        h+=.006*Math.sin(j*1.21+i*.63)*Math.cos(i*.93)*Math.min(1,h*9);
+      }
+      vertices.push(dx,dy,h);
+      if(i&&j&&r<1.01){
+        const n=i*(N+1)+j;
+        triangles.push(n-N-2,n-N-1,n,n,n-1,n-N-2);
+      }
+    }
+    const terrain=mesh(vertices,triangles,0);
+    return (yaw,pitch,t)=>{
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(angle,yaw,pitch);gl.uniform1f(time,t);
+      base();terrain();
+    };
+  }
+  let yaw=-.16,pitch=.755,last=-100;
+  function tick(t){
+    frame=0;
+    if(!visible()||idx!==2||!renderMap)return;
+    if(t-last>32||reduce){
+      last=t;
+      yaw+=(-.16+.14*Math.sin(t*.00035)+x*.68-yaw)*.12;
+      pitch+=(.76+.045*Math.sin(t*.00049)+y*.22-pitch)*.12;
+      renderMap(yaw,pitch,t*.001);
+    }
+    if(!reduce)frame=requestAnimationFrame(tick);
+  }
+  function show(){
+    if(!initialized){
+      initialized=true;
+      const script=document.createElement('script');
+      script.src='images/relics/relief.js';
+      script.onload=()=>{
+        const img=new Image();
+        img.onload=()=>{
+          renderMap=createRenderer(img,window.ggReliefAsset);
+          delete window.ggReliefAsset;
+          show();
+        };
+        img.src=window.ggReliefAsset.src;
+      };
+      document.head.append(script);
+    }
+    if(renderMap&&!frame){last=-100;frame=requestAnimationFrame(tick)}
+  }
+  return show;
+}
+const showAtlas=mountAtlas();
+
+
+
+
 
   function render(i){
-    idx = (i + N) % N;
-    const s = SLIDES[idx];
-    objs.forEach((o, n) => o.classList.toggle('active', n === idx));
-    tabs.forEach((t, n) => t.classList.toggle('on', n === idx));
-    giant.textContent = s.giant;
-    giant.classList.remove('swap'); void giant.offsetWidth; giant.classList.add('swap');
-    hudL.classList.remove('swap'); void hudL.offsetWidth; hudL.classList.add('swap');
-    count.textContent = '0' + (idx + 1) + ' / 0' + N;
-    title.textContent = s.title;
-    desc.textContent = s.desc;
-    go.firstChild.textContent = s.cta + ' ';
-    go.setAttribute('href', s.href);
-    rings.classList.remove('pulse'); void rings.offsetWidth; rings.classList.add('pulse');
-    if (idx === 1) nextWeapon();
-    tones.forEach(function(t, n){ t.classList.toggle('on', n === idx); });
-    rings.style.setProperty('--rune', s.rune);
-    giant.style.webkitTextStroke = '1px ' + s.stroke;
-    sweep.classList.remove('go'); void sweep.offsetWidth; sweep.classList.add('go');
+    idx=(i+N)%N;
+    if(idx===2)showAtlas?.();
+    const sl=SLIDES[idx];
+    root.dataset.scene=idx;
+    root.style.setProperty('--accent',accents[idx]);
+    objs.forEach((o,n)=>{o.inert=n!==idx;o.classList.toggle('active',n===idx)});
+    tabs.forEach((t,n)=>{t.classList.toggle('on',n===idx);t.setAttribute('aria-pressed',String(n===idx))});
+    giant.textContent=sl.giant;
+    for(const el of [giant,hudL]){
+      el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap');
+    }
+    count.textContent='0'+(idx+1)+' / 05';
+    title.textContent=sl.title;
+    desc.textContent=sl.desc;
+    go.firstChild.textContent=sl.cta+' ';
+    go.href=sl.href;
+    if(idx===1)nextWeapon();
+    tones.forEach((t,n)=>t.classList.toggle('on',n===idx));
+    buildRings();
+    sweep.classList.remove('go');void sweep.offsetWidth;sweep.classList.add('go');
+    if(idx===4){layoutSeals();spin()}
     armAuto();
   }
-
+  let hovering=false, orbit=0, lastSpin=0, runEmbers=()=>{}, running=false;
+  function spin(t){
+    cancelAnimationFrame(orbit);
+    if(!visible()||idx!==4||reduce)return;
+    if(t && !ringPaused){
+      ringRot=(ringRot+Math.min(50,t-lastSpin)*.006)%360;
+      layoutSeals();
+    }
+    lastSpin=t||performance.now();
+    orbit=requestAnimationFrame(spin);
+  }
   function armAuto(){
     clearTimeout(autoTimer);
-    if (paused || reduce) return;
-    autoTimer = setTimeout(function(){ if (!document.hidden) step(1); }, 8200);
+    if(!visible()||paused||hovering||blocked()||root.matches(':focus-within')&&root.querySelector(':focus-visible'))return;
+    autoTimer=setTimeout(()=>{if(!blocked())render(idx+1)},8000);
   }
-
-  function step(dir){ if (lock) return; lock = true; render(idx + dir); setTimeout(() => lock = false, 380); }
-  document.getElementById('prev').addEventListener('click', () => step(-1));
-  document.getElementById('next').addEventListener('click', () => step(1));
-  tabs.forEach(t => t.addEventListener('click', () => render(Number(t.dataset.i))));
-  addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') step(-1);
-    else if (e.key === 'ArrowRight') step(1);
+  function sync(){
+    if(visible()){
+      const hero=document.querySelector('#side a[href="#geroi"]');
+      if(hero&&!document.getElementById('ggMobileClasses')){
+        const classes=document.createElement('a');
+        classes.id='ggMobileClasses';
+        classes.className='nv';
+        classes.href='#geroi';
+        classes.textContent='Классы';
+        classes.onclick=showClasses;
+        hero.after(classes);
+      }
+      buildRings();spin();if(idx===2)showAtlas?.();
+      if(!running)runEmbers();
+    }
+    if(!visible()){hovering=false;ringPaused=false}
+    running=visible();
+    armAuto();
+  }
+  function label(){
+    play.textContent=paused?'▶':'Ⅱ';
+    play.setAttribute('aria-label',paused?'Включить смену сцен':'Приостановить смену сцен');
+    play.title=play.getAttribute('aria-label');
+  }
+  label();
+  play.onclick=()=>{paused=!paused;label();play.blur();armAuto()};
+  root.querySelector('#prev').onclick=()=>render(idx-1);
+  root.querySelector('#next').onclick=()=>render(idx+1);
+  tabs.forEach((t,n)=>t.onclick=()=>render(n));
+  addEventListener('keydown',e=>{
+    if(!visible()||blocked()||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();render(idx+(e.key==='ArrowLeft'?-1:1));
+      if(tabs.includes(e.target))tabs[idx].focus();
+    }
   });
-
-  /* свайп */
-  let sx = null;
-  stage.addEventListener('pointerdown', e => { sx = e.clientX; });
-  stage.addEventListener('pointerup', e => {
-    if (sx == null) return;
-    const dx = e.clientX - sx; sx = null;
-    if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+  let origin,swiped=false;
+  stage.addEventListener('pointerdown',e=>{
+    swiped=false; origin=[e.clientX,e.clientY];
+    if(e.pointerType==='touch')clearTimeout(autoTimer);
   });
+  stage.addEventListener('dragstart',e=>e.preventDefault());
+  stage.addEventListener('pointercancel',()=>{origin=null;armAuto()});
+  stage.addEventListener('pointerup',e=>{
+    if(!origin)return;
+    const dx=e.clientX-origin[0],dy=e.clientY-origin[1];
+    origin=null;
+    swiped=Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy);
+    if(swiped)render(idx+(dx<0?1:-1));else armAuto();
+  });
+  stage.addEventListener('click',e=>{
+    if(swiped&&e.detail){e.preventDefault();e.stopPropagation();swiped=false}
+  },true);
+  root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;armAuto()}});
+  root.addEventListener('pointerleave',()=>{hovering=false;armAuto()});
+  document.addEventListener('visibilitychange',sync);
+  document.addEventListener('focusin',armAuto);
+  document.addEventListener('focusout',()=>requestAnimationFrame(armAuto));
+  new MutationObserver(armAuto).observe(document.body,{attributes:true,attributeFilter:['class']});
+  new ResizeObserver(()=>{
+    buildRings();
+    deckwrap.style.zoom=Math.min(1.24,(stage.clientWidth-(stage.clientWidth<700?8:135))/1030,(stage.clientHeight-8)/845);
+  }).observe(stage);
 
   /* угли */
   const cv = document.getElementById('embers');
@@ -14644,6 +15409,7 @@ body.cv-open{overflow:hidden}
     resize(); seed(); addEventListener('resize', () => { resize(); seed(); });
     let last = 0;
     function frame(t){
+      if (!visible()) { last=0; return; }
       const dt = last ? Math.min(2.5, (t - last) / 16.67) : 1; last = t;
       ctx.clearRect(0, 0, W, H);
       for (const p of parts) {
@@ -14657,16 +15423,12 @@ body.cv-open{overflow:hidden}
       }
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    runEmbers = () => requestAnimationFrame(frame);
   }
 
-  stage.addEventListener('pointerenter', function(){ paused = true; clearTimeout(autoTimer); });
-  stage.addEventListener('pointerleave', function(){ paused = false; armAuto(); });
-  document.addEventListener('visibilitychange', function(){ if (document.hidden) clearTimeout(autoTimer); else armAuto(); });
 
-  armAuto();
-
-  requestAnimationFrame(() => setTimeout(() => document.getElementById('ggRunes').classList.add('ready'), 60));
-})();
-
-</script>
+  window.GGRunes={onShow: sync};
+  render(0);
+  sync();
+  requestAnimationFrame(()=>root.classList.add('ready'));
+})();</script>
