@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><script>try{var ggH=location.hash,ggCover=!ggH||ggH==='#start'||ggH==='#/';if(!ggH){var ggV=localStorage.getItem('gg-view');if(ggV&&ggV!=='start')ggCover=false;}document.documentElement.classList.toggle('is-cover',ggCover);}catch(e){}</script><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://godgrave.191.101.223.234.nip.io; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a0d"><link rel="preload" href="fonts/forum-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/literata-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin><style>
+<html lang="ru"><head><script>if(new URLSearchParams(location.search).has('intro'))document.documentElement.classList.add('gg-opening')</script>
+<style>html.gg-opening{overflow:hidden!important}html.gg-opening::after{content:"";position:fixed;inset:0;background:#0b080c;z-index:2147483647}html.gg-opening.gg-ready::after{display:none}</style><meta charset="utf-8"><script>try{var ggH=location.hash,ggCover=!ggH||ggH==='#start'||ggH==='#/';if(!ggH){var ggV=localStorage.getItem('gg-view');if(ggV&&ggV!=='start')ggCover=false;}document.documentElement.classList.toggle('is-cover',ggCover);}catch(e){}</script><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://godgrave.191.101.223.234.nip.io; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0a0d"><link rel="preload" href="fonts/forum-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/literata-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin><style>
 @font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Literata';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/literata-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
@@ -1437,14 +1438,14 @@ html:not(.is-cover) .topnav :is(#ggClasses,#ggClasses + a){display:none}
 </style><div id="fog"></div><canvas id="fx"></canvas>
 <header class="top">
   <button class="iconbtn" id="menuBtn" aria-label="Открыть оглавление" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg></button>
-  <a class="brand" aria-label="God Grave · Главная" href="#start"><img class="main-crest" src="images/god-grave.png" alt="God Grave" width="128" height="128"></a>
-  <nav class="topnav" aria-label="Быстрые разделы"><a class="seam-portal" href="atlas.html">Шов</a><a href="atlas.html#thread">Нить партии</a><a href="#akkaunt" id="topAcc" class="topacc">Кабинет</a><a href="#stol">Стол</a><a href="#arena">Арена</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#geroi" id="ggClasses">Классы</a><a href="#snaryazhenie">Арсенал</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a><a href="#chelo">Атлас</a></nav>
+  <a class="brand" aria-label="God Grave · Главная" href="#start"><img class="main-crest" src="images/god-grave.png" alt="God Grave" width="62" height="62"><span class="book-name" aria-hidden="true">God Grave</span></a>
+  <nav class="topnav" aria-label="Быстрые разделы"><a href="#chelo">Атлас</a><a href="#akkaunt" id="topAcc" class="topacc">Кабинет</a><a href="#stol">Стол</a><a href="#arena">Арена</a><a href="#mir">Мир</a><a href="#pravila">Правила</a><a href="#geroi">Герой</a><a href="#geroi" id="ggClasses">Классы</a><a href="#snaryazhenie">Арсенал</a><a href="#karty">Карты</a><a href="#bestiariy">Бестиарий</a></nav>
   <div class="search">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>
     <input id="q" type="search" placeholder="Поиск по сайту" autocomplete="off" aria-label="Поиск по всему сайту" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox">
     <div class="results" id="results" hidden></div>
   </div>
-  <button class="laychip" id="lay" type="button" title="Наложение мира" aria-live="polite">30%</button>
+  
   <button class="iconbtn" id="themeBtn" aria-label="Сменить тему"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/><path d="M9 2.8v12.4" /><path d="M9 2.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
 </header>
 <div class="scrim" id="scrim"></div>
@@ -8320,8 +8321,8 @@ html:not(.is-cover) .topnav :is(#ggClasses,#ggClasses + a){display:none}
 <p><strong>Главное правило Мастерской:</strong> подготовьте достаточно, чтобы мир отвечал на действия героев, но не настолько, чтобы заранее знать их решения.</p>
 <hr />
 </section><section class="view" id="v-changelog" data-view="changelog" hidden>
-<header class="vhead" style="--scene:url(images/hdr_changelog.webp);--horizon:54%"><p class="eyebrow">Сайт 2.91</p><h1>Что изменилось</h1></header>
-<h2>2.91 — Страж</h2><p>На титульном экране ожили страж и врата собора. Здесь можно включить звук, остановить движение и вернуться к листу героя из этого браузера.</p><h2>2.90 — Книга пепла</h2><p>Обновлены титульный экран, навигация и оформление разделов. Шов и Нить партии доступны из оглавления. В конструкторе команды управления героем собраны в меню «Действия».</p><h2>2.89 — Подготовка партии</h2><p>Из атласа можно перейти к существам области и подбору противников. Новые участники стола получают фишки на локальной карте. Поиск открывает карту крупным планом.</p><h2>2.88 — Игровые карты</h2><p>Карта 65 × 112 мм. На листе А4 помещаются шесть карт. Для печати используйте масштаб 100% и отключите колонтитулы.</p><h2>2.87 — Города Чела</h2><p>Девять городов-миров на карте Чела. В каталоге появилась галерея, у каждой из 408 карт своя иллюстрация.</p><h2>2.86 — Поле боя</h2><p>Новые сцены арены и стола, пробные броски в калькуляторе, раскладки и отмена изменений местности на карте.</p><h2>2.85 — Запретный архив</h2><p>Обновлены облик разделов, оглавление и оформление справочников. Из зала героя можно сразу перейти к особенностям класса.</p><h2>2.84 — правила и справочники</h2><p>Калькулятор учитывает каждый исход броска. Уточнены штраф гибридной стороны, правила Крепости и пороги Даров. В справочниках появились атлас и хронология. В каталоге карт указаны ветви развития.</p><h2>2.82 — Атлас Тела</h2><p>Восемь областей Вселенной и девять миров Чела доступны на двух уровнях карты.</p><h2>2.75 — каталог карт: карта крупным планом</h2>
+<header class="vhead" style="--scene:url(images/hdr_changelog.webp);--horizon:54%"><p class="eyebrow">Сайт 2.98</p><h1>Что изменилось</h1></header>
+<h2>2.98 — Карты первых Возвышений</h2><p>Обновлено кадрирование 264 карт, доступных до 12-го Возвышения. Для 16 приёмов нарисованы новые сцены.</p><h2>2.97 — Иллюстрации карт</h2><p>Все 408 карт получили новые иллюстрации. В каждом из 36 подклассов три последние карты показывают нарастающую силу героя.</p><h2>2.96 — Оглавление</h2><p>Атлас вернулся в верхнее меню. Обновлены светлая тема и эмблема в шапке. Шов и Нить партии доступны в справочниках.</p><h2>2.95 — Разлом</h2><p>Прокрутите титульный лист, чтобы зажечь жилы равнины и открыть историю мира.</p><h2>2.91 — Страж</h2><p>На титульном экране ожили страж и врата собора. Здесь можно включить звук, остановить движение и вернуться к листу героя из этого браузера.</p><h2>2.90 — Книга пепла</h2><p>Обновлены титульный экран, навигация и оформление разделов. Шов и Нить партии доступны из оглавления. В конструкторе команды управления героем собраны в меню «Действия».</p><h2>2.89 — Подготовка партии</h2><p>Из атласа можно перейти к существам области и подбору противников. Новые участники стола получают фишки на локальной карте. Поиск открывает карту крупным планом.</p><h2>2.88 — Игровые карты</h2><p>Карта 65 × 112 мм. На листе А4 помещаются шесть карт. Для печати используйте масштаб 100% и отключите колонтитулы.</p><h2>2.87 — Города Чела</h2><p>Девять городов-миров на карте Чела. В каталоге появилась галерея, у каждой из 408 карт своя иллюстрация.</p><h2>2.86 — Поле боя</h2><p>Новые сцены арены и стола, пробные броски в калькуляторе, раскладки и отмена изменений местности на карте.</p><h2>2.85 — Запретный архив</h2><p>Обновлены облик разделов, оглавление и оформление справочников. Из зала героя можно сразу перейти к особенностям класса.</p><h2>2.84 — правила и справочники</h2><p>Калькулятор учитывает каждый исход броска. Уточнены штраф гибридной стороны, правила Крепости и пороги Даров. В справочниках появились атлас и хронология. В каталоге карт указаны ветви развития.</p><h2>2.82 — Атлас Тела</h2><p>Восемь областей Вселенной и девять миров Чела доступны на двух уровнях карты.</p><h2>2.75 — каталог карт: карта крупным планом</h2>
 <ul class="wide" style="max-width:78ch">
 <li><b>Витрина карты:</b> эмблема класса, арт, стоимость Энергии, стороны Ф/Д/Г и «Вне боя» собраны в один читаемый блок.</li>
 <li><b>Крупный просмотр:</b> клик по карте открывает её на весь экран; стрелки листают карты, Esc закрывает.</li>
@@ -10339,7 +10340,7 @@ const TILES = {
   "changelog":["Что изменилось","Обновления сайта и история изменений правил."],
   "chelo":["Атлас Тела","Детали регионов: народы, города, климат, веры, опасности."]
 };
-const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Сайт 2.91"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},"stol":{title:"Боевой стол",eyebrow:"Стол"},"arena":{title:"Арена",eyebrow:"PvP"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Хронология",eyebrow:"Хроники"},"chelo":{title:"Атлас Тела",eyebrow:"Детали"}};
+const EXTRA = {"changelog":{title:"Что изменилось",eyebrow:"Сайт 2.98"},"akkaunt":{title:"Личный кабинет",eyebrow:"Аккаунт"},"stol":{title:"Боевой стол",eyebrow:"Стол"},"arena":{title:"Арена",eyebrow:"PvP"},konstruktor:{title:"Конструктор героя",eyebrow:"Инструмент"},karty:{title:"Каталог карт",eyebrow:"Карты"},snaryazhenie:{title:"Снаряжение",eyebrow:"Каталог"},bestiariy:{title:"Бестиарий",eyebrow:"Каталог"},dary:{title:"Дары",eyebrow:"Каталог"},spravka:{title:"Шпаргалка",eyebrow:"Под рукой"},"kalkulyator":{title:"Калькулятор",eyebrow:"Инструмент"},"generator":{title:"Генератор",eyebrow:"Инструмент"},"timeline":{title:"Хронология",eyebrow:"Хроники"},"chelo":{title:"Атлас Тела",eyebrow:"Детали"}};
 const GROUPS = [["Начать игру",["akkaunt","arena","stol","konstruktor","spravka"]],["Книга правил",["mir","geroi","pravila","karty","masterskaya"]],["Справочники",["chelo","timeline","snaryazhenie","bestiariy","dary"]],["Инструменты",["kalkulyator","generator","changelog"]]];
 const ORDER = [{id:"start",title:"Начало",eyebrow:"Обложка",chapters:[],group:""}];
 GROUPS.forEach(([g,ids])=>ids.forEach(id=>{ const n=Object.assign({id,chapters:[]},EXTRA[id],NAV.find(x=>x.id===id)||{}); n.group=g; ORDER.push(n); }));
@@ -10629,6 +10630,7 @@ function cardHTML(c, big){
 
 let catList = [], cvIdx = -1, cvReturn = null;
 
+const cardFocalY={"3": 59, "9": 66, "11": 49, "13": 28, "16": 53, "23": 48, "26": 38, "30": 58, "35": 65, "36": 51, "38": 57, "44": 59, "48": 33, "52": 43, "55": 58, "57": 49, "61": 54, "65": 39, "71": 52, "81": 52, "84": 52, "88": 60, "96": 55, "100": 57, "103": 41, "106": 63, "109": 65, "113": 37, "116": 39, "118": 63, "121": 60, "122": 59, "125": 40, "130": 54, "134": 60, "139": 43, "146": 52, "148": 60, "150": 49, "154": 55, "155": 61, "157": 60, "161": 60, "164": 55, "166": 46, "169": 44, "170": 61, "175": 63, "183": 57, "190": 65, "194": 64, "201": 64, "203": 62, "204": 58, "207": 64, "209": 63, "218": 64, "222": 56, "226": 55, "238": 57, "240": 66, "250": 61, "253": 47, "254": 56, "256": 59, "258": 51, "261": 45, "263": 46, "264": 40};
 function paperCard(c,big=false){
  const index=CARDS.indexOf(c),id=String(index+1).padStart(3,'0');
  const shell=document.createElement('article');
@@ -10646,6 +10648,7 @@ function paperCard(c,big=false){
  c.sides.map(sd=>'<div class="gg-effect"><div class="gg-line"><i>'+sd.k+'</i>'+esc(sd.stat)+(sd.mana?'<span>'+mana(sd.mana)+'</span>':'')+'</div>'+esc(sd.txt)+'</div>').join('')+
  '<div class="gg-away"><strong>Вне боя · '+esc(c.oob.t)+'</strong> ('+esc(c.oob.stat)+', +'+c.oob.b+') '+esc(c.oob.txt)+'</div></div>'+
  '<div class="gg-base">◆　 GOD GRAVE　 ◆ <span>'+id+' / 408</span></div>'+corner.repeat(4)+'</div>';
+ if(c.lv<=11)shell.querySelector('.gg-scene img').style.objectPosition='50% '+(cardFocalY[index+1]||47)+'%';
  if(!big){shell.tabIndex=0;shell.setAttribute('role','button');shell.setAttribute('aria-label','Открыть карту «'+c.nm+'»');
  shell.onclick=()=>openCard(c);shell.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();openCard(c)}}}
  if(!big)stockObserver.observe(shell);
@@ -14228,32 +14231,11 @@ body.acc-open{overflow:hidden}
 <script>
 (function(){
   var NAL={start:15,konstruktor:10,snaryazhenie:20,bestiariy:40,dary:60,spravka:25,mir:30,geroi:20,pravila:50,karty:45,masterskaya:35,changelog:5,kalkulyator:10,generator:55,chelo:90};
-  var chip=document.getElementById('lay'), cv=document.getElementById('ambient');
+  var cv=document.getElementById('ambient');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function view(){ var h=(location.hash||'#start').slice(1); return h.split('/')[0]||'start'; }
   var base=NAL[view()]||20, val=base;
-  function paint(){
-    if(!chip) return;
-    chip.textContent=val+'%';
-    chip.setAttribute('data-full', val>=100?'1':'0');
-    var t=Math.max(0,Math.min(1,(val-10)/90));
-    var c1=[168,160,170], c2=[190,60,64];
-    var r=Math.round(c1[0]+(c2[0]-c1[0])*t), g=Math.round(c1[1]+(c2[1]-c1[1])*t), b=Math.round(c1[2]+(c2[2]-c1[2])*t);
-    chip.style.color='rgb('+r+','+g+','+b+')';
-  }
-  if(chip){
-    chip.addEventListener('click',function(){
-      if(val>=100){ val=base; }
-      else { val=Math.min(100,val+10); }
-      paint();
-    });
-  }
-  setInterval(function(){
-    var b=NAL[view()]||20;
-    if(b!==base){ base=b; if(val<100) val=base; paint(); }
-  },500);
-  paint();
-
+  window.addEventListener('hashchange',()=>{val=NAL[view()]||20});
   if(!cv||reduce) return;
   var ctx=cv.getContext('2d'), W=0,H=0,dpr=1;
   function resize(){ dpr=Math.min(2,devicePixelRatio||1); W=innerWidth;H=innerHeight; cv.width=Math.floor(W*dpr); cv.height=Math.floor(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
@@ -16299,8 +16281,8 @@ html .top .brand{order:-2;display:grid;place-items:center;min-width:72px;width:7
 .top .brand:hover img{filter:drop-shadow(0 0 7px #c27e395c) brightness(1.12)}
 html .top .topnav a{font:18px Forum;color:#dcc8aa;letter-spacing:.015em}
 html .top .topnav a:is(:hover,[aria-current],.on){color:#ffdc95}
-html .topnav a:is([href="#arena"],[href="#geroi"],[href="#mir"],[href="#chelo"],[href="#bestiariy"]){display:none!important}
-html .topnav a:is(.seam-portal,[href="atlas.html#thread"]){display:inline-flex}
+html .topnav a:is([href="#arena"],[href="#geroi"],[href="#mir"],[href="#bestiariy"]){display:none!important}
+
 .top #q{border-color:#795c3b;border-radius:0;background:#100e10;color:#fff0d6}.top #q::placeholder{color:#c3b09e}
 html .top :is(.iconbtn,#menuBtn,#themeBtn){color:#efcc98}
 html #side{background:linear-gradient(90deg,#181314e6,#130f12f7),url(images/img_1.webp) center/cover;color:#cbb59b;border-right:1px solid #725434;scrollbar-color:#654526 transparent;scrollbar-width:thin}
@@ -16308,12 +16290,6 @@ html #side a.nv{color:#d6c4ac;font:19px/1.1 Forum;min-height:37px;padding:8px 10
 #side a.nv svg{color:#ddae69}#side .grp{color:#d5a462;font:12px 'Roboto Condensed';margin:17px 0 8px;letter-spacing:.19em}
 html #side a.nv[aria-current],html #side a.nv:hover{background:linear-gradient(90deg,#73372d99,#77312d10);color:#ffe0a2;box-shadow:inset 2px 0 #e7b567}
 html #side .sub a{color:#c6b5a2}html #side .sub a:hover{color:#ffe6b1}
-@media(min-width:1100px){
-html:not(.is-atlas) .top .brand{width:216px}
-html:not(.is-atlas) .main-crest{width:136px;height:136px;position:absolute;top:0;z-index:5}
-html:not(.is-atlas) #side{top:calc(var(--header-h) + 71px);height:calc(100dvh - var(--header-h) - 71px);padding-top:2px}
-html:not(.is-atlas) .top .brand:before{content:'';position:absolute;width:249px;height:72px;top:calc(100% + 1px);background:radial-gradient(ellipse at 50% 0,#412622,#151013 74%);border-right:1px solid #745637;box-shadow:inset 0 -1px #60432a}
-}
 #main .view>.vhead canvas{position:absolute;width:100%;height:100%;inset:0;z-index:-3;image-rendering:pixelated}
 html #main .view>.vhead:before{background:linear-gradient(90deg,#100b10f7,#100b10aa 34%,transparent 78%),linear-gradient(0deg,#100a0f91,transparent 58%)}
 html #main .view>.vhead:after{background:var(--filigree);height:2px}
@@ -16421,7 +16397,7 @@ function locateSection(){
  const side=document.querySelector('#side'),active=side.querySelector('a.nv[aria-current]');
  if(!active)return;
  const dy=active.getBoundingClientRect().top-side.getBoundingClientRect().top;
- if(dy<0||dy>side.clientHeight-45)side.scrollTop+=dy-side.clientHeight*.35
+ if(dy+side.scrollTop<side.clientHeight-55)side.scrollTop=0;else if(dy<0||dy>side.clientHeight-45)side.scrollTop+=dy-side.clientHeight*.35
 }
 window.addEventListener('load',()=>requestAnimationFrame(locateSection));
 window.addEventListener('hashchange',()=>requestAnimationFrame(locateSection));
@@ -16449,4 +16425,38 @@ const resize=new ResizeObserver(()=>requestAnimationFrame(active));heads.forEach
 document.addEventListener('click',e=>{const el=document.querySelector('.hero-tools[open]');if(el&&!el.contains(e.target))el.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const t=document.querySelector('.hero-tools[open]');if(t){t.open=false;t.querySelector('summary').focus()}}});
 })();
-</script>
+</script><style>html .top .brand .book-name{display:none}
+@media(min-width:1100px){
+ html .top .brand:has(.book-name){display:flex;align-items:center;justify-content:center;gap:12px;width:216px}
+ html .top .brand .book-name{display:inline;font:26px Forum,serif;letter-spacing:.045em;white-space:nowrap;color:#f0d195}
+ html .top .brand .main-crest{width:60px;height:60px}
+}
+html[data-theme=light]:root{
+ --bg:#f4efe4;--surface:#fffaf0;--surface2:#eae1d1;--fg:#322b25;--muted:#655747;--line:#cdbfa9;
+ --accent:#78392e;--accent-soft:#ead9c5;--brass:#845827;--accent-ink:#fff8e6;--glow:#91612922;--mist:#9a77440d
+}
+html[data-theme=light] body{background:var(--bg)}
+html[data-theme=light] #ambient{display:none}
+html[data-theme=light] .top:has(.main-crest){background:linear-gradient(#fbf6ea,#eee5d5);border-color:#b3966b;box-shadow:0 2px 9px #55351720;color:#382920}
+html[data-theme=light] .top .brand .book-name{color:#59291e}
+html[data-theme=light] .top .brand img{filter:drop-shadow(0 1px 2px #41260f55)}
+html[data-theme=light] .top .topnav a{color:#453329}
+html[data-theme=light] .top .topnav a:is(:hover,[aria-current],.on),html[data-theme=light] .top :is(.iconbtn,#menuBtn,#themeBtn){color:#802e20}
+html[data-theme=light] .top #q{background:#fffcf4;border-color:#bcaa8f;color:#31271f}
+html[data-theme=light] .top #q::placeholder{color:#645647}
+html[data-theme=light] #side{background:linear-gradient(90deg,#ede5d6 0%,#f0e9db 90%,#e6dccb);border-color:#c8b698;color:#453427;scrollbar-color:#ad9570 transparent}
+html[data-theme=light] #side a.nv{color:#413227}
+html[data-theme=light] #side :is(.grp,a.nv svg){color:#81552a}
+html[data-theme=light] #side a.nv:is([aria-current],:hover){color:#712517;background:linear-gradient(90deg,#dfc8ab,#eadaca66);box-shadow:inset 2px 0 #8e3f2a}
+html[data-theme=light] #side .sub :is(a,button){color:#604d3b}
+html[data-theme=light] #side .sub a:hover{color:#75231b}
+html[data-theme=light] #main .view>.vhead :is(h1,p:not(.eyebrow)){color:#fff3dd}
+html[data-theme=light] #main .view>.vhead:before{background:linear-gradient(90deg,#221612eb,#3823218c 36%,transparent 80%),linear-gradient(0deg,#3117117a,transparent 65%)}
+html[data-theme=light] #main #v-mir h2{color:#713729}
+html[data-theme=light] #main #v-mir p{max-width:76ch}
+html[data-theme=light] #v-chelo .land-query input{background:#251f20;color:#fff4e1;border-color:#967449}
+html[data-theme=light] #v-chelo .land-query input::placeholder{color:#d9c7af}
+@media(min-width:1600px){
+ html:not(.is-atlas) .top:has(.main-crest){padding-left:calc(18px + (100% - 1600px)/2)}
+}
+</style><script src="rift.js" onerror="document.documentElement.classList.remove('gg-opening')"></script></body></html>

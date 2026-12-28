@@ -1,33 +1,9 @@
-<!doctype html><html lang="ru"><head><script>
-function followLink(){if(location.hash && !['#start','#/','#'].includes(location.hash))location.replace('book.html'+location.search+location.hash)}
-followLink();addEventListener('hashchange',followLink);
-</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>God Grave · Настольная ролевая игра</title><link rel="icon" href="favicon.png"><style>@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Forum';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/forum-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/literata-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Literata';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/literata-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Roboto Condensed';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/roboto-condensed-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}@font-face{font-family:'Roboto Condensed';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/roboto-condensed-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-*{box-sizing:border-box}body{margin:0;color:#e5cda9;background:#08070b;font:18px Forum,serif;text-shadow:0 2px 3px #090307}main{min-height:max(590px,100svh);display:flex;position:relative;align-items:center;justify-content:center;flex-direction:column;isolation:isolate;overflow:hidden;padding:32px 0 64px}canvas,.shadow{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}.shadow{z-index:-1;background:radial-gradient(ellipse at 50% 32%,transparent 25%,#11091342 65%,#060609e8),linear-gradient(#06031073,transparent 38%,#0b070cdf 82%,#070507)}.crest{width:min(94vw,56svh,630px);display:block;filter:drop-shadow(0 6px 6px #050203);margin-bottom:-1.3vh}a,button{cursor:pointer;background:none;color:inherit;border:0;text-decoration:none;padding:0;font:inherit;text-shadow:inherit}nav{display:grid;text-align:center;gap:1px;z-index:1}nav>*{line-height:1.28;padding:5px 16px;font-size:clamp(23px,3.55vh,37px);letter-spacing:.04em;position:relative;color:#e7ceb0}nav .sel,button:hover,a:hover{color:#fff1be;text-shadow:0 0 10px #e6954a}nav .sel:before,nav .sel:after{content:'';position:absolute;top:50%;left:-24px;width:40px;height:13px;background:linear-gradient(90deg,transparent,#a66a3c 42%,#ffe4a0);clip-path:polygon(0 40%,68% 40%,68% 20%,78% 20%,78% 0,85% 0,85% 25%,93% 25%,93% 38%,100% 38%,100% 62%,93% 62%,93% 75%,85% 75%,85% 100%,78% 100%,78% 80%,68% 80%,68% 60%,0 60%);transform:translateY(-50%)}nav .sel:after{left:auto;right:-24px;transform:translateY(-50%) scaleX(-1)}footer{position:absolute;bottom:0;padding:16px 4%;width:100%;display:flex;justify-content:space-between;font:16px 'Roboto Condensed';color:#c8b49f}dialog{background:linear-gradient(#22181a,#0e0a0c);border:3px double #b99869;color:#ecdbbd;width:min(94vw,480px);padding:30px;text-align:center}dialog::backdrop{background:#080508ce}dialog h2{margin:0 0 18px;font:34px Forum;color:#f0ca88}dialog a{display:block;font:24px Forum;border-top:1px solid #80613d80;padding:13px 0}dialog small{display:block;color:#bfae9a;font:16px 'Roboto Condensed';margin-top:5px}dialog button{margin-top:18px;font:18px 'Roboto Condensed'}@media(max-width:600px){main{padding-top:0}.crest{margin-bottom:20px}nav>*{font-size:26px;padding-block:9px}footer{font-size:15px}}@media(max-height:590px){main{min-height:530px}.crest{width:274px}nav>*{font-size:22px}}
-</style><link rel="stylesheet" href="title.css"></head><body>
-<main><canvas aria-hidden="true"></canvas><div class="shadow"></div>
-<div class="controls">
-<button id="pause" aria-label="Остановить движение" title="Остановить или возобновить движение" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M8 5v14M16 5v14"/><path class="on" d="M6 4l13 8-13 8z"/></svg></button>
-<button id="sound" aria-label="Звук" title="Включить звук" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="off" d="M16 9l6 6m0-6-6 6"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button></div>
-<audio loop preload="none" src="ash.mp3"></audio>
-<button class="crest" aria-label="God Grave · Начать игру"><img src="images/god-grave.png" alt=""><i class="glass"></i><i class="mist"></i><i class="gate"></i><i class="shine"></i></button>
-<nav aria-label="Главное меню"><button class="sel" id="start">Начать игру</button><a href="book.html#konstruktor">Создать героя</a><a href="book.html#pravila">Правила</a><button id="library">Книга мира</button></nav>
-<footer><a href="book.html#akkaunt">Личный кабинет</a><a href="book.html#karty">Коллекция карт</a></footer>
-</main><dialog><h2></h2><section></section><button onclick="this.parentNode.close()">Назад</button></dialog>
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>God Grave</title>
+<style>body{background:#0b080c;color:#ecd1ab}a{color:inherit}</style>
 <script>
-const q=s=>document.querySelector(s),c=q('canvas'),ctx=c.getContext('2d'),bg=new Image,modal=q('dialog')
-let current=0,items=[]
-function select(i){current=i;items.forEach((v,n)=>v.classList.toggle('sel',i===n))}
-
-document.addEventListener('keydown',e=>{if(modal.open)return;if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();items[(current+(e.key==='ArrowDown'?1:items.length-1))%items.length].focus()}else if(e.key==='Enter'&&document.activeElement===document.body)items[current].click()})
-function list(title,links){q('dialog h2').textContent=title;q('dialog section').innerHTML=links.map(([k,t,d])=>'<a href="'+(k==='seam'?'atlas.html':'book.html#'+k)+'">'+t+'<small>'+d+'</small></a>').join('');modal.showModal()}
-const startGame=()=>list('Начать игру',[['arena','Арена','Пробный бой без регистрации или дуэль'],['stol','Боевой стол','Собрать героев и противников для партии'],['generator','Вести игру','Подготовить столкновение и расставить фишки']])
-q('#library').onclick=()=>list('Книга мира',[['mir','Хроники','История Мёртвого Бога'],['seam','Атлас · Шов','Тело и Душа, тайны областей и встречи'],['bestiariy','Бестиарий','Обитатели восьми областей'],['snaryazhenie','Снаряжение','Оружие, броня и реликвии'],['masterskaya','Мастерская','Подготовка приключений']])
-const classes={"warrior": "Воин", "knight": "Рыцарь", "rogue": "Разбойник", "master": "Мастер"}
-let entering=false
-q('#start').onclick=()=>{
- if(entering)return
- if(paused())return startGame()
- entering=true;step=time
- setTimeout(()=>{entering=false;if(!modal.open)startGame()},600)
-}
-</script><script src="scene.js"></script><script src="menu.js"></script></body></html>
+const direct=location.hash&&!['#start','#/','#'].includes(location.hash)
+const url=new URL('book.html'+location.search,location.href)
+if(!direct)url.searchParams.set('intro','1')
+url.hash=direct?location.hash:'#mir'
+location.replace(url.href)
+</script><noscript><a href="book.html#mir">Мир God Grave</a></noscript></html>
